@@ -29,6 +29,7 @@
     "test:mobile": "node scripts/test-mobile.mjs",
     "test:perf": "node scripts/test-perf.mjs",
     "reports": "node scripts/gen-reports.mjs",
+    "readme": "node scripts/build-readme.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {

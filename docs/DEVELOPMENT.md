@@ -47,6 +47,7 @@ npm run audit
 | `npm run audit` | 9 项审计（seo、keywords、anchors、content、clients、releases、providers、compatibility、links） |
 | `npm run test:mobile` / `npm run test:perf` | 多宽度布局测试 / Lighthouse |
 | `npm run reports` | 生成数据型报告 |
+| `npm run readme` | 根据网站数据重新生成仓库首页 README.md（先运行 `npm run build`，简介取自构建结果） |
 | `npm run indexnow` | IndexNow 演练（加 `-- --submit` 才提交） |
 | `node scripts/set-phase.mjs --phase=N` | 分阶段发布：设置 Markdown 页是否可索引 |
 
