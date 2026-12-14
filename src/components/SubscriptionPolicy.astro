@@ -1,0 +1,38 @@
+---
+import { providers, dataDate } from '../lib/data';
+const groups = new Map<string, typeof providers>();
+for (const p of providers) {
+  const raw = p.compat.subscriptionPolicy ?? '暂无资料';
+  const key = /所有套餐/.test(raw)
+    ? '所有套餐都可联系客服获取订阅链接'
+    : /购买套餐后/.test(raw)
+      ? '购买套餐后联系客服开通第三方客户端使用'
+      : /不在用户中心直接显示/.test(raw)
+        ? '订阅链接不在用户中心显示，需联系客服获取'
+        : raw;
+  groups.set(key, [...(groups.get(key) ?? []), p]);
+}
+const list = [...groups.entries()].sort((a, b) => b[1].length - a[1].length);
+---
+<section class="panel" aria-label="订阅链接提供方式分布">
+  <div class="panel__head">
+    <p class="panel__title">第三方订阅链接的提供方式（{providers.length} 家品牌）</p>
+    <span class="panel__meta">依据：站长资料库 {dataDate}；政策可能随时调整，以品牌最新公告为准</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">订阅链接提供方式与品牌</caption>
+      <thead><tr><th>品牌资料中的说法（归类）</th><th>品牌数</th><th>品牌</th></tr></thead>
+      <tbody>
+        {list.map(([k, ps]) => (
+          <tr>
+            <td>{k}</td>
+            <td class="num">{ps.length}</td>
+            <td>{ps.map((p, i) => <>{i > 0 && '、'}<a href={`/providers/${p.slug}/`}>{p.name}</a></>)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="margin:0"><strong>时间线：</strong>资料库 2026-11-06 收录的一份通知称“暂时停止提供第三方客户端订阅链接，推荐使用官网客户端”；{dataDate} 的品牌资料改为上表中的“联系客服获取”。没有任何一家写明可以在用户中心自助复制订阅链接。</p>
+</section>

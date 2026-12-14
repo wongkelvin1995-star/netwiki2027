@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import { SITE, TOP_NAV } from '../data/site';
+import { abs } from '../lib/seo';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  fullTitle?: boolean;
+  description: string;
+  path: string;
+  modified: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  schema?: Record<string, unknown> | null;
+  bodyClass?: string;
+}
+const { title, fullTitle = false, description, path, modified, noindex = false, ogType = 'website', schema = null, bodyClass = '' } = Astro.props;
+const docTitle = fullTitle ? title : `${title}${SITE.titleSuffix}`;
+const canonical = abs(path);
+const current = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? current === '/' : current === href || current.startsWith(href));
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{docTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="author" content={SITE.author.name} />
+    <meta name="dcterms.modified" content={modified} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={docTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={abs(SITE.ogImage)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NetWiki 2027 网络百科" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="NetWiki 2027 更新" href="/rss.xml" />
+    <meta name="theme-color" content="#4338ca" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#content">跳到正文</a>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="/" aria-label="NetWiki 2027 网络百科首页">
+          <span class="brand__mark" aria-hidden="true">NW</span>
+          <span class="brand__text"><span>NetWiki 2027</span><small>网络百科 · Network Knowledge Base</small></span>
+        </a>
+        <nav class="topnav" aria-label="主要栏目">
+          {TOP_NAV.map((n) => <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+        <a class="menu-link" href="#site-nav">知识目录</a>
+        <form class="search" action="/search/" method="get" role="search">
+          <label class="sr-only" for="q-top">搜索全站</label>
+          <input id="q-top" name="q" type="search" placeholder="搜索词条、客户端、品牌" autocomplete="off" />
+          <button type="submit">搜索</button>
+        </form>
+      </div>
+    </header>
+    <slot />
+    <Footer />
+  </body>
+</html>

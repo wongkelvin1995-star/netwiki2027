@@ -1,0 +1,44 @@
+{
+  "name": "netwiki2027-wiki",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NetWiki 2027 · 网络百科（netwiki2027.wiki）：第三方客户端资料库、跨客户端兼容性研究、年度机场资料与网络 / AI 工具知识。Astro 静态站点。",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "import:providers": "node scripts/import-providers.mjs",
+    "check:clients": "node scripts/check-client-sources.mjs",
+    "images": "node scripts/build-images.mjs",
+    "keywords": "node scripts/build-keywords.mjs",
+    "check:content": "node scripts/check-content.mjs",
+    "build": "node scripts/import-providers.mjs && astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview --port 4321",
+    "audit": "node scripts/build-keywords.mjs && node scripts/audit-all.mjs",
+    "audit:seo": "node scripts/audit-seo.mjs",
+    "audit:keywords": "node scripts/audit-keywords.mjs",
+    "audit:anchors": "node scripts/audit-anchors.mjs",
+    "audit:content": "node scripts/audit-content.mjs",
+    "audit:clients": "node scripts/audit-clients.mjs",
+    "audit:releases": "node scripts/audit-releases.mjs",
+    "audit:providers": "node scripts/audit-providers.mjs",
+    "audit:compatibility": "node scripts/audit-compatibility.mjs",
+    "audit:links": "node scripts/audit-links.mjs",
+    "test:mobile": "node scripts/test-mobile.mjs",
+    "test:perf": "node scripts/test-perf.mjs",
+    "reports": "node scripts/gen-reports.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
+  },
+  "dependencies": {
+    "astro": "7.5.1"
+  },
+  "devDependencies": {
+    "lighthouse": "^13.8.0",
+    "playwright-core": "1.66.0",
+    "sharp": "0.34.5",
+    "typescript": "^5.9.3",
+    "yaml": "^2.9.1"
+  }
+}

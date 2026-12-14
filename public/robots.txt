@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /search/
+Disallow: /selection/?
+Disallow: /*?q=
+
+Sitemap: https://netwiki2027.wiki/sitemap-index.xml

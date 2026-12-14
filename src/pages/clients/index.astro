@@ -1,0 +1,90 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import VersionTable from '../../components/VersionTable.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import Faq from '../../components/Faq.astro';
+import { clients, getClient, ymd, clientsCheckedAt } from '../../lib/data';
+import { webPageNode, itemListNode, faqNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/clients/';
+const title = '第三方客户端百科：Clash、v2rayN 与 Shadowrocket';
+const h1 = '第三方客户端百科：Clash、v2rayN、Shadowrocket 与其他客户端';
+const description = '第三方网络客户端总览：Clash 家族、v2rayN / v2rayNG、Shadowrocket 与 Apple 平台客户端、sing-box 系客户端的维护状态、官方发布渠道与适用系统，版本数据来自 GitHub 与 App Store。';
+const families = [
+  { key: 'clash', title: 'Clash 家族', hub: '/clients/clash/', lead: 'Clash 原版内核与 Clash for Windows 已停止维护，现在常说的“Clash 客户端”多指使用 Mihomo 内核的 Clash Verge Rev、Clash Party、FlClash 等。', ids: ['clash-verge-rev', 'clash-party', 'flclash', 'mihomo', 'clash-verge', 'clash-for-windows', 'clash-original'] },
+  { key: 'v2ray', title: 'v2rayN / V2Ray 家族', hub: '/clients/v2rayn/', lead: 'v2rayN 是桌面客户端，v2rayNG 是 Android 客户端，两者同一作者；Xray-core 与 V2Ray（v2fly）是它们可以调用的内核。', ids: ['v2rayn', 'v2rayng', 'xray-core', 'v2ray-core'] },
+  { key: 'apple', title: 'Apple 平台客户端', hub: '/clients/shadowrocket/', lead: 'Shadowrocket、Stash、Surge、Quantumult X、Loon 都只通过 App Store 分发；本站不提供任何安装包、共享账号或“免费下载”渠道。', ids: ['shadowrocket', 'stash', 'surge', 'quantumult-x', 'loon'] },
+  { key: 'sing-box', title: 'sing-box 系', hub: '/clients/sing-box/', lead: 'sing-box 是通用代理平台内核，Hiddify 等客户端基于它构建；NekoBox for Android 的仓库已归档。', ids: ['sing-box', 'hiddify', 'nekobox-android'] },
+];
+const hubs = [
+  { name: 'Clash 百科', url: '/clients/clash/', desc: 'Clash 是什么、原版与 Mihomo 的关系、各客户端怎么选、订阅导入与常见故障。', sub: [['下载渠道', '/clients/clash/download/'], ['版本记录', '/clients/clash/releases/'], ['节点与策略组', '/clients/clash/nodes/'], ['订阅导入', '/clients/clash/subscription/'], ['故障排查', '/clients/clash/troubleshooting/']] },
+  { name: 'v2rayN 百科', url: '/clients/v2rayn/', desc: 'v2rayN 的定位、内核选择、订阅分组、路由规则与 Windows / macOS / Linux 使用要点。', sub: [['下载渠道', '/clients/v2rayn/download/'], ['版本记录', '/clients/v2rayn/releases/'], ['订阅导入', '/clients/v2rayn/subscription/'], ['故障排查', '/clients/v2rayn/troubleshooting/']] },
+  { name: 'Shadowrocket 百科', url: '/clients/shadowrocket/', desc: 'Shadowrocket（小火箭）的 App Store 获取方式、订阅导入、规则与配置、iOS 上常见问题。', sub: [['获取方式', '/clients/shadowrocket/download/'], ['版本记录', '/clients/shadowrocket/releases/'], ['订阅导入', '/clients/shadowrocket/subscription/'], ['故障排查', '/clients/shadowrocket/troubleshooting/']] },
+];
+const byOS = ['Windows', 'macOS', 'Linux', 'Android'].map((os) => ({
+  os,
+  list: clients.filter((c) => c.source === 'github' && c.kind === 'gui-client' && c.sourceStatus === 'ok' && (c.supportedPlatforms ?? []).includes(os)),
+}));
+const iosApps = clients.filter((c) => c.source === 'appstore' && c.sourceStatus === 'ok');
+const faq = [
+  { q: '第三方客户端和机场是什么关系？', a: '客户端只是软件，负责读取订阅、连接节点和分流；节点与订阅由机场（服务商）提供。下载了客户端不等于获得了网络服务，客户端开发者也通常与机场没有关系。' },
+  { q: '为什么本站不提供客户端安装包？', a: '本站只链接到开发者在 GitHub 的 Releases 页面或 App Store 商品页。重新打包或转存安装包无法保证完整性，也可能违反软件许可，所以本站不做。' },
+  { q: '同一个订阅能在所有客户端使用吗？', a: '不一定。客户端支持的协议与订阅格式不同，机场也可能只为部分客户端提供订阅格式。具体以机场的书面说明为准，见客户端兼容性研究表。' },
+];
+const nodes = [
+  webPageNode({ type: 'CollectionPage', url, name: h1, description, modified: SITE.today, published: SITE.launched }),
+  itemListNode('客户端专题', hubs.map((h) => ({ name: h.name, url: h.url }))),
+  faqNode(faq),
+];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="客户端百科" crumbs={[{ name: '客户端百科', url }]} toc={[{ depth: 2, slug: 'hubs', text: '三大客户端专题' }, { depth: 2, slug: 'families', text: '客户端家族与维护状态' }, { depth: 2, slug: 'by-os', text: '按系统查找' }, { depth: 2, slug: 'principles', text: '本站的客户端资料原则' }, { depth: 2, slug: 'faq', text: '常见问题' }]} published={SITE.launched} modified={SITE.today} nodes={nodes} dataNote={`版本核对 ${ymd(clientsCheckedAt)}`}>
+  <p class="lede">这里整理的是“连接订阅用的第三方客户端”：它们由独立开发者或团队发布，与本站、与任何机场都没有隶属关系。每个客户端的版本号、发布日期与维护状态都直接读取自 GitHub Releases API 或 Apple iTunes Lookup API，最近一次核对是 {ymd(clientsCheckedAt)}。</p>
+
+  <h2 id="hubs" class="section-title">三大客户端专题</h2>
+  <div class="grid grid--3">
+    {hubs.map((h) => (
+      <section class="card">
+        <h3><a href={h.url}>{h.name}</a></h3>
+        <p class="small">{h.desc}</p>
+        <ul class="chips">{h.sub.map(([t, u]) => <li><a href={u}>{t}</a></li>)}</ul>
+      </section>
+    ))}
+  </div>
+
+  <h2 id="families" class="section-title">客户端家族与维护状态</h2>
+  {families.map((f) => (
+    <section>
+      <h3 id={`family-${f.key}`}>{f.title}</h3>
+      <p class="small">{f.lead}</p>
+      <VersionTable ids={f.ids} caption={`${f.title}版本与维护状态`} />
+    </section>
+  ))}
+  <p class="small">全部版本变化记录见<a href="/releases/">软件更新追踪</a>。“仓库不可访问”表示 GitHub 返回 404（项目已删除或转为私有），本站不会为这类软件提供任何替代下载。</p>
+
+  <h2 id="by-os" class="section-title">按系统查找</h2>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">按操作系统列出的图形客户端</caption>
+      <thead><tr><th>系统</th><th>仍在维护、正式版附件覆盖该系统的图形客户端</th></tr></thead>
+      <tbody>
+        {byOS.map((r) => <tr><td>{r.os}</td><td>{r.list.length ? r.list.map((c) => c.name).join('、') : '—'}</td></tr>)}
+        <tr><td>iOS / iPadOS</td><td>{iosApps.map((c) => c.name).join('、')}（App Store 应用，价格与内购以商品页为准）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">“覆盖该系统”依据的是最新正式版发布附件的文件名，不代表本站在该系统上做过安装测试。</p>
+
+  <h2 id="principles" class="section-title">本站的客户端资料原则</h2>
+  <div class="prose">
+    <ul>
+      <li>只给出开发者的原始发布渠道：GitHub 仓库的 Releases 页面，或 App Store 商品页。不提供网盘、镜像、修改版或“破解版”。</li>
+      <li>正式版与预发布版分开列出；预发布版可能不稳定，普通用户建议使用正式版。</li>
+      <li>版本数据读取失败时保留上一次成功的记录并标注，不会凭空填写版本号。</li>
+      <li>客户端能不能用某个机场的订阅，取决于机场提供的订阅格式与权限，见<a href="/compatibility/">客户端兼容性研究表</a>与<a href="/subscription/">订阅知识</a>。</li>
+      <li>防范仿冒客户端与来源不明的安装包，见<a href="/security/fake-clients/">仿冒客户端识别</a>。</li>
+    </ul>
+  </div>
+  <Faq items={faq} />
+  <AuthorCard />
+</Wiki>

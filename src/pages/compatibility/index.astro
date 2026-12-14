@@ -1,0 +1,100 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import CompatBadge from '../../components/CompatBadge.astro';
+import CompatSummary from '../../components/CompatSummary.astro';
+import Faq from '../../components/Faq.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import { providers, COMPAT_CLIENTS, COMPAT_LABEL, dataDate, compatContactDate } from '../../lib/data';
+import { articleNode, faqNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/compatibility/';
+const title = '第三方客户端兼容性：34家机场研究表';
+const h1 = '2026–2027年度机场第三方客户端兼容性综合研究表';
+const description = `按品牌逐项列出 Clash、Clash Verge Rev、v2rayN、Shadowrocket、v2rayNG 等第三方客户端的兼容性状态、订阅提供条件、是否需要人工申请与原始依据（资料 ${dataDate}），不按协议名称推断。`;
+const modified = compatContactDate && compatContactDate > SITE.today ? compatContactDate : SITE.today;
+const faq = [
+  { q: '兼容性表里的“品牌称兼容”可以当作已经能用吗？', a: '不能。它只表示品牌这样说：或者写在品牌公开资料里，或者是站长联系品牌客服后转告本站的确认。本站目前没有任何一项“已实际验证”的记录；能否导入、导入后是否完整可用，需要你在购买后自行确认，或先向客服索取支持的订阅格式。' },
+  { q: 'v2rayN、v2rayNG 与 Clash Verge Rev 的“品牌称兼容”依据是什么？', a: `资料库 34 家品牌的公开资料都没有提到这三个客户端。${compatContactDate ?? ''} 站长告知本站，已联系这些品牌的客服，确认订阅可导入 Clash Verge Rev、v2rayN 与 v2rayNG，因此这三列记为“品牌称兼容”，依据写明为站长联系确认。本站没有联系记录原件，也没有实际导入验证；即使品牌节点使用 VLESS、Shadowsocks 等协议，本站也不据此推断。` },
+  { q: '“其他客户端”一列为什么也是“品牌称兼容”？具体是哪些客户端？', a: `${compatContactDate ?? ''} 站长转告本站，品牌客服确认订阅也可以导入其他第三方客户端，但没有具体列出是哪些软件（梯子云的资料另外点名了 sing-box）。所以这一列用青色单独标示，并注明“未列名”。它不代表品牌确认了 Stash、Surge、Loon、Quantumult X、Hiddify 等某一个具体客户端，使用前请先向客服确认。` },
+];
+const STATUS_DEF = [
+  ['verified-tested', '本站在注明的日期与环境下实际导入并连接成功，附测试记录。目前 0 项。'],
+  ['provider-stated', '品牌官网或客服公开资料明确提到该客户端，或站长联系品牌客服得到确认（注明来源与日期）。这是品牌的说法，本站未验证。'],
+  ['plan-restricted', '品牌资料写明只有指定套餐可用。目前资料库没有出现这类说明。'],
+  ['request-required', '订阅链接不能在用户中心直接复制，需要联系客服申请。'],
+  ['unsupported', '有证据表明暂不支持（例如品牌公告明确拒绝）。目前 0 项。'],
+  ['unknown', '品牌资料没有提到，也没有其他证据。不等于不支持。'],
+];
+const nodes = [articleNode({ type: 'TechArticle', url, headline: h1, description, published: SITE.launched, modified, section: '年度研究', keywords: ['第三方客户端兼容性', '机场订阅兼容性'] }), faqNode(faq)];
+const toc = [
+  { depth: 2, slug: 'summary', text: '状态汇总' },
+  { depth: 2, slug: 'table', text: '逐品牌研究表' },
+  { depth: 2, slug: 'status', text: '状态定义' },
+  { depth: 2, slug: 'method', text: '研究方法与时间线' },
+  { depth: 2, slug: 'verify', text: '读者如何自行确认' },
+  { depth: 2, slug: 'faq', text: '常见问题' },
+];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="兼容性研究" crumbs={[{ name: '客户端兼容性表', url }]} toc={toc} published={SITE.launched} modified={modified} nodes={nodes} dataNote={`品牌资料 ${dataDate}${compatContactDate ? ` · 站长联系确认 ${compatContactDate}` : ''}`}>
+  <p class="lede">第三方客户端兼容性回答一个具体问题：买了某家机场之后，能不能把订阅导入 Clash、v2rayN、Shadowrocket 等第三方客户端，需要满足什么条件。截至 {modified}，资料库 {providers.length} 家品牌都在资料中说明支持导入 Clash 与 Shadowrocket；品牌资料没有提到 Clash Verge Rev、v2rayN 与 v2rayNG，{compatContactDate ? `${compatContactDate} 站长告知已联系品牌客服确认这三个客户端同样可以导入，其他第三方客户端也可以导入（品牌未逐一列名）。` : '本站不作推断。'}订阅链接都需要购买后联系客服申请，本站不公开订阅链接，也还没有任何一项实际验证。</p>
+
+  <h2 id="summary" class="section-title">状态汇总</h2>
+  <CompatSummary />
+
+  <h2 id="table" class="section-title">逐品牌研究表</h2>
+  <p class="small muted">表格可横向滚动。“原始来源”指站长资料库中该品牌的客户端说明；点击品牌详情可查看资料原文。机器可读版本：<a href="/data/compatibility.json">compatibility.json</a>。</p>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">{h1}</caption>
+      <thead>
+        <tr><th>机场品牌</th>{COMPAT_CLIENTS.map((c) => <th>{c.label}</th>)}<th>专属客户端</th><th>第三方订阅提供条件</th><th>最低套餐要求</th><th>人工申请</th><th>核查状态</th><th>原始来源</th><th>核查日期</th><th>详情</th></tr>
+      </thead>
+      <tbody>
+        {providers.map((p) => (
+          <tr>
+            <th scope="row" class="nowrap">{p.name}</th>
+            {COMPAT_CLIENTS.map((c) => { const e = (p.compat.clients as any)[c.key]; return <td><span class={c.key === 'others' && e.status === 'provider-stated' ? 'badge badge--cyan' : `badge badge--${e.status}`} title={e.evidence}>{COMPAT_LABEL[e.status]}</span>{e.via === 'contact' && <span class="small muted"><br />站长联系确认{e.clientsUnnamed ? '（未列名）' : ''}</span>}{e.nameAsStated && <span class="small muted"><br />原文：{e.nameAsStated}</span>}{e.clients && <span class="small muted"><br />{e.clients.join('、')}</span>}</td>; })}
+            <td class="small cell-wide">{p.platformsText ?? '未说明'}</td>
+            <td class="small cell-wide">{p.compat.subscriptionPolicy ?? '暂无资料'}</td>
+            <td class="small cell-mid">{p.compat.subscriptionScope}</td>
+            <td>{p.compat.requestRequired ? <span class="badge badge--request-required">需要</span> : <span class="badge badge--unknown">未说明</span>}</td>
+            <td><span class="badge badge--provider-stated">品牌称兼容</span></td>
+            <td class="small cell-mid">站长资料库（品牌公开资料整理）{Object.values(p.compat.clients as Record<string, any>).some((e) => e.contact) && <><br />站长联系品牌客服确认</>}</td>
+            <td class="num">{p.checkedAt}{compatContactDate && Object.values(p.compat.clients as Record<string, any>).some((e) => e.contact) && <><br />{compatContactDate}</>}</td>
+            <td><a href={`/providers/${p.slug}/`}>档案</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="status" class="section-title">状态定义</h2>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">兼容性状态定义</caption>
+      <thead><tr><th>状态</th><th>代码</th><th>含义</th></tr></thead>
+      <tbody>
+        {STATUS_DEF.map(([k, v]) => <tr><td><CompatBadge entry={{ status: k }} /></td><td><code>{k}</code></td><td>{v}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="method" class="section-title">研究方法与时间线</h2>
+  <div class="prose">
+    <p><strong>只记品牌的说法，不做推断。</strong>状态来自品牌资料中关于客户端与订阅的原文，以及站长联系品牌客服后转告本站的确认（{compatContactDate ?? '—'}，涉及 Clash Verge Rev、v2rayN、v2rayNG，以及未列名的其他第三方客户端；本站没有联系记录原件）。“其他客户端”一列用青色标示，因为品牌没有说明具体是哪些软件。协议名称（VLESS、Shadowsocks、Trojan、Hysteria2 等）不能证明某个客户端可用：订阅输出格式、加密参数、传输方式与客户端内核版本都会影响结果，所以本站不会因为“节点是 VLESS”就把 v2rayN 标成支持。</p>
+    <p><strong>文字差异如实保留。</strong>梯子云的资料写的是“Clash Verge”，没有区分原版 Clash Verge（GitHub 已归档）与 Clash Verge Rev，表中注明“原文：Clash Verge”；同一段资料还点名了 sing-box，记入“其他客户端”。</p>
+    <p><strong>政策会变。</strong>资料库 2026-11-06 收录的一份通知称“暂时停止提供第三方客户端订阅链接，推荐使用官网客户端”；到 {dataDate}，品牌资料改为“联系客服获取订阅链接”。本表按最新资料记录，并保留这一时间线，购买前请以品牌最新公告为准。</p>
+    <p><strong>缺失不是 0 分。</strong>“品牌未提及”不会在任何评分中被当作“不支持”，也不会被当作“支持”。评分规则见<a href="/assessment/">年度综合评价方法</a>。</p>
+  </div>
+
+  <h2 id="verify" class="section-title">读者如何自行确认</h2>
+  <ol>
+    <li>购买前问客服：订阅链接通过什么方式提供、哪些套餐可以申请、输出哪种格式（Clash / Mihomo YAML、通用分享链接等）。</li>
+    <li>对照客户端百科确认这种格式能否被你要用的客户端读取：<a href="/clients/clash/subscription/">Clash订阅兼容性</a>、<a href="/clients/v2rayn/subscription/">v2rayN订阅兼容性</a>、<a href="/clients/shadowrocket/subscription/">小火箭订阅兼容性</a>。</li>
+    <li>先用短周期套餐验证，确认可用后再考虑长周期。</li>
+    <li>拿到订阅后不要外传，也不要粘贴到来路不明的“订阅转换”网站，参见<a href="/subscription/security/">订阅链接安全</a>。</li>
+  </ol>
+  <Faq items={faq} />
+  <AuthorCard />
+</Wiki>

@@ -1,0 +1,24 @@
+{
+  "note": "客户端来源注册表（人工维护）。只登记经过核对的原始发布渠道；版本号、发布日期等动态字段由 scripts/check-client-sources.mjs 从 GitHub Releases API 与 Apple iTunes Lookup API 读取后写入 CLIENT-SOURCES.json，本文件不写版本号。",
+  "clients": [
+    { "clientId": "v2rayn", "name": "v2rayN", "kind": "gui-client", "family": "v2ray", "source": "github", "repositoryOwner": "2dust", "repositoryName": "v2rayN", "page": "/clients/v2rayn/", "releasesPage": "/clients/v2rayn/releases/" },
+    { "clientId": "v2rayng", "name": "v2rayNG", "kind": "gui-client", "family": "v2ray", "source": "github", "repositoryOwner": "2dust", "repositoryName": "v2rayNG", "page": "/clients/v2rayng/" },
+    { "clientId": "clash-verge-rev", "name": "Clash Verge Rev", "kind": "gui-client", "family": "clash", "source": "github", "repositoryOwner": "clash-verge-rev", "repositoryName": "clash-verge-rev", "page": "/clients/clash-verge-rev/" },
+    { "clientId": "clash-party", "name": "Clash Party", "kind": "gui-client", "family": "clash", "source": "github", "repositoryOwner": "mihomo-party-org", "repositoryName": "clash-party", "page": "/clients/clash-party/" },
+    { "clientId": "flclash", "name": "FlClash", "kind": "gui-client", "family": "clash", "source": "github", "repositoryOwner": "concord-net", "repositoryName": "FlClash", "formerRepository": "chen08209/FlClash", "page": "/clients/flclash/" },
+    { "clientId": "mihomo", "name": "Mihomo", "kind": "core", "family": "clash", "source": "github", "repositoryOwner": "MetaCubeX", "repositoryName": "mihomo", "page": "/clients/mihomo/", "ignoreRepoMeta": true, "licenseOverride": { "value": "GPL-3.0", "basis": "2026-12-12 人工核对 Meta 分支 LICENSE 文件（GNU GPL v3）；该仓库默认分支 main 的内容与 Mihomo 内核无关，GitHub 元数据显示的 MIT 不适用于内核" } },
+    { "clientId": "clash-original", "name": "Clash（原版内核）", "kind": "core", "family": "clash", "source": "github", "repositoryOwner": "Dreamacro", "repositoryName": "clash", "page": "/clients/clash/", "historical": true },
+    { "clientId": "clash-for-windows", "name": "Clash for Windows", "kind": "gui-client", "family": "clash", "source": "github", "repositoryOwner": "Fndroid", "repositoryName": "clash_for_windows_pkg", "page": "/clients/clash/", "historical": true },
+    { "clientId": "clash-verge", "name": "Clash Verge（原版）", "kind": "gui-client", "family": "clash", "source": "github", "repositoryOwner": "zzzgydi", "repositoryName": "clash-verge", "page": "/clients/clash-verge-rev/", "historical": true },
+    { "clientId": "hiddify", "name": "Hiddify", "kind": "gui-client", "family": "sing-box", "source": "github", "repositoryOwner": "hiddify", "repositoryName": "hiddify-app", "page": "/clients/hiddify/", "altChannels": [{ "type": "appstore", "appStoreId": "6596777532", "basis": "hiddify-app README 链接的 App Store 商品页，2026-12-12 核对销售方为 Holistic Resilience" }] },
+    { "clientId": "sing-box", "name": "sing-box", "kind": "core", "family": "sing-box", "source": "github", "repositoryOwner": "SagerNet", "repositoryName": "sing-box", "page": "/clients/sing-box/" },
+    { "clientId": "nekobox-android", "name": "NekoBox for Android", "kind": "gui-client", "family": "sing-box", "source": "github", "repositoryOwner": "MatsuriDayo", "repositoryName": "NekoBoxForAndroid", "page": "/clients/nekobox/" },
+    { "clientId": "xray-core", "name": "Xray-core", "kind": "core", "family": "v2ray", "source": "github", "repositoryOwner": "XTLS", "repositoryName": "Xray-core", "page": "/network/xray/" },
+    { "clientId": "v2ray-core", "name": "V2Ray（v2fly/v2ray-core）", "kind": "core", "family": "v2ray", "source": "github", "repositoryOwner": "v2fly", "repositoryName": "v2ray-core", "page": "/network/v2ray/" },
+    { "clientId": "shadowrocket", "name": "Shadowrocket", "kind": "ios-app", "family": "apple", "source": "appstore", "appStoreId": "932747118", "country": "us", "page": "/clients/shadowrocket/", "releasesPage": "/clients/shadowrocket/releases/" },
+    { "clientId": "stash", "name": "Stash", "kind": "ios-app", "family": "apple", "source": "appstore", "appStoreId": "1596063349", "country": "us", "page": "/clients/stash/" },
+    { "clientId": "surge", "name": "Surge", "storeTitleNote": "2026-12-12 核对时 App Store 商品名为 Surge 6", "kind": "ios-app", "family": "apple", "source": "appstore", "appStoreId": "1442620678", "country": "us", "page": "/clients/surge/" },
+    { "clientId": "quantumult-x", "name": "Quantumult X", "kind": "ios-app", "family": "apple", "source": "appstore", "appStoreId": "1443988620", "country": "us", "page": "/clients/quantumult-x/" },
+    { "clientId": "loon", "name": "Loon", "kind": "ios-app", "family": "apple", "source": "appstore", "appStoreId": "1373567447", "country": "us", "page": "/clients/loon/" }
+  ]
+}

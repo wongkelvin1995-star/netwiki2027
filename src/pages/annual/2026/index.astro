@@ -1,0 +1,100 @@
+---
+import Wiki from '../../../layouts/Wiki.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+import AuthorCard from '../../../components/AuthorCard.astro';
+import { providers, top12, clients, dataDate, speedtests, cny } from '../../../lib/data';
+import risk from '../../../../source-data/risk/risk-research.json';
+import records from '../../../../source-data/tests/records.json';
+import { articleNode, itemListNode } from '../../../lib/seo';
+import { SITE } from '../../../data/site';
+
+const url = '/annual/2026/';
+const title = '2026机场推荐年度档案：资料、记录与回顾';
+const h1 = '2026 年度机场档案：机场推荐资料、测试记录与客户端生态回顾';
+const description = 'NetWiki 2026 年度档案：保存 2026 年的机场推荐资料、34 家品牌的套餐与订阅政策、按月份整理的测试记录、公开风险研究汇总与客户端项目状态，作为 2027 年更新的对照基线。';
+const byMonth = new Map<string, number>();
+for (const r of records as any[]) {
+  const m = String(r.date).slice(0, 7);
+  byMonth.set(m, (byMonth.get(m) ?? 0) + 1);
+}
+const months = [...byMonth.entries()].sort();
+const brandOrigin = (records as any[]).filter((r) => r.provider === '品牌方提供').length;
+const dbOrigin = (records as any[]).length - brandOrigin;
+const evid = new Map<string, number>();
+for (const r of (risk as any).records) evid.set(r.evidence_level, (evid.get(r.evidence_level) ?? 0) + 1);
+const evidList = [...evid.entries()].sort();
+const types = new Map<string, number>();
+for (const r of (risk as any).records) types.set(r.event_type, (types.get(r.event_type) ?? 0) + 1);
+const inactive = clients.filter((c) => c.sourceStatus === 'archived' || c.sourceStatus === 'not-found');
+const nodes = [
+  articleNode({ type: 'Article', url, headline: h1, description, published: SITE.launched, modified: SITE.today, section: '年度研究', keywords: ['2026机场推荐', '2026年度机场'] }),
+  itemListNode('2026 年度编辑推荐（2026-12-12 确定）', top12.map((t) => ({ name: t.provider.name, url: `/providers/${t.slug}/` }))),
+];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="年度档案 · 2026" crumbs={[{ name: '2026 年度档案', url }]} toc={[{ depth: 2, slug: 'scope', text: '档案范围' }, { depth: 2, slug: 'picks', text: '2026 年度编辑推荐' }, { depth: 2, slug: 'tests', text: '测试记录时间线' }, { depth: 2, slug: 'policy', text: '订阅政策变化' }, { depth: 2, slug: 'risk', text: '公开风险研究汇总' }, { depth: 2, slug: 'clients', text: '客户端项目状态' }, { depth: 2, slug: 'to2027', text: '带入 2027 的基线' }]} published={SITE.launched} modified={SITE.today} nodes={nodes} dataNote={`品牌资料 ${dataDate}`}>
+  <p class="lede">这里保存 2026 年度实际拥有的资料：2026机场推荐的编辑顺序、{providers.length} 家品牌在 {dataDate} 的套餐与订阅政策、2026 年 4 月至 12 月登记的测试记录、2026 年 12 月整理的公开风险资料，以及客户端项目在 2026-12-12 的状态。2027 年的内容只在拿到新资料后更新，并与这份基线对照。</p>
+
+  <h2 id="scope" class="section-title">档案范围</h2>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">2026 年度档案包含的资料</caption>
+      <thead><tr><th>资料</th><th>时间</th><th>数量</th><th>性质</th></tr></thead>
+      <tbody>
+        <tr><td>机场品牌资料库</td><td class="num">{dataDate}</td><td class="num">{providers.length} 家</td><td>品牌公开资料整理，价格与订阅政策为品牌说明</td></tr>
+        <tr><td>测试记录登记</td><td class="num">{months[0]?.[0]} 至 {months[months.length - 1]?.[0]}</td><td class="num">{(records as any[]).length} 条</td><td>品牌方提供 {brandOrigin} 条，资料库登记 {dbOrigin} 条；均为单次记录</td></tr>
+        <tr><td>测速 / 延迟整理图</td><td class="num">2026-11 至 2026-12</td><td class="num">{speedtests.items.length} 份</td><td>站长提供，本站转录未复核</td></tr>
+        <tr><td>公开风险研究</td><td class="num">{(risk as any).researched_at}</td><td class="num">{(risk as any).records.length} 条记录</td><td>证据分级 E1–E4，含官方公告与社区报告</td></tr>
+        <tr><td>客户端版本基线</td><td class="num">{SITE.today}</td><td class="num">{clients.length} 个项目</td><td>GitHub Releases API / iTunes Lookup API</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="picks" class="section-title">2026 年度编辑推荐</h2>
+  <Disclosure compact />
+  <p>2026 年度的编辑推荐顺序于 2026-12-12 确定，与 2027 年度选购入口使用同一顺序；它是编辑判断，不是测试成绩。价格为 {dataDate} 资料。</p>
+  <ol>
+    {top12.map(({ provider: p }) => <li><a href={`/providers/${p.slug}/`}>{p.name}</a> <span class="small muted">· 入门 {cny(p.pricing.entryMonthly?.price)}/月 · 资料{p.completeness}</span></li>)}
+  </ol>
+  <p>完整对比表与逐家资料要点见<a href="/ranking/">年度机场排行榜</a>。</p>
+
+  <h2 id="tests" class="section-title">测试记录时间线</h2>
+  <p>2026 年登记的测试记录按月份分布如下。7 月集中出现的是品牌方提供的测速与解锁检测；11–12 月是客户端延迟整理图与资料库登记的站长测速。所有记录都是单次的，测试环境多未完整登记。</p>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">测试记录按月份</caption>
+      <thead><tr><th>月份</th><th>记录数</th><th>分布</th></tr></thead>
+      <tbody>{months.map(([m, n]) => <tr><td class="num">{m}</td><td class="num">{n}</td><td><span class="spark" style={`width:${n * 14}px`}></span></td></tr>)}</tbody>
+    </table>
+  </div>
+  <p>这些记录为什么不能用来排名，见<a href="/network/stable-nodes/">稳定节点</a>与<a href="/assessment/">年度综合评价方法</a>。</p>
+
+  <h2 id="policy" class="section-title">订阅政策变化</h2>
+  <div class="prose">
+    <ul>
+      <li><strong>2026-11-06：</strong>资料库收录的一份通知称“暂时停止提供第三方客户端订阅链接，推荐官网客户端下载”，理由是异常流量攻击与订阅接口安全升级，并表示恢复时间无法承诺。</li>
+      <li><strong>{dataDate}：</strong>{providers.length} 家品牌资料都写明支持导入 Clash、Shadowrocket，但订阅链接需要联系客服获取；没有品牌写明可在用户中心自助复制。</li>
+    </ul>
+    <p>这条时间线说明第三方订阅政策会在短时间内变化，详细分析见<a href="/subscription/">第三方订阅知识</a>与<a href="/compatibility/">客户端兼容性表</a>。</p>
+  </div>
+
+  <h2 id="risk" class="section-title">公开风险研究汇总</h2>
+  <p>2026 年 12 月整理的公开风险资料共 {(risk as any).records.length} 条记录（另有 {(risk as any).additional_leads.length} 条未核实线索不计入）。按证据等级与事件类型统计：</p>
+  <div class="grid grid--2">
+    <div class="table-wrap"><table><caption class="sr-only">证据等级</caption><thead><tr><th>证据等级</th><th>记录数</th></tr></thead><tbody>{evidList.map(([k, v]) => <tr><td>{k}</td><td class="num">{v}</td></tr>)}</tbody></table></div>
+    <div class="table-wrap"><table><caption class="sr-only">事件类型</caption><thead><tr><th>事件类型</th><th>记录数</th></tr></thead><tbody>{[...types.entries()].map(([k, v]) => <tr><td>{k}</td><td class="num">{v}</td></tr>)}</tbody></table></div>
+  </div>
+  <p class="small">资料库收录的 {providers.length} 家品牌中，只有极连云与一条记录名称相近（证据等级 E4 单一社区报告，名称是否同一品牌无法确认），详见其品牌档案。评估方法见<a href="/security/provider-risk/">机场品牌风险</a>。</p>
+
+  <h2 id="clients" class="section-title">客户端项目状态（2026-12-12）</h2>
+  <ul>
+    {inactive.map((c) => <li><strong>{c.name}</strong>：{c.sourceStatus === 'archived' ? 'GitHub 显示已归档（只读）' : 'GitHub API 返回 404，仓库已不可访问'}。{c.page && <a href={c.page}>相关词条</a>}</li>)}
+  </ul>
+  <p>其余项目的正式版与预发布版见<a href="/releases/">客户端更新资讯</a>。</p>
+
+  <h2 id="to2027" class="section-title">带入 2027 的基线</h2>
+  <div class="prose">
+    <p>2027 年度更新会以这份档案为对照：价格变化以新的资料日期记录，兼容性只有在实际导入后才会从“品牌称兼容”改为“已实际验证”，客户端版本只在来源真实变化时记录。2026 与 2027 的数据会在页面上分别标注所属时间，不混用。</p>
+    <p>2027 年度选购入口见首页的 <a href="/">2027机场推荐</a>。</p>
+  </div>
+  <AuthorCard />
+</Wiki>

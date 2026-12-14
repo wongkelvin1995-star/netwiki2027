@@ -1,0 +1,38 @@
+---
+// ai-tools.json 由核查流程生成；文件不存在时不渲染（不输出空壳）。
+const mods = import.meta.glob('../data/ai-tools.json', { eager: true }) as Record<string, any>;
+const data = Object.values(mods)[0]?.default ?? Object.values(mods)[0] ?? null;
+interface Props { page?: string }
+const { page } = Astro.props;
+const tools: any[] = data?.tools ?? [];
+const one = page ? tools.find((t) => t.page === page) : null;
+const list = one ? [one] : tools;
+const host = (u?: string | null) => (u ? new URL(u).host : null);
+---
+{list.length > 0 && (
+  <section class="panel" aria-label="官方入口核查">
+    <div class="panel__head">
+      <p class="panel__title">{one ? `${one.name} 官方入口核查` : 'AI 工具官方入口核查表'}</p>
+      <span class="panel__meta">核查日期 {data.checkedAt} · 只登记实际打开验证过的官方地址</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">AI 工具官方入口</caption>
+        <thead><tr><th>工具</th><th>开发组织</th><th>官方入口</th><th>服务状态页</th><th>隐私政策</th><th>价格 / 方案页</th></tr></thead>
+        <tbody>
+          {list.map((t) => (
+            <tr>
+              <td>{one ? t.name : <a href={t.page}>{t.name}</a>}</td>
+              <td>{t.organization}</td>
+              <td>{t.officialUrl ? <a href={t.officialUrl} rel="noopener">{host(t.officialUrl)}</a> : '—'}</td>
+              <td>{t.statusUrl ? <a href={t.statusUrl} rel="noopener">{host(t.statusUrl)}</a> : <span class="muted">未确认</span>}</td>
+              <td>{t.privacyUrl ? <a href={t.privacyUrl} rel="noopener">查看</a> : '—'}</td>
+              <td>{t.pricingUrl ? <a href={t.pricingUrl} rel="noopener">查看</a> : <span class="muted">未确认</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin:0">模型名称、价格与功能变化很快，本表只登记入口地址；具体内容以官方页面为准。本站不是任何 AI 服务的官方网站。</p>
+  </section>
+)}

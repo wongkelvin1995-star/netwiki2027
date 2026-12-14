@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import Wiki from '../../layouts/Wiki.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import { webPageNode, itemListNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/network/';
+const title = '网络百科：代理协议、DNS、延迟与线路术语';
+const h1 = '网络百科：代理协议、DNS、延迟、丢包与专线术语';
+const description = '网络百科词条索引：代理、DNS、HTTPS、V2Ray、Xray、延迟、丢包、抖动、IEPL / IPLC 专线、IP 类型等术语的定义、工作原理、常见误解与风险，供理解客户端与订阅时查阅。';
+const entries = (await getCollection('wiki'))
+  .filter((e) => e.data.url.startsWith('/network/') && e.data.url !== '/network/')
+  .sort((a, b) => a.data.breadcrumb.localeCompare(b.data.breadcrumb, 'zh'));
+const nodes = [
+  webPageNode({ type: 'CollectionPage', url, name: h1, description, modified: SITE.today, published: SITE.launched }),
+  itemListNode('网络百科词条', entries.map((e) => ({ name: e.data.breadcrumb, url: e.data.url }))),
+];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="网络百科" crumbs={[{ name: '网络百科', url }]} toc={[{ depth: 2, slug: 'lookup', text: '术语速查' }, { depth: 2, slug: 'reading', text: '阅读顺序建议' }, { depth: 2, slug: 'scope', text: '编写原则' }]} published={SITE.launched} modified={SITE.today} nodes={nodes}>
+  <p class="lede">网络百科收录与第三方客户端、订阅和线路相关的基础术语，共 {entries.length} 个词条。每个词条都包含定义、工作原理、相关术语、常见误解、实际应用、风险与资料来源；术语解释以 RFC、项目官方文档等一手资料为准。</p>
+
+  <h2 id="lookup" class="section-title">术语速查</h2>
+  <form class="filter-form" id="term-form" hidden role="search" aria-label="筛选网络术语">
+    <label>输入关键词筛选词条<input type="search" name="q" id="term-q" placeholder="例如：DNS、延迟、专线" autocomplete="off" /></label>
+    <p class="small muted" id="term-count" aria-live="polite"></p>
+  </form>
+  <div class="table-wrap">
+    <table id="term-table">
+      <caption class="sr-only">网络百科词条</caption>
+      <thead><tr><th>词条</th><th>简介</th></tr></thead>
+      <tbody>
+        {entries.map((e) => (
+          <tr data-text={`${e.data.breadcrumb} ${e.data.keyword} ${e.data.secondary.join(' ')} ${e.data.description}`.toLowerCase()}>
+            <td class="nowrap"><a href={e.data.url}>{e.data.breadcrumb}</a></td>
+            <td class="small cell-wide">{e.data.description}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="reading" class="section-title">阅读顺序建议</h2>
+  <div class="prose">
+    <ol>
+      <li>先理解“代理”与“DNS”：它们决定了流量怎样被转发、域名怎样被解析。</li>
+      <li>再看协议与内核：V2Ray、Xray 这类内核负责实现协议，客户端只是它们的图形界面，见文章<a href="/articles/gui-client-vs-core/">图形客户端与内核的区别</a>。</li>
+      <li>最后看质量指标：延迟、丢包、抖动，以及专线与 IP 类型这些影响体验的线路因素，见文章<a href="/articles/latency-loss-jitter/">延迟、丢包与抖动</a>。</li>
+    </ol>
+  </div>
+
+  <h2 id="scope" class="section-title">编写原则</h2>
+  <div class="prose">
+    <p>网络百科只解释概念，不提供规避网络管理、破解认证或获取未授权服务的方法。涉及具体软件功能时，以该项目官方文档为准，并在词条末尾列出资料来源。使用任何网络服务都应遵守所在地法律法规。</p>
+  </div>
+  <AuthorCard />
+</Wiki>
+
+<script is:inline>
+(function () {
+  var form = document.getElementById('term-form'), q = document.getElementById('term-q'), table = document.getElementById('term-table');
+  if (!form || !q || !table) return;
+  form.hidden = false;
+  var rows = Array.prototype.slice.call(table.tBodies[0].rows), count = document.getElementById('term-count');
+  function apply() {
+    var v = q.value.trim().toLowerCase(), n = 0;
+    rows.forEach(function (tr) { var ok = !v || tr.dataset.text.indexOf(v) >= 0; tr.hidden = !ok; if (ok) n++; });
+    count.textContent = v ? '找到 ' + n + ' 个词条' : '';
+  }
+  q.addEventListener('input', apply);
+  form.addEventListener('submit', function (e) { e.preventDefault(); apply(); });
+})();
+</script>

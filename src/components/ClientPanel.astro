@@ -1,0 +1,60 @@
+---
+import { getClient, KIND_LABEL, STATUS_LABEL, ymd } from '../lib/data';
+interface Props { id: string; recent?: boolean }
+const { id, recent = false } = Astro.props;
+const c = getClient(id);
+const isApp = c?.source === 'appstore';
+---
+{c && (
+  <section class="panel" aria-label={`${c.name} 版本与来源面板`}>
+    <div class="panel__head">
+      <p class="panel__title">{c.name} · 版本与来源面板</p>
+      <span class="panel__meta">数据来源：{isApp ? `Apple iTunes Lookup API（${(c.storeCountry ?? 'us').toUpperCase()} 区商店）` : 'GitHub Releases API'} · 核对于 {ymd(c.checkedAt)}</span>
+    </div>
+    <dl class="kv">
+      <div><dt>类型</dt><dd>{KIND_LABEL[c.kind] ?? c.kind}</dd></div>
+      <div><dt>来源状态</dt><dd><span class={`badge ${c.sourceStatus === 'ok' ? 'badge--ok' : c.sourceStatus === 'archived' ? 'badge--pre' : 'badge--bad'}`}>{STATUS_LABEL[c.sourceStatus] ?? c.sourceStatus}</span></dd></div>
+      {isApp ? (
+        <>
+          <div><dt>商店名称</dt><dd>{c.trackName}</dd></div>
+          <div><dt>开发者（商店显示）</dt><dd>{c.developer ?? '—'}</dd></div>
+          <div><dt>当前版本</dt><dd><code>{c.stableVersion ?? '—'}</code></dd></div>
+          <div><dt>当前版本发布</dt><dd class="num">{ymd(c.publishedAt)}</dd></div>
+          <div><dt>价格（核对时）</dt><dd>{c.formattedPrice ?? '—'}{c.currency ? ` · ${c.currency}` : ''}</dd></div>
+          <div><dt>最低系统版本</dt><dd>iOS {c.minimumOsVersion ?? '—'}</dd></div>
+        </>
+      ) : (
+        <>
+          <div><dt>项目仓库</dt><dd>{c.repositoryOwner ? `${c.repositoryOwner}/${c.repositoryName}` : '—'}</dd></div>
+          <div><dt>最新正式版</dt><dd>{c.stableUrl ? <a href={c.stableUrl} rel="noopener"><code>{c.stableVersion}</code></a> : <code>{c.stableVersion ?? '—'}</code>}</dd></div>
+          <div><dt>正式版发布</dt><dd class="num">{ymd(c.publishedAt)}</dd></div>
+          <div><dt>预发布版</dt><dd>{c.prereleaseVersion ? <><a href={c.prereleaseUrl} rel="noopener"><code>{c.prereleaseVersion}</code></a> <span class="badge badge--pre">Pre-release</span></> : '暂无比正式版更新的预发布'}</dd></div>
+          {c.prereleaseVersion && <div><dt>预发布日期</dt><dd class="num">{ymd(c.prereleasePublishedAt)}</dd></div>}
+          <div><dt>许可证（GitHub 识别）</dt><dd>{c.license ?? '未识别'}</dd></div>
+        </>
+      )}
+      <div><dt>平台{isApp ? '（商店支持设备）' : '（按发布附件判断）'}</dt><dd>{c.supportedPlatforms?.length ? c.supportedPlatforms.join(' / ') : '—'}</dd></div>
+      <div><dt>原始发布渠道</dt><dd><a href={isApp ? c.sourceUrl : (c.releasesUrl ?? c.sourceUrl)} rel="noopener">{isApp ? 'App Store 商品页' : 'GitHub Releases'}</a></dd></div>
+    </dl>
+    {c.statusNote && <p class="small" style="margin:10px 0 0">{c.statusNote}</p>}
+    <p class="small muted" style="margin:10px 0 0">
+      {isApp
+        ? '价格、版本与上架情况因地区商店而不同，以你所在地区的 App Store 页面为准。本站不提供安装包、共享账号或任何非官方渠道。'
+        : '版本由脚本从 GitHub Releases 读取，区分正式版（Latest / 非 Pre-release）与预发布版；本站不提供安装包镜像，请只从上面的原始发布渠道获取。'}
+      {c.platformsBasis && ` 平台依据：${c.platformsBasis}。`}
+    </p>
+    {recent && c.recentReleases?.length > 0 && (
+      <div class="table-wrap" style="margin-top:12px">
+        <table>
+          <caption class="sr-only">{c.name} 最近发布记录</caption>
+          <thead><tr><th>版本标签</th><th>类型</th><th>发布日期（UTC）</th></tr></thead>
+          <tbody>
+            {c.recentReleases.map((r: any) => (
+              <tr><td><a href={r.url} rel="noopener"><code>{r.tag}</code></a></td><td>{r.prerelease ? <span class="badge badge--pre">预发布</span> : <span class="badge badge--ok">正式版</span>}</td><td class="num">{ymd(r.publishedAt)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+)}

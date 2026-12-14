@@ -1,0 +1,63 @@
+---
+import { SITE } from '../data/site';
+import { clientsCheckedAt, dataDate } from '../lib/data';
+---
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <h2>NetWiki 2027 · 网络百科</h2>
+      <p>第三方客户端资料库、跨客户端兼容性研究、2026–2027 年度机场资料与网络 / AI 工具知识。本站不是维基百科，也不是 Clash、v2rayN、Shadowrocket 或任何软件、AI 服务的官方网站。</p>
+      <p class="small">品牌资料日期 {dataDate} · 客户端版本核对 {clientsCheckedAt.slice(0, 10)}</p>
+    </div>
+    <div>
+      <h2>年度研究</h2>
+      <ul>
+        <li><a href="/">2027 机场推荐</a></li>
+        <li><a href="/annual/2026/">2026 年度档案</a></li>
+        <li><a href="/ranking/">年度排行榜</a></li>
+        <li><a href="/compatibility/">客户端兼容性表</a></li>
+        <li><a href="/providers/">品牌资料库</a></li>
+        <li><a href="/selection/">机场筛选中心</a></li>
+        <li><a href="/pricing/">套餐价格与成本</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>客户端百科</h2>
+      <ul>
+        <li><a href="/clients/clash/">Clash</a></li>
+        <li><a href="/clients/v2rayn/">v2rayN</a></li>
+        <li><a href="/clients/shadowrocket/">Shadowrocket</a></li>
+        <li><a href="/clients/">全部客户端</a></li>
+        <li><a href="/releases/">客户端更新资讯</a></li>
+        <li><a href="/subscription/">第三方订阅知识</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>知识与安全</h2>
+      <ul>
+        <li><a href="/network/">网络百科</a></li>
+        <li><a href="/ai/">AI 工具百科</a></li>
+        <li><a href="/security/">网络安全</a></li>
+        <li><a href="/articles/">原创研究文章</a></li>
+        <li><a href="/changelog/">更新日志</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>关于本站</h2>
+      <ul>
+        <li><a href="/about/">关于 NetWiki</a></li>
+        <li><a href={SITE.author.url}>作者：凯文</a></li>
+        <li><a href="/methodology/">评价方法</a></li>
+        <li><a href="/editorial-policy/">编辑政策</a></li>
+        <li><a href="/disclosure/">商业关系披露</a></li>
+        <li><a href="/sources/">资料来源</a></li>
+        <li><a href="/contact/">联系我们</a></li>
+        <li><a href="/privacy/">隐私政策</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__legal">
+    <p>商业关系披露：本站部分页面含机场品牌推广链接（标记为 rel="sponsored"），读者通过这些链接注册或购买时，本站可能获得返利。编辑推荐顺序不等于客观测试成绩，详见<a href="/disclosure/">商业关系披露</a>。请遵守所在地法律法规与各服务的使用条款。</p>
+    <p>© 2026 NetWiki 2027 · 作者与编辑：凯文 · 软件名称与商标归各自权利人所有。</p>
+  </div>
+</footer>

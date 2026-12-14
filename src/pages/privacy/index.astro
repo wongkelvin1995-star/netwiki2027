@@ -1,0 +1,30 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import { webPageNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/privacy/';
+const title = '隐私说明：本站收集与不收集的信息';
+const h1 = 'NetWiki 2027 隐私说明';
+const description = 'NetWiki 2027 是静态网站：不设账号、不放统计脚本与广告追踪、不收集订阅链接；站内搜索在浏览器本地完成。本页说明托管服务可能处理的访问信息与外部链接的隐私影响。';
+const nodes = [webPageNode({ url, name: h1, description, modified: SITE.today, published: SITE.launched })];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="关于本站" crumbs={[{ name: '隐私说明', url }]} toc={[{ depth: 2, slug: 'collect', text: '本站不收集什么' }, { depth: 2, slug: 'hosting', text: '托管服务' }, { depth: 2, slug: 'external', text: '外部链接' }, { depth: 2, slug: 'email', text: '邮件联系' }]} published={SITE.launched} modified={SITE.today} nodes={nodes}>
+  <div class="prose">
+    <h2 id="collect">本站不收集什么</h2>
+    <ul>
+      <li>不设注册与登录，不使用 Cookie 记录访客，不加载第三方统计、广告或社交分享脚本。</li>
+      <li>没有任何输入订阅链接、账号或密码的功能。本站不会收集、保存或转发你的订阅链接，也请不要把订阅链接发给任何陌生人或网站。</li>
+      <li>站内搜索与筛选在你的浏览器本地完成，搜索词不会发送给本站服务器以外的任何服务；搜索页设为不收录。</li>
+    </ul>
+
+    <h2 id="hosting">托管服务</h2>
+    <p>本站以静态文件形式托管在 Cloudflare Pages。和所有网站一样，托管服务商在传输网页时会处理访问者的 IP 地址、浏览器标识等技术信息，用于安全防护与故障排查，具体以 Cloudflare 的隐私政策为准。本站没有开启额外的访问分析。</p>
+
+    <h2 id="external">外部链接</h2>
+    <p>点击 GitHub、App Store、机场官网或 AI 服务的链接后，你将离开本站，对方网站按其自己的隐私政策处理信息。机场推广链接带有推广参数，对方可以据此知道你来自本站。</p>
+
+    <h2 id="email">邮件联系</h2>
+    <p>如果你通过邮件联系，邮件地址与内容只用于回复和纠错，不会公开或提供给第三方。</p>
+  </div>
+</Wiki>

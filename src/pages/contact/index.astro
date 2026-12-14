@@ -1,0 +1,33 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import { webPageNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/contact/';
+const title = '联系 NetWiki 2027：纠错与资料补充';
+const h1 = '联系 NetWiki 2027';
+const description = '通过电子邮件联系 NetWiki 2027 的作者凯文：报告错误或过期信息、补充品牌或客户端资料、提出版权与商标问题。本站不通过邮件提供订阅、账号或软件安装包。';
+const nodes = [webPageNode({ type: 'ContactPage', url, name: h1, description, modified: SITE.today, published: SITE.launched })];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="关于本站" crumbs={[{ name: '联系方式', url }]} toc={[{ depth: 2, slug: 'email', text: '电子邮件' }, { depth: 2, slug: 'what', text: '可以联系什么' }, { depth: 2, slug: 'not', text: '无法处理的请求' }]} published={SITE.launched} modified={SITE.today} nodes={nodes}>
+  <div class="prose">
+    <h2 id="email">电子邮件</h2>
+    <p><a href={`mailto:${SITE.author.email}`}>{SITE.author.email}</a>（作者：<a href="/author/kelvin/" rel="author">凯文</a>）</p>
+    <p>本站没有表单，也不收集任何其他联系资料。邮件中请不要附上你的订阅链接、账号密码或其他凭据。</p>
+
+    <h2 id="what">可以联系什么</h2>
+    <ul>
+      <li>页面中的错误或过期信息：请写明页面地址和需要更正的内容，最好附上原始资料链接。</li>
+      <li>品牌方的资料更正或异议：请提供可核实的官方资料。</li>
+      <li>客户端开发者对渠道或描述的更正。</li>
+      <li>版权、商标与图片使用问题。</li>
+    </ul>
+
+    <h2 id="not">无法处理的请求</h2>
+    <ul>
+      <li>代购、代开订阅或提供共享账号。</li>
+      <li>发送客户端安装包或“免费版”。</li>
+      <li>付费调整推荐顺序或评分。</li>
+    </ul>
+  </div>
+</Wiki>

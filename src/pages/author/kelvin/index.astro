@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import Wiki from '../../../layouts/Wiki.astro';
+import { SITE } from '../../../data/site';
+import { abs, personNode } from '../../../lib/seo';
+import { toISODate } from '../../../lib/data';
+
+const url = '/author/kelvin/';
+const title = '关于凯文｜第三方客户端与网络知识研究作者';
+const h1 = '凯文 · 第三方客户端与网络知识研究作者';
+const description = '作者凯文在 NetWiki 2027 的研究方向、资料核查方法、客户端版本与兼容性记录方式、商业关系披露与纠错机制，以及凯文在本站发布和编辑的文章。';
+const articles = (await getCollection('articles')).sort((a, b) => +b.data.updatedDate - +a.data.updatedDate || (a.data.plan ?? 99) - (b.data.plan ?? 99));
+const wikiCount = (await getCollection('wiki')).length;
+const nodes = [
+  {
+    '@type': 'ProfilePage',
+    '@id': `${abs(url)}#profilepage`,
+    url: abs(url),
+    name: title,
+    description,
+    inLanguage: 'zh-CN',
+    dateCreated: SITE.launched,
+    dateModified: SITE.today,
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    mainEntity: { '@id': `${SITE.url}/author/kelvin/#person` },
+  },
+  personNode(true),
+];
+---
+<Wiki title={title} fullTitle={false} description={description} path={url} h1={h1} eyebrow="作者" crumbs={[{ name: '作者：凯文', url }]} toc={[{ depth: 2, slug: 'about', text: '关于凯文' }, { depth: 2, slug: 'focus', text: '在本站的研究重点' }, { depth: 2, slug: 'principles', text: '内容创作理念' }, { depth: 2, slug: 'verify', text: '资料核查方法' }, { depth: 2, slug: 'scoring', text: '推荐与评价体系' }, { depth: 2, slug: 'editing', text: '编辑审核标准' }, { depth: 2, slug: 'disclosure', text: '商业关系披露' }, { depth: 2, slug: 'corrections', text: '内容纠错机制' }, { depth: 2, slug: 'works', text: '凯文发布与编辑的文章' }, { depth: 2, slug: 'contact', text: '联系方式' }]} published={SITE.launched} modified={SITE.today} nodes={nodes} byline={false}>
+  <header class="author-hero">
+    <img src={SITE.author.avatar} alt="作者凯文的头像" width="160" height="160" />
+    <p>{SITE.author.bioShort}</p>
+  </header>
+
+  <div class="prose">
+    <h2 id="about">关于凯文</h2>
+    <p>凯文是一名网络爱好者，关注机场服务、网络加速技术及互联网连接体验，在 NetWiki 2027 担任作者与编辑。在这个网站上，凯文把重点放在“客户端”这一层：Clash、v2rayN、Shadowrocket 这些第三方软件分别由谁维护、从哪里获取、最新版本是什么，以及一家机场的订阅能不能在这些客户端里使用。</p>
+    <p>这样安排，是因为读者在选购和使用时最常遇到的困惑往往不在价格，而在“买了之后能不能用、用哪个软件”。凯文的做法是先读原始资料再下结论：客户端版本直接读取 GitHub 与 App Store 的公开接口；机场资料来自站长资料库，品牌宣称一律标注为品牌说明；品牌资料没有提到的客户端，就写“品牌未提及”，不根据协议名称推断。</p>
+    <p>网站同时整理网络基础知识与 AI 工具资料，方便没有技术背景的读者看懂延迟、丢包、DNS、专线等术语。最终的选择仍由读者根据自己的设备、预算与用途作出。</p>
+
+    <h2 id="focus">在本站的研究重点</h2>
+    <ul>
+      <li><strong>客户端使用与维护状态：</strong>Clash 家族、v2rayN / v2rayNG、Shadowrocket 与其他 Apple 平台客户端的官方发布渠道、正式版与预发布版、项目是否仍在维护。</li>
+      <li><strong>订阅与兼容性：</strong>机场是否提供第三方订阅、适用哪些套餐、是否需要人工申请，以及各客户端的兼容状态与证据来源。</li>
+      <li><strong>机场品牌资料研究：</strong>品牌套餐、流量规则、退款条款与运营风险记录的整理与核对。</li>
+      <li><strong>套餐价格与使用成本：</strong>月均价、每 GB 单价与流量重置等条件对实际成本的影响。</li>
+      <li><strong>网络基础知识：</strong>代理、DNS、延迟、丢包、专线与 IP 类型等概念的通俗解释。</li>
+    </ul>
+
+    <h2 id="principles">内容创作理念</h2>
+    <p>内容以帮助读者理解不同网络服务与客户端的特点、使用条件和选择方法为核心，通过品牌资料整理、价格对比和技术知识解读，为不同预算、设备和使用场景的读者提供参考。凯文重视资料来源、信息时效性、推荐依据与商业关系透明度，不仅凭宣传内容或推广收益判断服务质量。</p>
+
+    <h2 id="verify">资料核查方法</h2>
+    <ul>
+      <li>每个字段标注资料状态：已实际验证、品牌称兼容、指定套餐支持、需人工申请、有证据不支持、品牌未提及。</li>
+      <li>来自品牌方的信息标注为品牌说明；本站目前没有可引用的作者亲自测试资料，因此不使用“实测”一类的说法。资料库中收录的测速截图会写明来源、时间与局限。</li>
+      <li>客户端版本只取自开发者的 GitHub Releases 与 App Store；读取失败时保留上次记录并标注，不填写猜测的版本号。</li>
+      <li>价格、节点与运营状态都注明资料日期。详细方法见<a href="/methodology/">研究方法</a>。</li>
+    </ul>
+
+    <h2 id="scoring">推荐与评价体系</h2>
+    <p>本站的年度评估采用 100 分基准：客户端兼容性 25、稳定性 20、订阅权限 15、价格 15、设备与平台 10、运营与售后 10、IP 与解锁 5。目前各品牌都缺少可比较的测试资料，所以总分一律显示“暂无评分”；缺失资料不记 0 分，也不记满分。见<a href="/assessment/">年度评估方法</a>。首页与<a href="/ranking/">编辑推荐 TOP 12</a>是编辑排序，与资料排序分开展示。</p>
+
+    <h2 id="editing">编辑审核标准</h2>
+    <p>每个页面只回答一个主要问题；与已有词条重复的选题并入原词条，不另建近似页面。发布时间是首次公开的时间，“最后更新”只在事实、数据或结论发生变化时修改。编辑规则全文见<a href="/editorial-policy/">编辑政策</a>。</p>
+
+    <h2 id="disclosure">商业关系披露</h2>
+    <p>本站部分机场链接带有推广参数：读者通过这些链接注册或购买时，本站可能获得返利。这些链接都标注 <code>rel="sponsored nofollow"</code>，并在相关页面开头说明。凯文不是任何机场品牌的站长或运营者，本站没有自有品牌。与各品牌的其他合作关系仍在逐一登记中，登记完成前本站不声称“无利益关系”或“独立评测”。详见<a href="/disclosure/">商业关系披露</a>。</p>
+
+    <h2 id="corrections">内容纠错机制</h2>
+    <p>发现信息有误或已经过期，可以通过下方邮箱告诉凯文。收到反馈后会先核实；确认有误会更正正文，在<a href="/changelog/">更新日志</a>中记录，并如实更新页面的修改时间。品牌方提出异议时，同样以可核实的资料为准处理。</p>
+
+    <h2 id="works">凯文发布与编辑的文章</h2>
+    <p>本站的 {wikiCount} 个百科词条与以下 {articles.length} 篇研究文章署名均为凯文。百科词条按主题收录在<a href="/clients/">客户端百科</a>、<a href="/subscription/">订阅知识</a>、<a href="/network/">网络百科</a>、<a href="/ai/">AI 工具百科</a>与<a href="/security/">网络安全</a>中。</p>
+  </div>
+  <ul class="article-list">
+    {articles.map((a) => (
+      <li><a href={`/articles/${a.id}/`}>{a.data.h1 ?? a.data.title}</a><p class="small muted">{a.data.category} · 更新于 <time datetime={toISODate(a.data.updatedDate)}>{toISODate(a.data.updatedDate)}</time></p></li>
+    ))}
+  </ul>
+  <div class="prose">
+    <h2 id="contact">联系方式</h2>
+    <p>电子邮箱：<a href={`mailto:${SITE.author.email}`}>{SITE.author.email}</a>。用于纠错、资料补充与版权问题；本站不通过邮件提供订阅、账号或任何软件安装包。</p>
+  </div>
+</Wiki>

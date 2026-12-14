@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import Wiki from '../../layouts/Wiki.astro';
+import AiToolsPanel from '../../components/AiToolsPanel.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import { webPageNode, itemListNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/ai/';
+const title = 'AI工具百科：ChatGPT、Claude、Gemini 与 DeepSeek';
+const h1 = 'AI 工具百科：ChatGPT、Claude、Gemini、DeepSeek、Grok 与 Perplexity';
+const description = 'AI 工具百科：ChatGPT、Claude、Gemini、DeepSeek、Grok、Perplexity 的开发组织、官方入口、服务状态页与隐私政策，以及使用 AI 服务时常见的网络问题与隐私注意事项，资料以官方页面为准。';
+const entries = (await getCollection('wiki')).filter((e) => e.data.url.startsWith('/ai/') && e.data.url !== '/ai/');
+const order = ['/ai/chatgpt/', '/ai/claude/', '/ai/gemini/', '/ai/deepseek/', '/ai/grok/', '/ai/perplexity/', '/ai/compare/', '/ai/network-issues/', '/ai/status/'];
+entries.sort((a, b) => (order.indexOf(a.data.url) + 99) % 99 - (order.indexOf(b.data.url) + 99) % 99);
+const tools = entries.filter((e) => !['/ai/compare/', '/ai/network-issues/', '/ai/status/'].includes(e.data.url));
+const guides = entries.filter((e) => ['/ai/compare/', '/ai/network-issues/', '/ai/status/'].includes(e.data.url));
+const nodes = [
+  webPageNode({ type: 'CollectionPage', url, name: h1, description, modified: SITE.today, published: SITE.launched }),
+  itemListNode('AI 工具词条', entries.map((e) => ({ name: e.data.breadcrumb, url: e.data.url }))),
+];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="AI 工具百科" crumbs={[{ name: 'AI 工具百科', url }]} toc={[{ depth: 2, slug: 'tools', text: '工具词条' }, { depth: 2, slug: 'entrances', text: '官方入口核查' }, { depth: 2, slug: 'guides', text: '对比与常见问题' }, { depth: 2, slug: 'principles', text: '编写原则' }]} published={SITE.launched} modified={SITE.today} nodes={nodes}>
+  <p class="lede">AI 工具百科整理主流 AI 助手的基本资料：由谁开发、官方入口在哪里、服务状态与隐私政策怎么查。模型名称、价格与功能变化很快，词条只写可以从官方页面核实的内容，具体以官方页面为准。</p>
+
+  <h2 id="tools" class="section-title">工具词条</h2>
+  <div class="grid grid--3">
+    {tools.map((e) => (
+      <a class="card card--link" href={e.data.url}>
+        <h3>{e.data.breadcrumb}</h3>
+        <p class="small">{e.data.description}</p>
+      </a>
+    ))}
+  </div>
+
+  <h2 id="entrances" class="section-title">官方入口核查</h2>
+  <AiToolsPanel />
+
+  <h2 id="guides" class="section-title">对比与常见问题</h2>
+  <ul>
+    {guides.map((e) => <li><a href={e.data.url}>{e.data.h1}</a><br /><span class="small muted">{e.data.description}</span></li>)}
+  </ul>
+
+  <h2 id="principles" class="section-title">编写原则</h2>
+  <div class="prose">
+    <ul>
+      <li>本站不是任何 AI 服务的官方网站，也不代售账号、不提供共享账号或绕过地区限制的方法。</li>
+      <li>只登记实际打开验证过的官方地址；没有确认的状态页或价格页标注“未确认”。</li>
+      <li>不比较模型“谁更强”，不引用来源不明的跑分；需要对比时，只对比官方公开的产品形态与政策。</li>
+      <li>与隐私相关的建议见文章<a href="/articles/ai-privacy/">使用 AI 工具时的隐私注意事项</a>。</li>
+    </ul>
+  </div>
+  <AuthorCard />
+</Wiki>

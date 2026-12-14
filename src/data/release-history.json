@@ -1,0 +1,191 @@
+{
+  "events": [
+    {
+      "clientId": "v2rayn",
+      "name": "v2rayN",
+      "channel": "baseline",
+      "to": "7.25.6",
+      "prerelease": "8.0.4",
+      "publishedAt": "2026-10-11T05:59:58Z",
+      "detectedAt": "2026-12-12T11:27:18.986Z",
+      "url": "https://github.com/2dust/v2rayN/releases/tag/7.25.6",
+      "note": "首次登记的基线记录，不代表在此时发布"
+    },
+    {
+      "clientId": "v2rayng",
+      "name": "v2rayNG",
+      "channel": "baseline",
+      "to": "2.3.15",
+      "prerelease": "2.4.5",
+      "publishedAt": "2026-11-01T06:59:32Z",
+      "detectedAt": "2026-12-12T11:27:18.986Z",
+      "url": "https://github.com/2dust/v2rayNG/releases/tag/2.3.15",
+      "note": "首次登记的基线记录，不代表在此时发布"
+    },
+    {
+      "clientId": "clash-verge-rev",
+      "name": "Clash Verge Rev",
+      "channel": "baseline",
+      "to": "v2.5.10",
+      "prerelease": null,
+      "publishedAt": "2026-11-03T10:04:21Z",
+      "detectedAt": "2026-12-12T11:27:18.986Z",
+      "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.5.10",
+      "note": "首次登记的基线记录，不代表在此时发布"
+    },
+    {
+      "clientId": "clash-party",
+      "name": "Clash Party",
+      "channel": "baseline",
+      "to": "v2.0.5",
+      "prerelease": null,
+      "publishedAt": "2026-11-20T04:09:45Z",
+      "detectedAt": "2026-12-12T11:27:18.986Z",
+      "url": "https://github.com/mihomo-party-org/clash-party/releases/tag/v2.0.5",
+      "note": "首次登记的基线记录，不代表在此时发布"
+    },
+    {
+      "clientId": "flclash",
+      "name": "FlClash",
+      "channel": "baseline",
+      "to": "v0.9.5",
+      "prerelease": "v0.9.6-pre.3+1",
+      "publishedAt": "2026-11-26T08:31:49Z",
+      "detectedAt": "2026-12-12T11:27:18.986Z",
+      "url": "https://github.com/concord-net/FlClash/releases/tag/v0.9.5",
+      "note": "首次登记的基线记录，不代表在此时发布"
+    },
+    {
+      "clientId": "mihomo",
+      "name": "Mihomo",
+      "channel": "baseline",
+      "to": "v1.19.35",
+      "prerelease": null,
+      "publishedAt": "2026-12-12T09:47:27Z",
+      "detectedAt": "2026-12-12T11:27:18.986Z",
+      "url": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35",
+      "note": "首次登记的基线记录，不代表在此时发布"
+    },
+    {
+      "clientId": "hiddify",
+      "name": "Hiddify",
+      "channel": "baseline",
+      "to": "v5.9.15",
+      "prerelease": "v6.0.0",
+      "publishedAt": "2026-11-19T07:44:59Z",
+      "detectedAt": "2026-12-12T11:27:18.986Z",
+      "url": "https://github.com/hiddify/hiddify-app/releases/tag/v5.9.15",
+      "note": "首次登记的基线记录，不代表在此时发布"
+    },
+    {
+      "clientId": "sing-box",
+      "name": "sing-box",
+      "channel": "baseline",
+      "to": "v1.14.9",
+      "prerelease": "v1.15.0-beta.1",
+      "publishedAt": "2026-12-11T00:53:01Z",
+      "detectedAt": "2026-12-12T11:27:18.986Z",
+      "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.14.9",
+      "note": "首次登记的基线记录，不代表在此时发布"
+    },
+    {
+      "clientId": "xray-core",
+      "name": "Xray-core",
+      "channel": "baseline",
+      "to": "v26.11.9",
+      "prerelease": null,
+      "publishedAt": "2026-11-09T05:31:16Z",
+      "detectedAt": "2026-12-12T11:27:18.986Z",
+      "url": "https://github.com/XTLS/Xray-core/releases/tag/v26.11.9",
+      "note": "首次登记的基线记录，不代表在此时发布"
+    },
+    {
+      "clientId": "v2ray-core",
+      "name": "V2Ray（v2fly/v2ray-core）",
+      "channel": "baseline",
+      "to": "v5.53.0",
+      "prerelease": "v5.57.2",
+      "publishedAt": "2026-08-02T22:46:29Z",
+      "detectedAt": "2026-12-12T11:27:18.986Z",
+      "url": "https://github.com/v2fly/v2ray-core/releases/tag/v5.53.0",
+      "note": "首次登记的基线记录，不代表在此时发布"
+    },
+    {
+      "clientId": "shadowrocket",
+      "name": "Shadowrocket",
+      "channel": "baseline",
+      "to": "2.2.93",
+      "prerelease": null,
+      "publishedAt": "2026-10-29T03:15:39Z",
+      "detectedAt": "2026-12-12T11:27:18.986Z",
+      "url": "https://apps.apple.com/us/app/shadowrocket/id932747118",
+      "note": "首次登记的基线记录，不代表在此时发布"
+    },
+    {
+      "clientId": "stash",
+      "name": "Stash",
+      "channel": "baseline",
+      "to": "5.1.0",
+      "prerelease": null,
+      "publishedAt": "2026-12-11T14:37:55Z",
+      "detectedAt": "2026-12-12T11:27:18.986Z",
+      "url": "https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349",
+      "note": "首次登记的基线记录，不代表在此时发布"
+    },
+    {
+      "clientId": "surge",
+      "name": "Surge",
+      "channel": "baseline",
+      "to": "6.0.1",
+      "prerelease": null,
+      "publishedAt": "2026-11-19T12:08:03Z",
+      "detectedAt": "2026-12-12T11:27:18.986Z",
+      "url": "https://apps.apple.com/us/app/surge-6/id1442620678",
+      "note": "首次登记的基线记录，不代表在此时发布"
+    },
+    {
+      "clientId": "quantumult-x",
+      "name": "Quantumult X",
+      "channel": "baseline",
+      "to": "1.9.1",
+      "prerelease": null,
+      "publishedAt": "2026-12-11T02:19:04Z",
+      "detectedAt": "2026-12-12T11:27:18.986Z",
+      "url": "https://apps.apple.com/us/app/quantumult-x/id1443988620",
+      "note": "首次登记的基线记录，不代表在此时发布"
+    },
+    {
+      "clientId": "loon",
+      "name": "Loon",
+      "channel": "baseline",
+      "to": "3.5.4",
+      "prerelease": null,
+      "publishedAt": "2026-12-10T09:06:00Z",
+      "detectedAt": "2026-12-12T11:27:18.986Z",
+      "url": "https://apps.apple.com/us/app/loon/id1373567447",
+      "note": "首次登记的基线记录，不代表在此时发布"
+    },
+    {
+      "clientId": "clash-verge",
+      "name": "Clash Verge（原版）",
+      "channel": "baseline",
+      "to": "v1.3.8",
+      "prerelease": null,
+      "publishedAt": "2023-10-30T17:38:38Z",
+      "detectedAt": "2026-12-12T12:10:48.444Z",
+      "url": "https://github.com/zzzgydi/clash-verge/releases/tag/v1.3.8",
+      "note": "首次登记的基线记录；仓库已归档，这是最后一个正式版"
+    },
+    {
+      "clientId": "nekobox-android",
+      "name": "NekoBox for Android",
+      "channel": "baseline",
+      "to": "1.4.2",
+      "prerelease": null,
+      "publishedAt": "2026-02-09T03:55:00Z",
+      "detectedAt": "2026-12-12T12:10:48.444Z",
+      "url": "https://github.com/MatsuriDayo/NekoBoxForAndroid/releases/tag/1.4.2",
+      "note": "首次登记的基线记录；仓库已归档，这是最后一个正式版"
+    }
+  ]
+}

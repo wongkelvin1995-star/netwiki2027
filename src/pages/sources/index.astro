@@ -1,0 +1,71 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import { clients, registry, providers, dataDate, clientsCheckedAt, ymd, speedtests } from '../../lib/data';
+import { webPageNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/sources/';
+const title = '资料来源：客户端渠道、品牌资料与图片来源';
+const h1 = 'NetWiki 2027 资料来源与图片来源';
+const description = '本站使用的全部资料来源：客户端的 GitHub 仓库与 App Store 商品页、站长机场资料库、风险研究来源、测速图来源、品牌标志与作者头像等图片的来源与使用依据。';
+const gh = registry.filter((r) => r.source === 'github');
+const apps = registry.filter((r) => r.source === 'appstore');
+const st = (id: string) => clients.find((c) => c.clientId === id);
+const published = (speedtests.items as any[]).filter((s) => s.image);
+const logos = providers.filter((p) => p.logo).length;
+const nodes = [webPageNode({ url, name: h1, description, modified: SITE.today, published: SITE.launched })];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="关于本站" crumbs={[{ name: '资料来源', url }]} toc={[{ depth: 2, slug: 'github', text: 'GitHub 项目' }, { depth: 2, slug: 'appstore', text: 'App Store 应用' }, { depth: 2, slug: 'providers', text: '机场品牌资料' }, { depth: 2, slug: 'docs', text: '技术文档' }, { depth: 2, slug: 'images', text: '图片来源' }]} published={SITE.launched} modified={SITE.today} nodes={nodes}>
+  <p class="lede">本页列出本站使用的原始资料。客户端链接是开发者自己的发布渠道；本站不是这些软件的开发者、官方网站或授权分发方。</p>
+
+  <h2 id="github" class="section-title">GitHub 项目（{gh.length} 个）</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>项目</th><th>仓库</th><th>状态（{ymd(clientsCheckedAt)}）</th><th>许可证</th></tr></thead>
+      <tbody>
+        {gh.map((r) => { const c = st(r.clientId); return (
+          <tr>
+            <td>{r.name}</td>
+            <td>{c?.sourceStatus === 'not-found' ? <span class="muted">github.com/{r.repositoryOwner}/{r.repositoryName}（已不可访问）</span> : <a href={`https://github.com/${r.repositoryOwner}/${r.repositoryName}`} rel="noopener">github.com/{r.repositoryOwner}/{r.repositoryName}</a>}</td>
+            <td>{c?.sourceStatus === 'ok' ? '维护中' : c?.sourceStatus === 'archived' ? '已归档' : c?.sourceStatus === 'not-found' ? '404' : c?.sourceStatus ?? '—'}</td>
+            <td>{c?.license ?? '—'}</td>
+          </tr>
+        ); })}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">版本数据接口：api.github.com/repos/&#123;owner&#125;/&#123;repo&#125;/releases。FlClash 的仓库已由 chen08209/FlClash 迁移到 concord-net/FlClash。</p>
+
+  <h2 id="appstore" class="section-title">App Store 应用（{apps.length} 个）</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>应用</th><th>App Store 商品页</th><th>开发者（App Store 显示）</th></tr></thead>
+      <tbody>
+        {apps.map((r) => { const c = st(r.clientId); return (
+          <tr><td>{r.name}</td><td>{c?.sourceUrl ? <a href={c.sourceUrl} rel="noopener">id{r.appStoreId}</a> : `id${r.appStoreId}`}</td><td>{c?.developer ?? '—'}</td></tr>
+        ); })}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">数据接口：itunes.apple.com/lookup?id=…&amp;country=us。价格与上架情况因地区而异。</p>
+
+  <div class="prose">
+    <h2 id="providers">机场品牌资料</h2>
+    <ul>
+      <li>站长机场资料库（{dataDate}，{providers.length} 家品牌）：整理自各品牌官网、套餐页与公开说明，本站原样保留品牌宣称并加以标注。</li>
+      <li>品牌官网客户端说明（2026-11-06）：用于记录订阅政策的时间线。</li>
+      <li>风险研究资料：来自 GitHub 公开 issue、品牌公告频道与第三方页面，每条记录附原始链接与证据等级，见各品牌档案与 <a href="/annual/2026/">2026 年度资料归档</a>。</li>
+    </ul>
+
+    <h2 id="docs">技术文档</h2>
+    <p>网络百科与客户端词条以 RFC（IETF）、各项目的官方文档与 Wiki、Apple 开发者文档、各 AI 服务的官方帮助与隐私页面为准；每个词条在末尾列出实际引用的来源。</p>
+
+    <h2 id="images">图片来源</h2>
+    <ul>
+      <li><strong>作者头像：</strong>由凯文本人提供的卡通插画，使用权由凯文确认。</li>
+      <li><strong>品牌标志（{logos} 个）：</strong>来自站长资料库收集的品牌公开素材，仅用于在资料表中识别品牌，商标权属于各品牌。品牌方如不同意使用，可通过<a href="/contact/">联系方式</a>告知，本站会移除。</li>
+      <li><strong>测速图：</strong>由站长提供。其中 {published.length} 张没有第三方水印的整理图经压缩后发布；带有其他网站水印的图片不转载，只转录图中数字并注明。</li>
+      <li><strong>分享图与站点图标：</strong>本站自行制作。</li>
+    </ul>
+  </div>
+</Wiki>

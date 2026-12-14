@@ -1,0 +1,44 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import { providers, clients, dataDate } from '../../lib/data';
+import { webPageNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/about/';
+const title = '关于 NetWiki 2027：网络百科的定位与范围';
+const h1 = '关于 NetWiki 2027 · 网络百科';
+const description = 'NetWiki 2027 是一个中文网络技术百科：整理机场品牌公开资料、Clash / v2rayN / Shadowrocket 等第三方客户端的官方渠道与版本、客户端兼容性、网络知识与 AI 工具资料。本页说明网站的定位、范围与边界。';
+const nodes = [webPageNode({ type: 'AboutPage', url, name: h1, description, modified: SITE.today, published: SITE.launched })];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="关于本站" crumbs={[{ name: '关于本站', url }]} toc={[{ depth: 2, slug: 'what', text: '网站是什么' }, { depth: 2, slug: 'scope', text: '收录范围' }, { depth: 2, slug: 'not', text: '网站不是什么' }, { depth: 2, slug: 'data', text: '资料从哪里来' }, { depth: 2, slug: 'who', text: '谁在维护' }]} published={SITE.launched} modified={SITE.today} nodes={nodes}>
+  <div class="prose">
+    <h2 id="what">网站是什么</h2>
+    <p>NetWiki 2027（网络百科，英文名 NetWiki Network Knowledge Base）是一个中文技术百科。它想回答的不是“哪家机场最好”，而是读者在选择和使用时真正会卡住的问题：这家机场给不给第三方订阅、能不能在 Clash 或 Shadowrocket 里用、该从哪里获取客户端、客户端的最新版本是什么、价格到底贵在哪里，以及延迟、丢包、DNS 这些词是什么意思。</p>
+
+    <h2 id="scope">收录范围</h2>
+    <ul>
+      <li><strong>机场品牌资料：</strong>{providers.length} 家品牌的套餐、流量规则、订阅政策与风险记录，资料日期 {dataDate}。见<a href="/providers/">机场品牌资料库</a>。</li>
+      <li><strong>第三方客户端：</strong>{clients.length} 个客户端与内核项目的官方渠道、版本与维护状态，以 Clash、v2rayN、Shadowrocket 三个专题为核心。见<a href="/clients/">客户端百科</a>。</li>
+      <li><strong>兼容性研究：</strong>每家品牌 × 每个客户端的兼容状态与证据来源。见<a href="/compatibility/">客户端兼容性研究表</a>。</li>
+      <li><strong>知识百科：</strong><a href="/subscription/">订阅知识</a>、<a href="/network/">网络百科</a>、<a href="/ai/">AI 工具百科</a>与<a href="/security/">网络安全</a>。</li>
+      <li><strong>年度研究：</strong><a href="/annual/2026/">2026 年度资料归档</a>、<a href="/assessment/">年度评估方法</a>与<a href="/ranking/">2027 编辑推荐</a>。2026 与 2027 的资料分开保存，不混用。</li>
+    </ul>
+
+    <h2 id="not">网站不是什么</h2>
+    <ul>
+      <li>不是任何机场的官方网站，也不出售、转售订阅。</li>
+      <li>不是 Clash、v2rayN、Shadowrocket 或其他任何软件的官方网站或授权分发方；本站不提供安装包，只链接到开发者的原始发布渠道。</li>
+      <li>不提供破解软件、共享 Apple ID、他人的订阅链接，或任何绕过服务商权限、破解认证的方法。</li>
+      <li>不是独立测评机构。本站部分链接含推广参数，详见<a href="/disclosure/">商业关系披露</a>。</li>
+    </ul>
+
+    <h2 id="data">资料从哪里来</h2>
+    <p>机场资料来自站长资料库，品牌宣称一律注明出处，客户端兼容性标注为“品牌称兼容”；客户端版本直接读取 GitHub Releases API 与 Apple iTunes Lookup API；技术知识以 RFC、项目官方文档与官方帮助页面为准。完整清单见<a href="/sources/">资料来源</a>，处理方法见<a href="/methodology/">研究方法</a>与<a href="/editorial-policy/">编辑政策</a>。</p>
+    <p>使用任何网络服务都应遵守所在地的法律法规与服务条款。本站内容仅作知识参考，不构成购买建议或法律意见。</p>
+
+    <h2 id="who">谁在维护</h2>
+    <p>网站由<a href="/author/kelvin/" rel="author">凯文</a>担任作者与编辑。发现错误或过期信息，请见<a href="/contact/">联系方式</a>；内容变更记录在<a href="/changelog/">更新日志</a>。</p>
+  </div>
+  <AuthorCard />
+</Wiki>

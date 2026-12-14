@@ -1,0 +1,68 @@
+---
+import { getCollection, render } from 'astro:content';
+import Wiki from '../layouts/Wiki.astro';
+import DataBlock from '../components/DataBlock.astro';
+import Faq from '../components/Faq.astro';
+import Sources from '../components/Sources.astro';
+import Related from '../components/Related.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+import { articleNode, faqNode, softwareNode } from '../lib/seo';
+import { getClient, toISODate } from '../lib/data';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('wiki');
+  return entries.map((entry) => ({ params: { wiki: entry.data.url.replace(/^\/|\/$/g, '') }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const all = await getCollection('wiki');
+const byUrl = new Map(all.map((e) => [e.data.url, e.data]));
+const HUBS: Record<string, string> = { '/clients/': '客户端资料库', '/network/': '网络百科', '/ai/': 'AI 工具百科' };
+const labelOf = (u: string) => byUrl.get(u)?.breadcrumb ?? HUBS[u] ?? u;
+
+// 面包屑：沿 parent 链向上
+const chain: { name: string; url: string }[] = [];
+let parent = d.parent;
+const guard = new Set<string>();
+while (parent && !guard.has(parent)) {
+  guard.add(parent);
+  chain.unshift({ name: labelOf(parent), url: parent });
+  parent = byUrl.get(parent)?.parent;
+}
+const crumbs = [...chain, { name: d.breadcrumb, url: d.url }];
+const published = toISODate(d.published);
+const modified = toISODate(d.updated);
+const client = d.clientId ? getClient(d.clientId) : null;
+const nodes = [
+  articleNode({ type: d.schemaType, url: d.url, headline: d.h1, description: d.description, published, modified, section: d.section, keywords: [d.keyword, ...d.secondary] }),
+  client ? softwareNode(client, d.url) : null,
+  d.faq.length ? faqNode(d.faq) : null,
+];
+const relatedLabels = Object.fromEntries(d.related.map((u) => [u, byUrl.get(u)?.breadcrumb ?? HUBS[u] ?? '']).filter(([, v]) => v));
+const toc = [...headings.filter((h) => h.depth === 2), ...(d.faq.length ? [{ depth: 2, slug: 'faq', text: '常见问题' }] : []), ...(d.sources.length ? [{ depth: 2, slug: 'ref-sources', text: '参考来源' }] : [])];
+---
+<Wiki
+  title={d.title}
+  description={d.description}
+  path={d.url}
+  h1={d.h1}
+  eyebrow={d.section}
+  crumbs={crumbs}
+  toc={toc}
+  published={published}
+  modified={modified}
+  noindex={!d.indexable}
+  ogType="article"
+  nodes={nodes}
+>
+  <DataBlock kind={d.dataBlock} clientId={d.clientId} url={d.url} />
+  <div class="prose">
+    <Content />
+  </div>
+  <Faq items={d.faq} />
+  <Sources items={d.sources} />
+  <Related urls={d.related} labels={relatedLabels} />
+  <AuthorCard />
+</Wiki>

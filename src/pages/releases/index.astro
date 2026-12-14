@@ -1,0 +1,72 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import VersionTable from '../../components/VersionTable.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import { clients, history, ymd, clientsCheckedAt, STATUS_LABEL } from '../../lib/data';
+import { webPageNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/releases/';
+const title = '客户端更新追踪：Clash、v2rayN 与 Shadowrocket';
+const h1 = '第三方客户端更新追踪：正式版、预发布版与维护状态';
+const description = '追踪 Clash Verge Rev、Mihomo、v2rayN、v2rayNG、Shadowrocket、sing-box 等第三方客户端的最新正式版与预发布版，数据直接读取 GitHub Releases 与 App Store，读取失败时保留上次记录。';
+const active = clients.filter((c) => c.sourceStatus === 'ok' || c.sourceStatus === 'error-kept-last');
+const inactive = clients.filter((c) => c.sourceStatus === 'archived' || c.sourceStatus === 'not-found');
+const recent = [...active]
+  .filter((c) => c.publishedAt)
+  .sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)))
+  .slice(0, 8);
+const changeEvents = history.filter((e) => e.channel !== 'baseline');
+const nodes = [webPageNode({ type: 'CollectionPage', url, name: h1, description, modified: SITE.today, published: SITE.launched })];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="更新追踪" crumbs={[{ name: '软件更新追踪', url }]} toc={[{ depth: 2, slug: 'latest', text: '最近发布的正式版' }, { depth: 2, slug: 'all', text: '全部追踪项目' }, { depth: 2, slug: 'inactive', text: '停止维护或不可访问' }, { depth: 2, slug: 'changes', text: '版本变化记录' }, { depth: 2, slug: 'method', text: '数据来源与更新方式' }]} published={SITE.launched} modified={SITE.today} nodes={nodes} dataNote={`核对时间 ${ymd(clientsCheckedAt)}`}>
+  <p class="lede">本页登记 {clients.length} 个第三方客户端与内核项目的发布状态，最近一次核对是 {ymd(clientsCheckedAt)}。正式版与预发布版分开显示；本站不提供任何安装包，表中链接都指向开发者的 GitHub Releases 页面或 App Store 商品页。</p>
+
+  <h2 id="latest" class="section-title">最近发布的正式版</h2>
+  <ol class="small">
+    {recent.map((c) => (
+      <li><a href={c.page}>{c.name}</a> <code>{c.stableVersion}</code>，发布于 {ymd(c.publishedAt)}{c.prereleaseVersion && <>；另有预发布版 <code>{c.prereleaseVersion}</code></>}</li>
+    ))}
+  </ol>
+
+  <h2 id="all" class="section-title">全部追踪项目</h2>
+  <VersionTable ids={active.map((c) => c.clientId)} caption="仍在维护的客户端与内核版本" />
+
+  <h2 id="inactive" class="section-title">停止维护或不可访问</h2>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">停止维护或仓库不可访问的项目</caption>
+      <thead><tr><th>项目</th><th>状态</th><th>最后正式版</th><th>说明</th></tr></thead>
+      <tbody>
+        {inactive.map((c) => (
+          <tr>
+            <td>{c.name}</td>
+            <td><span class={`badge ${c.sourceStatus === 'archived' ? 'badge--pre' : 'badge--bad'}`}>{STATUS_LABEL[c.sourceStatus]}</span></td>
+            <td>{c.stableVersion ? <><code>{c.stableVersion}</code>（{ymd(c.publishedAt)}）</> : '—'}</td>
+            <td class="small cell-wide">{c.sourceStatus === 'archived' ? '仓库已被所有者归档（只读），不会再有新版本。' : `GitHub 返回 404，原仓库 ${c.repositoryOwner}/${c.repositoryName} 已不可访问。`}本站不提供替代下载。</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="changes" class="section-title">版本变化记录</h2>
+  {changeEvents.length === 0 ? (
+    <p>本站于 {SITE.launched} 建立首批基线记录，之后的每次检查只有在正式版或预发布版真正变化时才会新增记录。目前还没有基线之后的变化。基线记录见<a href="/releases/archive/">版本记录归档</a>。</p>
+  ) : (
+    <ul class="small">
+      {changeEvents.slice(0, 20).map((e) => <li>{ymd(e.detectedAt)} · {e.name}：{e.from ?? '—'} → <code>{e.to}</code>（{e.channel === 'prerelease' ? '预发布' : '正式版'}）</li>)}
+    </ul>
+  )}
+
+  <h2 id="method" class="section-title">数据来源与更新方式</h2>
+  <div class="prose">
+    <ul>
+      <li>GitHub 项目：读取 GitHub Releases API，取第一个未标记为 Pre-release 的发布作为正式版；只有比正式版更新的预发布版才会显示。</li>
+      <li>App Store 应用：读取 Apple iTunes Lookup API（美国区）的版本号、更新日期、价格与开发者；其他地区的上架情况与价格可能不同。</li>
+      <li>读取失败时保留上一次成功的记录，并标注“读取失败，保留上次记录”，不会写入猜测的版本号。</li>
+      <li>检查脚本可以通过 GitHub Actions 定时运行；只有版本真正变化时才更新页面日期并通知搜索引擎。</li>
+    </ul>
+  </div>
+  <AuthorCard />
+</Wiki>

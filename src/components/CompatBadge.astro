@@ -1,0 +1,8 @@
+---
+import { COMPAT_LABEL } from '../lib/data';
+// tone="cyan"：用于“其他客户端”一列的品牌称兼容，仅改变颜色，状态含义不变
+interface Props { entry: { status: string; requestRequired?: boolean | null; evidence?: string | null }; tone?: 'cyan' }
+const { entry, tone } = Astro.props;
+const cls = tone === 'cyan' && entry.status === 'provider-stated' ? 'badge badge--cyan' : `badge badge--${entry.status}`;
+---
+<span class={cls} title={entry.evidence ?? undefined}>{COMPAT_LABEL[entry.status] ?? entry.status}</span>{entry.requestRequired && <> <span class="badge badge--request-required">需人工申请</span></>}

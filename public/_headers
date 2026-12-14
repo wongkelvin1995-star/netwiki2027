@@ -1,0 +1,19 @@
+# Cloudflare Pages 响应头。站点没有第三方脚本、统计或 Cookie，CSP 只允许同源资源与内联脚本/样式（Astro 内联）。
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/search/*
+  X-Robots-Tag: noindex
+
+/data/*
+  Access-Control-Allow-Origin: *

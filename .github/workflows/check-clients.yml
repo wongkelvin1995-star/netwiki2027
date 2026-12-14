@@ -1,0 +1,68 @@
+# 每日核对客户端原始发布渠道（GitHub Releases API / Apple iTunes Lookup API）。
+# 只有版本号真实变化时才提交数据、重新部署并（可选）提交 IndexNow；没有变化时什么都不做。
+#
+# 需要在仓库中配置（没有配置时对应步骤自动跳过，不会报“成功”）：
+#   secrets.CLOUDFLARE_API_TOKEN、secrets.CLOUDFLARE_ACCOUNT_ID  —— 用 wrangler 部署到 Cloudflare Pages
+#   vars.CF_PAGES_PROJECT                                         —— Cloudflare Pages 项目名
+#   vars.INDEXNOW_ENABLED = 'true'                                —— 部署后提交 IndexNow
+# 如果使用 Cloudflare Pages 的 Git 集成自动部署，可以不配置 wrangler，推送提交即会触发部署；
+# 此时 IndexNow 请在确认部署完成后手动运行 npm run indexnow -- --submit。
+name: check-client-sources
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: check-client-sources
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 核对版本来源
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run check:clients
+      - name: 是否有真实变化
+        id: diff
+        run: |
+          if git diff --quiet -- src/data/release-history.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "没有新的版本事件。"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: 构建与审计
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm run build
+          node scripts/build-keywords.mjs
+          npm run audit
+      - name: 提交数据变化
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "netwiki-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add src/data/CLIENT-SOURCES.json src/data/release-history.json SEO-URL-REGISTRY.json SEO-CONTENT-REGISTRY.json SEO-KEYWORD-CLUSTERS.csv
+          git commit -m "data: 客户端版本更新 $(date -u +%Y-%m-%d)"
+          git push
+      - name: 部署到 Cloudflare Pages（可选）
+        id: deploy
+        if: steps.diff.outputs.changed == 'true' && env.HAS_CF_TOKEN == 'true' && vars.CF_PAGES_PROJECT != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 pages deploy dist --project-name "${{ vars.CF_PAGES_PROJECT }}" --branch main
+      - name: IndexNow（可选，只提交真实变化的 URL）
+        if: steps.deploy.outcome == 'success' && vars.INDEXNOW_ENABLED == 'true'
+        run: npm run indexnow -- --submit

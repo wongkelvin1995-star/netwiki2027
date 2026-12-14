@@ -1,0 +1,23 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import changelog from '../../data/changelog.json';
+import { history } from '../../lib/data';
+import { webPageNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/changelog/';
+const title = '更新日志：NetWiki 2027 的内容变更记录';
+const h1 = 'NetWiki 2027 更新日志';
+const description = 'NetWiki 2027 的真实内容变更记录：资料导入、客户端版本基线、兼容性表、词条与文章的发布和更正。日期只在内容真正变化时记录，不为显得新而改动。';
+const versionChanges = history.filter((e) => e.channel !== 'baseline').length;
+const nodes = [webPageNode({ url, name: h1, description, modified: SITE.today, published: SITE.launched })];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="关于本站" crumbs={[{ name: '更新日志', url }]} toc={changelog.entries.map((e, i) => ({ depth: 2, slug: `log-${i}`, text: e.date }))} published={SITE.launched} modified={SITE.today} nodes={nodes}>
+  <p class="lede">这里记录内容层面的变化。客户端版本的自动更新记录在<a href="/releases/archive/">版本记录归档</a>（目前基线之后的变化：{versionChanges} 条）。</p>
+  {changelog.entries.map((e, i) => (
+    <section>
+      <h2 id={`log-${i}`} class="section-title"><time datetime={e.date}>{e.date}</time> · {e.title}</h2>
+      <ul>{e.items.map((it) => <li>{it}</li>)}</ul>
+    </section>
+  ))}
+</Wiki>

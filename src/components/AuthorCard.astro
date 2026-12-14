@@ -1,0 +1,11 @@
+---
+import { SITE } from '../data/site';
+---
+<aside class="author-card" aria-label="作者介绍">
+  <img src={SITE.author.avatarSmall} alt="作者凯文的头像" width="72" height="72" loading="lazy" decoding="async" />
+  <div>
+    <p><strong>作者：<a href={SITE.author.url} rel="author">凯文</a></strong></p>
+    <p>{SITE.author.bioShort}</p>
+    <p class="small"><a href={SITE.author.url}>查看凯文在 NetWiki 的全部内容</a> · <a href="/editorial-policy/">编辑政策</a> · <a href="/contact/">报告错误</a></p>
+  </div>
+</aside>

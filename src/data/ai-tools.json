@@ -1,0 +1,126 @@
+{
+  "checkedAt": "2026-12-12",
+  "note": "AI 工具官方入口核查表：只登记 2026-12-12 实际打开验证过的官方地址；价格、模型名称不在此登记，见各页正文的官方来源。",
+  "tools": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "organization": "OpenAI",
+      "page": "/ai/chatgpt/",
+      "officialUrl": "https://chatgpt.com/",
+      "statusUrl": "https://status.openai.com/",
+      "privacyUrl": "https://openai.com/policies/privacy-policy/",
+      "pricingUrl": "https://chatgpt.com/pricing/",
+      "helpUrl": "https://help.openai.com/en",
+      "category": "通用对话助手",
+      "summary": "OpenAI 推出的对话式 AI 助手，含免费版与多档付费方案",
+      "verification": {
+        "officialUrl": "HTTP 200（最终地址 https://chatgpt.com/）",
+        "statusUrl": "HTTP 200（最终地址 https://status.openai.com/，页面标题 OpenAI Status，组件分组含 APIs、ChatGPT、Codex 等）",
+        "privacyUrl": "HTTP 200（最终地址 https://openai.com/policies/privacy-policy/，页面显示 Updated: December 10, 2026）",
+        "pricingUrl": "HTTP 200（https://chatgpt.com/pricing 与 https://openai.com/chatgpt/pricing/ 均到达 https://chatgpt.com/pricing/）；具体金额由脚本按地区加载，静态页面与浏览器中均未显示数字",
+        "helpUrl": "HTTP 200（https://help.openai.com/ 跳转至 https://help.openai.com/en）"
+      }
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "organization": "Anthropic",
+      "page": "/ai/claude/",
+      "officialUrl": "https://claude.com/",
+      "statusUrl": "https://status.claude.com/",
+      "privacyUrl": "https://www.anthropic.com/legal/privacy",
+      "pricingUrl": "https://claude.com/pricing",
+      "helpUrl": "https://support.claude.com/en/",
+      "category": "通用对话助手",
+      "summary": "Anthropic 开发的 AI 助手，提供网页、桌面与移动端使用",
+      "verification": {
+        "officialUrl": "HTTP 200（最终地址 https://claude.com/）；网页版应用 https://claude.ai/ 对脚本请求返回 HTTP 403（Cloudflare 验证页），同日用浏览器打开跳转至 https://claude.ai/login",
+        "statusUrl": "HTTP 200（https://status.anthropic.com/ 跳转至 https://status.claude.com/，页面标题 Claude Status）",
+        "privacyUrl": "HTTP 200（最终地址 https://www.anthropic.com/legal/privacy，页面显示 Effective Dec 10, 2026）",
+        "pricingUrl": "HTTP 200（最终地址 https://claude.com/pricing）；https://www.anthropic.com/pricing 对脚本请求返回 HTTP 403",
+        "helpUrl": "HTTP 200（https://support.anthropic.com/ 与 https://support.claude.com/ 均跳转至 https://support.claude.com/en/）"
+      }
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "organization": "Google",
+      "page": "/ai/gemini/",
+      "officialUrl": "https://gemini.google.com/",
+      "statusUrl": null,
+      "privacyUrl": "https://support.google.com/gemini/answer/13594961",
+      "pricingUrl": "https://gemini.google/subscriptions/",
+      "helpUrl": "https://support.google.com/gemini/",
+      "category": "通用对话助手",
+      "summary": "Google 的 AI 助手应用，可通过 Google AI 订阅提高使用额度",
+      "verification": {
+        "officialUrl": "HTTP 200（最终地址 https://gemini.google.com/；https://gemini.google/ 也跳转至此）",
+        "statusUrl": "未登记：未找到面向个人版 Gemini 应用的独立官方状态页。Google Workspace Status Dashboard（https://www.google.com/appsstatus/dashboard/，HTTP 200）的服务列表含 Gemini，但页面说明其面向 Google Workspace 服务；Gemini API 的 https://aistudio.google.com/status 返回 HTTP 200，但内容由脚本渲染，未能读取",
+        "privacyUrl": "HTTP 200（最终地址 https://support.google.com/gemini/answer/13594961，页面标题 Gemini Apps Privacy Hub）",
+        "pricingUrl": "HTTP 200（最终地址 https://gemini.google/subscriptions/）；页面按访问地区显示当地货币价格",
+        "helpUrl": "HTTP 200（最终地址 https://support.google.com/gemini/）"
+      }
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "organization": "DeepSeek（杭州深度求索人工智能基础技术研究有限公司）",
+      "page": "/ai/deepseek/",
+      "officialUrl": "https://www.deepseek.com/",
+      "statusUrl": "https://status.deepseek.com/",
+      "privacyUrl": "https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html",
+      "pricingUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "helpUrl": "https://api-docs.deepseek.com/",
+      "category": "通用对话助手",
+      "summary": "深度求索的对话服务与 API 平台，部分模型权重公开发布",
+      "verification": {
+        "officialUrl": "HTTP 200（最终地址 https://www.deepseek.com/）；对话网页 https://chat.deepseek.com/ 对脚本请求返回 HTTP 202 且无正文，同日用浏览器打开跳转至 https://chat.deepseek.com/sign_in",
+        "statusUrl": "HTTP 200（最终地址 https://status.deepseek.com/，页面标题 DeepSeek Status）",
+        "privacyUrl": "HTTP 200（最终地址同上，页面显示更新日期 2026年2月10日；英文版 https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html 亦为 HTTP 200）",
+        "pricingUrl": "HTTP 200（https://api-docs.deepseek.com/zh-cn/quick_start/pricing 跳转至带斜杠地址，以人民币标价；英文版 https://api-docs.deepseek.com/quick_start/pricing/ 亦为 HTTP 200，以美元标价）；该页为 API 价格，不是网页版对话的订阅价格",
+        "helpUrl": "HTTP 200（最终地址 https://api-docs.deepseek.com/）；为 API 文档站，未找到面向网页版用户的独立帮助中心"
+      }
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "organization": "SpaceX Super Intelligence（SpaceXSI）",
+      "page": "/ai/grok/",
+      "officialUrl": "https://grok.com/",
+      "statusUrl": "https://status.x.ai/",
+      "privacyUrl": "https://spacexsi.com/legal/privacy-policy",
+      "pricingUrl": "https://grok.com/plans",
+      "helpUrl": "https://spacexsi.com/legal/faq",
+      "category": "通用对话助手",
+      "summary": "SpaceXSI 推出的 AI 助手，可结合网页与 X 平台内容回答",
+      "verification": {
+        "officialUrl": "HTTP 200（最终地址 https://grok.com/）",
+        "statusUrl": "脚本请求 HTTP 403（Cloudflare 拦截页）；同日用浏览器打开正常显示，页面标题 SpaceXSI Status，组件含 Grok、Grok API 等；spacexsi.com 隐私政策页底部的 Status 链接指向此地址",
+        "privacyUrl": "HTTP 200（最终地址 https://spacexsi.com/legal/privacy-policy，页面显示 Last Updated: December 11, 2026）；grok.com 页面链接的 https://x.ai/legal/privacy-policy 对脚本返回 HTTP 403，浏览器中跳转至此地址",
+        "pricingUrl": "HTTP 200（最终地址 https://grok.com/plans）；静态 HTML 无套餐内容，浏览器渲染后可见套餐，价格按地区以当地货币显示",
+        "helpUrl": "HTTP 200（最终地址 https://spacexsi.com/legal/faq，页面标题 Consumer FAQs）；https://x.ai/legal/faq 对脚本返回 HTTP 403"
+      }
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "organization": "Perplexity AI, Inc.",
+      "page": "/ai/perplexity/",
+      "officialUrl": "https://www.perplexity.ai/",
+      "statusUrl": "https://status.perplexity.com/",
+      "privacyUrl": "https://www.perplexity.ai/hub/legal/privacy-notice",
+      "pricingUrl": "https://www.perplexity.ai/pro",
+      "helpUrl": "https://www.perplexity.ai/help-center/en",
+      "category": "AI 搜索问答",
+      "summary": "结合网络搜索与多家模型的 AI 问答服务，回答附带来源引用",
+      "verification": {
+        "officialUrl": "HTTP 200（最终地址 https://www.perplexity.ai/）",
+        "statusUrl": "HTTP 200（最终地址 https://status.perplexity.com/，页面标题 Perplexity Status；https://status.perplexity.ai/ 也跳转至此）",
+        "privacyUrl": "HTTP 200（https://www.perplexity.ai/hub/legal/privacy-policy 301 跳转至 https://www.perplexity.ai/hub/legal/privacy-notice，页面显示 Last updated October 23, 2026）",
+        "pricingUrl": "HTTP 200（最终地址 https://www.perplexity.ai/pro）；静态 HTML 无价格，浏览器渲染后可见 Pro 与 Max 价格",
+        "helpUrl": "HTTP 200（https://www.perplexity.ai/help-center 308 跳转至 https://www.perplexity.ai/help-center/en）"
+      }
+    }
+  ]
+}

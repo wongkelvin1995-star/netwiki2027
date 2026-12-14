@@ -1,0 +1,36 @@
+---
+import { speedtests, getProvider } from '../lib/data';
+interface Props { slug?: string; showLimits?: boolean }
+const { slug, showLimits = true } = Astro.props;
+const items = speedtests.items.filter((s: any) => !slug || s.slug === slug);
+---
+{items.length > 0 && (
+  <section class="panel" aria-label="测速与延迟记录">
+    <div class="panel__head">
+      <p class="panel__title">资料库登记的测速 / 延迟记录（{items.length} 份）</p>
+      <span class="panel__meta">品牌方或站长提供的整理图，本站转录、未复核 · 单次记录不代表长期稳定</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">测速与延迟记录</caption>
+        <thead><tr><th>品牌</th><th>记录类型</th><th>日期 / 时段</th><th>节点（响应 / 超时）</th><th>延迟 平均 · 最低 · 最高</th>{showLimits && <th>局限</th>}</tr></thead>
+        <tbody>
+          {items.map((s: any) => {
+            const p = getProvider(s.slug);
+            return (
+              <tr>
+                <td>{p ? <a href={`/providers/${p.slug}/`}>{p.name}</a> : s.slug}</td>
+                <td>{s.kind === 'speedtest' ? 'Cloudflare Speed Test 汇总' : '客户端节点延迟整理图'}</td>
+                <td><span class="nowrap">{s.date}</span><br /><span class="small muted">{s.timeWindow} {s.slotName}</span></td>
+                <td class="num">{s.summary ? `${s.summary.nodes}（${s.summary.responded} / ${s.summary.timeout}）` : `${s.metrics.length} 个节点各测 1 次`}</td>
+                <td class="num">{s.summary ? `${s.summary.avg} · ${s.summary.min} · ${s.summary.max} ms` : s.metrics.map((m: any) => `${m.node} ${m.latency} ms`).join('；')}</td>
+                {showLimits && <td class="small cell-wide">{s.limits}</td>}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin:0">时段、地区、客户端各不相同，不能用这些记录给品牌排名。原图中 5 张带有其他网站的标识，本站只转录数字，不转载图片。</p>
+  </section>
+)}

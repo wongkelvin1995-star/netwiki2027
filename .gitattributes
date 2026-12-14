@@ -1,0 +1,6 @@
+# 统一使用 LF 换行（CI 在 Linux 上运行；避免 Windows 自动转换 CRLF）
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.jpg binary
+*.ico binary

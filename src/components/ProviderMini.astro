@@ -1,0 +1,14 @@
+---
+import type { Provider } from '../lib/data';
+import { cny } from '../lib/data';
+interface Props { p: Provider }
+const { p } = Astro.props;
+---
+<a class="card card--link" href={`/providers/${p.slug}/`} style="color:inherit">
+  <span style="display:flex;gap:10px;align-items:center">
+    {p.logo ? <img class="logo logo--sm" src={p.logo} alt="" width="32" height="32" loading="lazy" decoding="async" /> : <span class="logo logo--sm logo--ph" aria-hidden="true">{p.name.slice(0, 1)}</span>}
+    <strong style="color:var(--c-brand)">{p.name}</strong>
+    {p.editorialRank && <span class="badge badge--cyan">编辑推荐 {p.editorialRank}</span>}
+  </span>
+  <span class="small muted">入门 {cny(p.pricing.entryMonthly?.price)}/月 · 节点 {p.nodeCount ?? '—'} · 资料{p.completeness}</span>
+</a>

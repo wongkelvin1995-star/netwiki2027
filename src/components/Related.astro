@@ -1,0 +1,17 @@
+---
+import { NAV } from '../data/site';
+interface Props { urls: string[]; title?: string; labels?: Record<string, string> }
+const { urls, title = '相关词条', labels = {} } = Astro.props;
+const all = NAV.flatMap((g) => g.items);
+const items = urls
+  .map((u) => ({ href: u, label: labels[u] ?? all.find((i) => i.href === u)?.label }))
+  .filter((i) => i.label);
+---
+{items.length > 0 && (
+  <nav class="related" aria-label={title}>
+    <h2 class="section-title">{title}</h2>
+    <ul>
+      {items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+    </ul>
+  </nav>
+)}

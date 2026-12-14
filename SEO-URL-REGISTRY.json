@@ -1,0 +1,2979 @@
+{
+  "generatedAt": "2026-12-14T10:33:34.421Z",
+  "note": "由 scripts/postbuild.mjs 根据 dist 实际页面生成。inSitemap = 可索引且 canonical 指向自身。",
+  "total": 138,
+  "indexable": 52,
+  "noindex": 86,
+  "urls": [
+    {
+      "url": "/",
+      "title": "NetWiki 2027 - 2027机场推荐、第三方客户端与网络百科",
+      "h1": "NetWiki 2027｜年度机场推荐、Clash、v2rayN 与 Shadowrocket 网络百科",
+      "description": "NetWiki 2027网络百科，汇集2026年度机场研究资料与2027年度更新资讯，提供机场综合排行榜、Clash、v2rayN、Shadowrocket客户端知识、第三方订阅兼容性研究、稳定节点、网络技术及AI工具百科。",
+      "canonical": "https://netwiki2027.wiki/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "CollectionPage",
+        "ItemList",
+        "FAQPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "2027机场推荐"
+      ],
+      "mainHanCount": 7488
+    },
+    {
+      "url": "/about/",
+      "title": "关于 NetWiki 2027：网络百科的定位与范围 - NetWiki 2027",
+      "h1": "关于 NetWiki 2027 · 网络百科",
+      "description": "NetWiki 2027 是一个中文网络技术百科：整理机场品牌公开资料、Clash / v2rayN / Shadowrocket 等第三方客户端的官方渠道与版本、客户端兼容性、网络知识与 AI 工具资料。本页说明网站的定位、范围与边界。",
+      "canonical": "https://netwiki2027.wiki/about/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "AboutPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 762
+    },
+    {
+      "url": "/ai/",
+      "title": "AI工具百科：ChatGPT、Claude、Gemini 与 DeepSeek - NetWiki 2027",
+      "h1": "AI 工具百科：ChatGPT、Claude、Gemini、DeepSeek、Grok 与 Perplexity",
+      "description": "AI 工具百科：ChatGPT、Claude、Gemini、DeepSeek、Grok、Perplexity 的开发组织、官方入口、服务状态页与隐私政策，以及使用 AI 服务时常见的网络问题与隐私注意事项，资料以官方页面为准。",
+      "canonical": "https://netwiki2027.wiki/ai/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "CollectionPage",
+        "ItemList"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "AI工具百科"
+      ],
+      "mainHanCount": 1258
+    },
+    {
+      "url": "/ai/chatgpt/",
+      "title": "ChatGPT是什么？OpenAI官方入口、方案与隐私设置 - NetWiki 2027",
+      "h1": "ChatGPT 百科：OpenAI 对话助手的入口、模型与数据设置",
+      "description": "截至2026-12-12，本页依据OpenAI官方入口、定价页、状态页与隐私政策，整理ChatGPT的开发组织、免费与付费方案名称、定价页列出的模型、服务状态查询方式，以及对话内容用于训练时的退出选项。",
+      "canonical": "https://netwiki2027.wiki/ai/chatgpt/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/ai/chatgpt.md",
+      "primaryKeyword": "ChatGPT",
+      "anchorKeywords": [
+        "ChatGPT"
+      ],
+      "mainHanCount": 1820
+    },
+    {
+      "url": "/ai/claude/",
+      "title": "Claude是什么？Anthropic官方入口、方案与模型 - NetWiki 2027",
+      "h1": "Claude 百科：Anthropic AI 助手的入口、方案与隐私选项",
+      "description": "截至2026-12-12，本页依据Anthropic官方产品页、定价页、模型文档、状态页与隐私政策，整理Claude的开发组织、Free到Enterprise六类方案及公开价格、官方文档列出的当前模型、状态页组件，以及对话用于训练时的退出设置。",
+      "canonical": "https://netwiki2027.wiki/ai/claude/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/ai/claude-assistant.md",
+      "primaryKeyword": "Claude",
+      "anchorKeywords": [
+        "Claude"
+      ],
+      "mainHanCount": 1693
+    },
+    {
+      "url": "/ai/compare/",
+      "title": "AI工具比较：六款AI助手的定位与官方资料对照 - NetWiki 2027",
+      "h1": "AI工具比较：ChatGPT、Claude、Gemini 等六款工具的定位对照表",
+      "description": "本页AI工具比较只使用2026-12-12在官方页面核对过的事实，对照ChatGPT、Claude、Gemini、DeepSeek、Grok与Perplexity的开发组织、产品类型、官方入口、状态页与隐私政策，并说明三款通用助手的功能定位差异，不评选优劣。",
+      "canonical": "https://netwiki2027.wiki/ai/compare/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/ai/compare.md",
+      "primaryKeyword": "AI工具比较",
+      "anchorKeywords": [
+        "AI工具比较"
+      ],
+      "mainHanCount": 1856
+    },
+    {
+      "url": "/ai/deepseek/",
+      "title": "DeepSeek是什么？官方入口、API价格与开放权重 - NetWiki 2027",
+      "h1": "DeepSeek 百科：深度求索的对话服务、API 与公开模型权重",
+      "description": "截至2026-12-12，本页依据深度求索官网、API文档、状态页、隐私政策及GitHub与Hugging Face官方组织页，整理DeepSeek的开发组织、对话与API服务、模型名称、分时段计费方式、开放权重发布情况，以及它与其他AI工具的实际区别。",
+      "canonical": "https://netwiki2027.wiki/ai/deepseek/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/ai/deepseek.md",
+      "primaryKeyword": "DeepSeek",
+      "anchorKeywords": [
+        "DeepSeek"
+      ],
+      "mainHanCount": 1763
+    },
+    {
+      "url": "/ai/gemini/",
+      "title": "Gemini是什么？Google AI助手入口、订阅与隐私 - NetWiki 2027",
+      "h1": "Gemini 百科：Google AI 助手应用、订阅方案与数据保留",
+      "description": "截至2026-12-12，本页依据Google官方应用入口、订阅页、帮助中心与隐私中心，整理Gemini的开发组织、Google AI Plus、Pro、Ultra方案对应的模型、服务状态信息来源，以及聊天记录保留期限与人工审核说明。",
+      "canonical": "https://netwiki2027.wiki/ai/gemini/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/ai/gemini.md",
+      "primaryKeyword": "Gemini",
+      "anchorKeywords": [
+        "Gemini"
+      ],
+      "mainHanCount": 1562
+    },
+    {
+      "url": "/ai/grok/",
+      "title": "Grok是什么？官方入口、套餐层级与隐私设置 - NetWiki 2027",
+      "h1": "Grok 百科：SpaceXSI 的 AI 助手、套餐层级与数据控制",
+      "description": "截至2026-12-12，本页依据grok.com、官方API文档、状态页、隐私政策与Consumer FAQs，整理Grok的开发组织名称、Plus至Ultra套餐层级、文档列出的模型与API价格、状态页组件，以及“Improve the Model”训练设置与私密对话的保留规则。",
+      "canonical": "https://netwiki2027.wiki/ai/grok/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle"
+      ],
+      "source": "src/content/wiki/ai/grok.md",
+      "primaryKeyword": "Grok",
+      "anchorKeywords": [
+        "Grok"
+      ],
+      "mainHanCount": 1505
+    },
+    {
+      "url": "/ai/network-issues/",
+      "title": "AI工具网络问题：如何区分服务故障与本地异常 - NetWiki 2027",
+      "h1": "AI工具网络问题排查：先分清服务故障、本地网络还是地区限制",
+      "description": "AI工具网络问题通常来自四类原因：服务方故障、本地网络或DNS异常、浏览器扩展干扰，以及账号与地区提示。本页按官方状态页和帮助文档给出判断顺序，并提醒各服务公布了支持地区与使用条款，读者应当遵守，本站不提供绕过限制的方法。",
+      "canonical": "https://netwiki2027.wiki/ai/network-issues/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/ai/network-issues.md",
+      "primaryKeyword": "AI工具网络问题",
+      "anchorKeywords": [
+        "AI工具网络问题"
+      ],
+      "mainHanCount": 1905
+    },
+    {
+      "url": "/ai/perplexity/",
+      "title": "Perplexity是什么？AI搜索入口、方案与数据设置 - NetWiki 2027",
+      "h1": "Perplexity 百科：带来源引用的 AI 搜索、订阅方案与模型",
+      "description": "截至2026-12-12，本页依据官网、定价页、帮助中心、状态页与隐私声明，整理Perplexity的运营公司、检索后生成带引用回答的工作方式、Free至Enterprise Max方案、可选的第三方模型、AI训练数据开关与状态页组件。",
+      "canonical": "https://netwiki2027.wiki/ai/perplexity/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle"
+      ],
+      "source": "src/content/wiki/ai/perplexity.md",
+      "primaryKeyword": "Perplexity",
+      "anchorKeywords": [
+        "Perplexity"
+      ],
+      "mainHanCount": 1422
+    },
+    {
+      "url": "/ai/status/",
+      "title": "AI服务状态怎么查？官方状态页读法与地址清单 - NetWiki 2027",
+      "h1": "AI服务状态查询：官方状态页的组件、事件记录与订阅方式",
+      "description": "AI服务状态应以服务方自己的官方状态页为准。本页说明状态页的组件、事件阶段、历史记录和订阅通知如何阅读，列出2026-12-12核对过的五个官方状态页地址，并解释第三方故障监测网站为什么不能当作权威结论。",
+      "canonical": "https://netwiki2027.wiki/ai/status/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/ai/status.md",
+      "primaryKeyword": "AI服务状态",
+      "anchorKeywords": [
+        "AI服务状态"
+      ],
+      "mainHanCount": 1651
+    },
+    {
+      "url": "/annual/2026/",
+      "title": "2026机场推荐年度档案：资料、记录与回顾 - NetWiki 2027",
+      "h1": "2026 年度机场档案：机场推荐资料、测试记录与客户端生态回顾",
+      "description": "NetWiki 2026 年度档案：保存 2026 年的机场推荐资料、34 家品牌的套餐与订阅政策、按月份整理的测试记录、公开风险研究汇总与客户端项目状态，作为 2027 年更新的对照基线。",
+      "canonical": "https://netwiki2027.wiki/annual/2026/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article",
+        "ItemList"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "2026年度机场档案"
+      ],
+      "mainHanCount": 1335
+    },
+    {
+      "url": "/articles/",
+      "title": "研究文章：客户端兼容性、价格与网络知识 - NetWiki 2027",
+      "h1": "NetWiki 2027 研究文章：客户端兼容性、使用成本与网络知识",
+      "description": "NetWiki 2027 的原创研究文章：机场客户端兼容性回顾、2027 选择清单、套餐真实成本、单次测速与长期稳定性、Clash 与 Shadowrocket 对比、v2rayN 与 v2rayNG、延迟丢包抖动与 AI 隐私。",
+      "canonical": "https://netwiki2027.wiki/articles/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "CollectionPage",
+        "ItemList"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2052
+    },
+    {
+      "url": "/articles/2026-client-compatibility-review/",
+      "title": "2026机场客户端兼容性年度总结：34家品牌资料复盘 - NetWiki 2027",
+      "h1": "2026年度机场客户端兼容性研究总结：说明一致、验证为零",
+      "description": "复盘站长资料库收录的34家机场品牌资料，总结2026机场客户端兼容性的实际状况：哪些客户端被品牌点名、订阅链接如何获取、政策怎样变化，以及本站已验证记录为什么仍是零。",
+      "canonical": "https://netwiki2027.wiki/articles/2026-client-compatibility-review/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "source": "src/content/articles/2026-client-compatibility-review.md",
+      "primaryKeyword": "2026机场客户端兼容性",
+      "anchorKeywords": [],
+      "mainHanCount": 1843
+    },
+    {
+      "url": "/articles/2027-client-checklist/",
+      "title": "2027年选机场看哪些第三方客户端条件？8项核对清单 - NetWiki 2027",
+      "h1": "2027年选机场要看哪些第三方客户端条件：一份8项核对清单",
+      "description": "根据2026年34家品牌资料暴露的空白，整理2027机场客户端条件的8项核对清单：订阅获取方式、套餐范围、点名客户端、订阅格式、平台覆盖、项目维护状态、政策稳定性与官方客户端退路。",
+      "canonical": "https://netwiki2027.wiki/articles/2027-client-checklist/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "source": "src/content/articles/2027-client-checklist.md",
+      "primaryKeyword": "2027机场客户端条件",
+      "anchorKeywords": [],
+      "mainHanCount": 1754
+    },
+    {
+      "url": "/articles/ai-privacy/",
+      "title": "AI工具隐私风险：四份官方隐私文件里的对话数据去向 - NetWiki 2027",
+      "h1": "使用 AI 工具时需要关注哪些隐私风险：OpenAI、Anthropic、Google、DeepSeek 官方文件对照",
+      "description": "AI工具隐私风险集中在四件事：输入内容被收集、可能用于训练模型、可能被审阅，以及保存多久、存在哪里。本文依据 2026-12-12 查阅的 OpenAI、Anthropic、Google Gemini 应用与 DeepSeek 官方隐私文件，对照训练设置、审阅说明与删除期限，并给出输入前的自查清单。",
+      "canonical": "https://netwiki2027.wiki/articles/ai-privacy/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "source": "src/content/articles/ai-privacy.md",
+      "primaryKeyword": "AI工具隐私风险",
+      "anchorKeywords": [],
+      "mainHanCount": 2152
+    },
+    {
+      "url": "/articles/apple-network-clients/",
+      "title": "苹果网络客户端类型：规则代理与网络调试工具怎么区分 - NetWiki 2027",
+      "h1": "Apple 设备上的网络客户端有哪些类型：五款 App Store 应用的定位对比",
+      "description": "苹果网络客户端类型怎么分？本文依据 App Store 商品资料与 Apple NetworkExtension 开发者文档，把 Shadowrocket、Stash、Surge、Quantumult X、Loon 按“规则代理客户端”与“面向开发者的网络工具”两类对比，并说明它们共同的边界与风险。",
+      "canonical": "https://netwiki2027.wiki/articles/apple-network-clients/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "source": "src/content/articles/apple-network-clients.md",
+      "primaryKeyword": "苹果网络客户端类型",
+      "anchorKeywords": [],
+      "mainHanCount": 1754
+    },
+    {
+      "url": "/articles/client-count-myth/",
+      "title": "机场支持的客户端多，就代表服务能力强吗？ - NetWiki 2027",
+      "h1": "支持的客户端多，就代表机场服务能力强吗？用34家资料检验",
+      "description": "机场客户端支持数量能说明什么？本文用站长资料库34家品牌资料检验：客户端名单反映的是订阅能被哪些软件读取，与节点质量、时段表现和售后能力没有直接对应，并给出更有用的判断问题。",
+      "canonical": "https://netwiki2027.wiki/articles/client-count-myth/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "source": "src/content/articles/client-count-myth.md",
+      "primaryKeyword": "机场客户端支持数量",
+      "anchorKeywords": [],
+      "mainHanCount": 1587
+    },
+    {
+      "url": "/articles/client-is-not-service/",
+      "title": "客户端和机场服务的区别：为什么装好App还连不上 - NetWiki 2027",
+      "h1": "为什么客户端安装成功不代表已经有网络服务",
+      "description": "客户端和机场服务的区别是什么？Shadowrocket、Clash 类客户端只是读取配置并转发流量的工具，节点、线路与订阅来自另外的服务方。本文用 App Store 描述、Apple 开发者文档与 34 家品牌资料，拆开“软件、配置、服务”三层，解释安装成功后仍无法使用的原因。",
+      "canonical": "https://netwiki2027.wiki/articles/client-is-not-service/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "source": "src/content/articles/client-is-not-service.md",
+      "primaryKeyword": "客户端和机场服务的区别",
+      "anchorKeywords": [],
+      "mainHanCount": 1806
+    },
+    {
+      "url": "/articles/gui-client-vs-core/",
+      "title": "客户端和内核有什么区别？以Clash与v2rayN为例 - NetWiki 2027",
+      "h1": "图形客户端与网络内核有什么区别：以 Clash 系客户端和 v2rayN 为例",
+      "description": "客户端和内核的区别是什么？内核负责解析协议、按规则分流和建立连接，图形客户端负责导入订阅、生成配置和启动内核。本文依据各项目官方README，以Clash系客户端与v2rayN为例拆解两层结构，并说明版本核对与排错时为什么要分层。",
+      "canonical": "https://netwiki2027.wiki/articles/gui-client-vs-core/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "source": "src/content/articles/gui-client-vs-core.md",
+      "primaryKeyword": "客户端和内核的区别",
+      "anchorKeywords": [],
+      "mainHanCount": 1544
+    },
+    {
+      "url": "/articles/ip-types-compared/",
+      "title": "原生IP住宅IP机房IP区别：三种说法各看什么 - NetWiki 2027",
+      "h1": "原生 IP、住宅 IP 与机房 IP 的区别：判断依据与品牌说法的边界",
+      "description": "原生IP住宅IP机房IP区别在哪？三者不是同一维度的分类：住宅与机房说的是地址属于哪类网络，原生说的是登记归属地与使用地是否一致。本文结合 RFC 1930、RFC 8805 与 34 家品牌资料统计，说明这些标签由谁判断、为何结论不一，以及品牌宣称为何仍待验证。",
+      "canonical": "https://netwiki2027.wiki/articles/ip-types-compared/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "source": "src/content/articles/ip-types-compared.md",
+      "primaryKeyword": "原生IP住宅IP机房IP区别",
+      "anchorKeywords": [],
+      "mainHanCount": 1832
+    },
+    {
+      "url": "/articles/latency-loss-jitter/",
+      "title": "延迟丢包抖动区别：三个网络指标各自说明什么 - NetWiki 2027",
+      "h1": "网络延迟、丢包与抖动的区别：定义、关系与读数误区",
+      "description": "延迟丢包抖动区别在哪里？本文依据 IETF 的 RFC 7679、RFC 2681、RFC 7680、RFC 3393 解释三个指标的定义与相互关系，并用资料库登记的测速整理图说明：延迟最高的节点不一定抖动最大，客户端里的“超时”也不等于丢包率。",
+      "canonical": "https://netwiki2027.wiki/articles/latency-loss-jitter/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "source": "src/content/articles/latency-loss-jitter.md",
+      "primaryKeyword": "延迟丢包抖动区别",
+      "anchorKeywords": [],
+      "mainHanCount": 1801
+    },
+    {
+      "url": "/articles/official-vs-third-party-client/",
+      "title": "机场专属客户端和第三方客户端有什么区别？ - NetWiki 2027",
+      "h1": "品牌专属客户端与第三方客户端的区别：谁控制软件，谁控制配置",
+      "description": "机场专属客户端和第三方客户端区别在哪里？本文对照34家品牌资料与开源客户端的官方说明，从发布方、获取渠道、接入方式、配置控制、源代码、发布校验与排障责任七个方面比较，并说明各自的风险点。",
+      "canonical": "https://netwiki2027.wiki/articles/official-vs-third-party-client/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "source": "src/content/articles/official-vs-third-party-client.md",
+      "primaryKeyword": "机场专属客户端和第三方客户端区别",
+      "anchorKeywords": [],
+      "mainHanCount": 1795
+    },
+    {
+      "url": "/articles/real-cost/",
+      "title": "机场套餐真实成本怎么算？折合月价、每GB与重置规则 - NetWiki 2027",
+      "h1": "机场套餐的真实使用成本怎么算：用资料库价格算清长周期、流量与重置",
+      "description": "机场套餐真实成本不等于标价或折合月价。本文用站长资料库的套餐数据演示三种算法：长周期的回本月数、流量不结转时每GB实际成本、超量重置与不限时流量包的分界点，并列出标价之外的条件。",
+      "canonical": "https://netwiki2027.wiki/articles/real-cost/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "source": "src/content/articles/real-cost.md",
+      "primaryKeyword": "机场套餐真实成本",
+      "anchorKeywords": [],
+      "mainHanCount": 1707
+    },
+    {
+      "url": "/articles/shadowrocket-vs-clash/",
+      "title": "Shadowrocket和Clash区别：一款App与一个客户端家族 - NetWiki 2027",
+      "h1": "Shadowrocket 与 Clash 类客户端的区别：分发、平台、配置与维护",
+      "description": "Shadowrocket和Clash区别不只是界面不同：前者是 App Store 上架的单一商业应用，后者是围绕 Mihomo 等内核形成的开源客户端家族。本文依据 App Store 商品资料与官方 README、文档，对比两者的获取渠道、平台、配置体系、订阅兼容性与维护风险。",
+      "canonical": "https://netwiki2027.wiki/articles/shadowrocket-vs-clash/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "source": "src/content/articles/shadowrocket-vs-clash.md",
+      "primaryKeyword": "Shadowrocket和Clash区别",
+      "anchorKeywords": [],
+      "mainHanCount": 1699
+    },
+    {
+      "url": "/articles/single-test-vs-stability/",
+      "title": "单次测速和网络稳定性有什么区别？6份记录案例 - NetWiki 2027",
+      "h1": "单次测速成绩与网络稳定性的区别：拆解资料库的6份测速记录",
+      "description": "单次测速和网络稳定性区别在哪？本文拆解资料库登记的6份品牌方测速与延迟整理图，说明一次截图能看出的连通性与地区结构，以及它看不出的时段差异、测试环境、丢包与异常持续时间。",
+      "canonical": "https://netwiki2027.wiki/articles/single-test-vs-stability/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "source": "src/content/articles/single-test-vs-stability.md",
+      "primaryKeyword": "单次测速和网络稳定性区别",
+      "anchorKeywords": [],
+      "mainHanCount": 1817
+    },
+    {
+      "url": "/articles/v2ray-vs-xray/",
+      "title": "V2Ray和Xray区别：同源内核为何分化，对客户端有何影响 - NetWiki 2027",
+      "h1": "V2Ray 与 Xray 的区别：同一祖先、两个独立演进的内核项目",
+      "description": "V2Ray和Xray区别在哪里？本文依据 v2fly 与 Project X 的官方 README 和文档首页，梳理两者的分叉关系、维护方、许可证、功能侧重点与配置兼容性，并说明 v2rayN、v2rayNG 等客户端与这两个内核的关系。",
+      "canonical": "https://netwiki2027.wiki/articles/v2ray-vs-xray/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "source": "src/content/articles/v2ray-vs-xray.md",
+      "primaryKeyword": "V2Ray和Xray区别",
+      "anchorKeywords": [],
+      "mainHanCount": 1816
+    },
+    {
+      "url": "/articles/v2rayn-vs-v2rayng/",
+      "title": "v2rayN和v2rayNG有什么区别？平台、内核与发布方式 - NetWiki 2027",
+      "h1": "v2rayN 与 v2rayNG 有哪些不同：同一开发者的电脑版与安卓版对照",
+      "description": "v2rayN和v2rayNG区别在哪里？两者都由2dust开发，但一个是Windows、Linux、macOS电脑版，一个是Android手机版。本文依据两个项目的README、Wiki与发布记录，对照平台、内核、安装包、签名校验、版本节奏和品牌兼容资料。",
+      "canonical": "https://netwiki2027.wiki/articles/v2rayn-vs-v2rayng/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "source": "src/content/articles/v2rayn-vs-v2rayng.md",
+      "primaryKeyword": "v2rayN和v2rayNG区别",
+      "anchorKeywords": [],
+      "mainHanCount": 1691
+    },
+    {
+      "url": "/articles/why-verify-compatibility/",
+      "title": "订阅兼容性核查：品牌写“支持导入”为何还要实际确认 - NetWiki 2027",
+      "h1": "订阅兼容性核查：从 34 家品牌资料看“品牌说明”与“已验证”的距离",
+      "description": "订阅兼容性核查为什么不能省？本站资料库 34 家机场品牌都在资料中说明支持导入 Clash 和 Shadowrocket，但已实际验证的记录为 0，也没有一家提到 v2rayN。本文用这组数据解释品牌说法、内核差异与订阅政策变化带来的不确定性。",
+      "canonical": "https://netwiki2027.wiki/articles/why-verify-compatibility/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "source": "src/content/articles/why-verify-compatibility.md",
+      "primaryKeyword": "订阅兼容性核查",
+      "anchorKeywords": [],
+      "mainHanCount": 1907
+    },
+    {
+      "url": "/assessment/",
+      "title": "机场综合评分：七维度方法与证据门槛 - NetWiki 2027",
+      "h1": "NetWiki 年度机场综合评价：100 分制方法、证据门槛与当前状态",
+      "description": "NetWiki Annual Compatibility Benchmark 的七个评价维度、权重、评分规则与证据门槛，以及资料库 34 家品牌在每个维度上的资料状态；资料不足时总分显示“暂无评分”。",
+      "canonical": "https://netwiki2027.wiki/assessment/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "年度综合评价方法"
+      ],
+      "mainHanCount": 4181
+    },
+    {
+      "url": "/author/kelvin/",
+      "title": "关于凯文｜第三方客户端与网络知识研究作者 - NetWiki 2027",
+      "h1": "凯文 · 第三方客户端与网络知识研究作者",
+      "description": "作者凯文在 NetWiki 2027 的研究方向、资料核查方法、客户端版本与兼容性记录方式、商业关系披露与纠错机制，以及凯文在本站发布和编辑的文章。",
+      "canonical": "https://netwiki2027.wiki/author/kelvin/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "ProfilePage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "凯文"
+      ],
+      "mainHanCount": 1959
+    },
+    {
+      "url": "/changelog/",
+      "title": "更新日志：NetWiki 2027 的内容变更记录 - NetWiki 2027",
+      "h1": "NetWiki 2027 更新日志",
+      "description": "NetWiki 2027 的真实内容变更记录：资料导入、客户端版本基线、兼容性表、词条与文章的发布和更正。日期只在内容真正变化时记录，不为显得新而改动。",
+      "canonical": "https://netwiki2027.wiki/changelog/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 741
+    },
+    {
+      "url": "/clients/",
+      "title": "第三方客户端百科：Clash、v2rayN 与 Shadowrocket - NetWiki 2027",
+      "h1": "第三方客户端百科：Clash、v2rayN、Shadowrocket 与其他客户端",
+      "description": "第三方网络客户端总览：Clash 家族、v2rayN / v2rayNG、Shadowrocket 与 Apple 平台客户端、sing-box 系客户端的维护状态、官方发布渠道与适用系统，版本数据来自 GitHub 与 App Store。",
+      "canonical": "https://netwiki2027.wiki/clients/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "CollectionPage",
+        "ItemList",
+        "FAQPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "第三方客户端资料库"
+      ],
+      "mainHanCount": 1513
+    },
+    {
+      "url": "/clients/clash-party/",
+      "title": "Clash Party：原 Mihomo Party 的桌面客户端 - NetWiki 2027",
+      "h1": "Clash Party 档案：改名经过、Electron 架构与内置内核",
+      "description": "Clash Party 是 mihomo-party-org 维护的 Mihomo 桌面图形客户端，原名 Mihomo Party，基于 Electron 构建，内置 Mihomo 与 Smart 两种内核。本页整理改名经过、主要功能、Smart 内核的工作方式、平台与安装包、官方渠道和兼容性资料。",
+      "canonical": "https://netwiki2027.wiki/clients/clash-party/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "SoftwareApplication"
+      ],
+      "source": "src/content/wiki/clients/clash-party.md",
+      "primaryKeyword": "Clash Party",
+      "anchorKeywords": [
+        "Clash Party"
+      ],
+      "mainHanCount": 1556
+    },
+    {
+      "url": "/clients/clash-verge-rev/",
+      "title": "Clash Verge Rev：基于 Tauri 的 Mihomo 图形客户端 - NetWiki 2027",
+      "h1": "Clash Verge Rev 档案：项目来历、内置内核、平台与发布渠道",
+      "description": "Clash Verge Rev 是原版 Clash Verge 归档后延续开发的桌面图形客户端，基于 Tauri 框架，内置 Mihomo 内核并可切换 Alpha 内核。本页整理项目来历、技术构成、平台与安装包、官方发布渠道、订阅兼容性与常见故障类型。",
+      "canonical": "https://netwiki2027.wiki/clients/clash-verge-rev/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "SoftwareApplication"
+      ],
+      "source": "src/content/wiki/clients/clash-verge-rev.md",
+      "primaryKeyword": "Clash Verge Rev",
+      "anchorKeywords": [
+        "Clash Verge Rev"
+      ],
+      "mainHanCount": 1640
+    },
+    {
+      "url": "/clients/clash/",
+      "title": "Clash是什么？内核、配置生态与客户端谱系 - NetWiki 2027",
+      "h1": "Clash 百科：从原版内核到 Mihomo 与图形客户端",
+      "description": "Clash是什么？今天的“Clash”同时指已无法访问的原版内核、以 YAML 规则配置为核心的生态，以及 Mihomo 内核与 Clash Verge Rev、Clash Party、FlClash 等图形客户端。本页梳理各项目的类型、维护方与状态。",
+      "canonical": "https://netwiki2027.wiki/clients/clash/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/clients/clash.md",
+      "primaryKeyword": "Clash",
+      "anchorKeywords": [
+        "Clash百科"
+      ],
+      "mainHanCount": 2680
+    },
+    {
+      "url": "/clients/clash/download/",
+      "title": "Clash下载：官方发布渠道与安装包识别 - NetWiki 2027",
+      "h1": "Clash 家族下载渠道档案：发布页、附件命名与校验",
+      "description": "Clash下载应该去哪里？本页整理 Mihomo、Clash Verge Rev、Clash Party、FlClash 的官方发布渠道，解释发布附件如何对应系统与 CPU 架构、哪些项目提供哈希校验文件，以及识别假冒下载站的要点。本站不托管安装包。",
+      "canonical": "https://netwiki2027.wiki/clients/clash/download/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/clients/clash/download.md",
+      "primaryKeyword": "Clash下载",
+      "anchorKeywords": [
+        "Clash下载渠道"
+      ],
+      "mainHanCount": 2032
+    },
+    {
+      "url": "/clients/clash/nodes/",
+      "title": "Clash节点是什么：代理、策略组与延迟测试 - NetWiki 2027",
+      "h1": "Clash 节点知识：proxies、proxy-groups 与测速数字的含义",
+      "description": "Clash节点在配置里对应 proxies 中的一条代理记录。本页按 Mihomo 文档解释节点字段、select、url-test、fallback、load-balance 等策略组的分工，说明图形客户端里的延迟测试测了什么、没测什么，以及节点名称为何不能代表真实线路类型。",
+      "canonical": "https://netwiki2027.wiki/clients/clash/nodes/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/clients/clash/nodes.md",
+      "primaryKeyword": "Clash节点",
+      "anchorKeywords": [
+        "Clash节点知识"
+      ],
+      "mainHanCount": 1924
+    },
+    {
+      "url": "/clients/clash/releases/",
+      "title": "Clash最新版本怎么看：正式版、预发布与内核 - NetWiki 2027",
+      "h1": "Clash 版本记录说明：正式版、Alpha 通道与滚动构建",
+      "description": "Clash最新版本不是一个统一的数字。本页解释版本面板中正式版与预发布版的区别、Mihomo 的 Prerelease-Alpha 与 Clash Verge Rev 的 AutoBuild 等滚动构建、各项目的发布节奏，以及升级前应核对的配置兼容性与内核版本。",
+      "canonical": "https://netwiki2027.wiki/clients/clash/releases/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/clients/clash/releases.md",
+      "primaryKeyword": "Clash最新版本",
+      "anchorKeywords": [
+        "Clash版本记录"
+      ],
+      "mainHanCount": 2378
+    },
+    {
+      "url": "/clients/clash/subscription/",
+      "title": "Clash订阅链接：配置下发、代理集合与获取方式 - NetWiki 2027",
+      "h1": "Clash 订阅兼容性：订阅内容、Provider 机制与品牌政策",
+      "description": "Clash订阅链接是服务商提供的一个地址，客户端请求后得到整份 YAML 配置或节点列表。本页解释订阅内容格式、proxy-providers 与 rule-providers 的作用，整理资料库中品牌“联系客服获取”的政策变化，并区分品牌说明与已验证记录。",
+      "canonical": "https://netwiki2027.wiki/clients/clash/subscription/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/clients/clash/subscription.md",
+      "primaryKeyword": "Clash订阅链接",
+      "anchorKeywords": [
+        "Clash订阅兼容性"
+      ],
+      "mainHanCount": 2129
+    },
+    {
+      "url": "/clients/clash/troubleshooting/",
+      "title": "Clash故障排查：订阅、节点、TUN 与 DNS 问题 - NetWiki 2027",
+      "h1": "Clash 故障排查思路：按故障类型逐层定位",
+      "description": "Clash连不上通常不是单一原因。本页的 Clash故障排查按类型展开：订阅更新失败、节点全部超时、系统代理与 TUN 冲突、DNS 问题、内核与客户端版本不匹配、端口冲突，说明每类先看什么、何时联系服务商或向客户端项目反馈。",
+      "canonical": "https://netwiki2027.wiki/clients/clash/troubleshooting/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/clients/clash/troubleshooting.md",
+      "primaryKeyword": "Clash故障排查",
+      "anchorKeywords": [
+        "Clash故障排查"
+      ],
+      "mainHanCount": 2326
+    },
+    {
+      "url": "/clients/flclash/",
+      "title": "FlClash：基于 Flutter 的多平台 Mihomo 客户端 - NetWiki 2027",
+      "h1": "FlClash 档案：仓库迁移、平台覆盖与官方发布渠道",
+      "description": "FlClash 是内置 Mihomo（Clash Meta）内核、用 Flutter 构建的开源代理客户端，覆盖 Android、Windows、macOS 与 Linux，仓库已从 chen08209 转移到 concord-net。本页整理其技术构成、安装包、官方渠道、更新通道与订阅导入方式。",
+      "canonical": "https://netwiki2027.wiki/clients/flclash/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "SoftwareApplication"
+      ],
+      "source": "src/content/wiki/clients/flclash.md",
+      "primaryKeyword": "FlClash",
+      "anchorKeywords": [
+        "FlClash"
+      ],
+      "mainHanCount": 1470
+    },
+    {
+      "url": "/clients/hiddify/",
+      "title": "Hiddify是什么？基于 sing-box 的跨平台代理客户端 - NetWiki 2027",
+      "h1": "Hiddify 百科：hiddify-app 的内核、协议、平台与官方发布渠道",
+      "description": "Hiddify 是 hiddify/hiddify-app 项目开发的开源跨平台代理客户端，README 称其基于 sing-box 构建。本页依据官方 README 与各商店页面，说明它的内核关系、宣称支持的协议与订阅格式、覆盖平台、逐一核对过的官方渠道，以及正式版与预发布版的区别。",
+      "canonical": "https://netwiki2027.wiki/clients/hiddify/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "SoftwareApplication"
+      ],
+      "source": "src/content/wiki/clients/hiddify.md",
+      "primaryKeyword": "Hiddify",
+      "anchorKeywords": [
+        "Hiddify"
+      ],
+      "mainHanCount": 1551
+    },
+    {
+      "url": "/clients/loon/",
+      "title": "Loon是什么？iOS 网络调试与规则代理工具 - NetWiki 2027",
+      "h1": "Loon 百科：Loon Lab 出品的 iOS 网络调试与规则代理工具档案",
+      "description": "Loon 是 Loon Lab Limited 在 App Store 发售的付费网络工具，商品描述以网络调试与协议覆盖为重点。本页依据商品页与其链接的官方文档，说明 Loon 列出的协议、流量记录与 MITM、分流规则、脚本插件、隐私标签，以及机场品牌资料中的兼容性状态。",
+      "canonical": "https://netwiki2027.wiki/clients/loon/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "SoftwareApplication"
+      ],
+      "source": "src/content/wiki/clients/loon.md",
+      "primaryKeyword": "Loon",
+      "anchorKeywords": [
+        "Loon"
+      ],
+      "mainHanCount": 1773
+    },
+    {
+      "url": "/clients/mihomo/",
+      "title": "Mihomo是什么？Clash Meta 内核与原版 Clash 的区别 - NetWiki 2027",
+      "h1": "Mihomo 内核百科：Clash、Clash Meta 与 Mihomo 的关系",
+      "description": "Mihomo 是 MetaCubeX 维护的开源代理内核，也就是过去所说的 Clash Meta，被 Clash Verge Rev、Clash Party、FlClash 等图形客户端内置。本页对比 Clash、Clash Premium 与 Mihomo，说明改名证据、主要能力、仓库与文档的特殊之处及版本通道。",
+      "canonical": "https://netwiki2027.wiki/clients/mihomo/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "SoftwareApplication"
+      ],
+      "source": "src/content/wiki/clients/mihomo.md",
+      "primaryKeyword": "Mihomo",
+      "anchorKeywords": [
+        "Mihomo内核"
+      ],
+      "mainHanCount": 1886
+    },
+    {
+      "url": "/clients/nekobox/",
+      "title": "NekoBox是什么？已归档的 Android sing-box 客户端 - NetWiki 2027",
+      "h1": "NekoBox 百科：NekoBoxForAndroid 的归档状态、功能与继续使用的风险",
+      "description": "NekoBox for Android 是以 sing-box 为内核的 Android 代理客户端，2026-12-12 核对时 GitHub 显示其仓库已归档。本页说明它的协议与订阅格式、归档对用户意味着什么、Google Play 版本的风险，以及继续使用前要考虑的问题。",
+      "canonical": "https://netwiki2027.wiki/clients/nekobox/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "SoftwareApplication"
+      ],
+      "source": "src/content/wiki/clients/nekobox.md",
+      "primaryKeyword": "NekoBox",
+      "anchorKeywords": [
+        "NekoBox"
+      ],
+      "mainHanCount": 1641
+    },
+    {
+      "url": "/clients/quantumult-x/",
+      "title": "Quantumult X是什么？iOS 网络工具资料 - NetWiki 2027",
+      "h1": "Quantumult X 百科：Cross Utility 出品的 iOS 网络工具档案",
+      "description": "Quantumult X 是 Cross Utility Ltd 在 App Store 发售的付费网络工具。本页依据商品页与官网说明它为网页开发者和自定义代理用户提供的功能、商品描述中列出的协议范围、配置文件的组织方式、隐私标签，以及机场品牌资料中的兼容性状态。",
+      "canonical": "https://netwiki2027.wiki/clients/quantumult-x/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "SoftwareApplication"
+      ],
+      "source": "src/content/wiki/clients/quantumult-x.md",
+      "primaryKeyword": "Quantumult X",
+      "anchorKeywords": [
+        "Quantumult X"
+      ],
+      "mainHanCount": 1695
+    },
+    {
+      "url": "/clients/shadowrocket/",
+      "title": "Shadowrocket是什么？小火箭客户端百科与安全须知 - NetWiki 2027",
+      "h1": "Shadowrocket 小火箭百科：iOS 规则代理工具的来源、定位与安全",
+      "description": "Shadowrocket（小火箭）是 Shadow Launch Technology Limited 在 App Store 发售的付费规则代理工具。本页依据商品页资料说明它的功能范围、为何只是客户端而非代理服务、设备与价格的查看方式、订阅的作用、与 Stash 等同类应用的区别，以及账户与证书安全。",
+      "canonical": "https://netwiki2027.wiki/clients/shadowrocket/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "SoftwareApplication",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/clients/shadowrocket.md",
+      "primaryKeyword": "Shadowrocket",
+      "anchorKeywords": [
+        "Shadowrocket小火箭百科"
+      ],
+      "mainHanCount": 2921
+    },
+    {
+      "url": "/clients/shadowrocket/download/",
+      "title": "Shadowrocket下载：正规渠道、价格与版本核查 - NetWiki 2027",
+      "h1": "Shadowrocket 下载渠道百科：App Store 商品页、地区差异与假站识别",
+      "description": "Shadowrocket下载只有 App Store 商品页一个正规渠道。本页说明如何确认商品页是否为正品、价格与上架情况为何因地区而异、怎样核查价格和版本，为什么本站不提供 IPA 文件或共用账号，以及假冒下载站和账号骗局的常见特征。",
+      "canonical": "https://netwiki2027.wiki/clients/shadowrocket/download/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/clients/shadowrocket/download.md",
+      "primaryKeyword": "Shadowrocket下载",
+      "anchorKeywords": [
+        "Shadowrocket下载渠道"
+      ],
+      "mainHanCount": 1958
+    },
+    {
+      "url": "/clients/shadowrocket/releases/",
+      "title": "Shadowrocket最新版本怎么查？版本数据来源说明 - NetWiki 2027",
+      "h1": "Shadowrocket 版本记录：iTunes Lookup 数据、更新说明与升级前检查",
+      "description": "Shadowrocket最新版本以本页数据面板为准。本页解释面板的版本号、上架时间与最低系统版本如何从 iTunes Lookup 读取，为什么没有预发布版字段，怎样阅读 What's New，不同地区与设备为何更新时间不一，以及升级前要核对什么。",
+      "canonical": "https://netwiki2027.wiki/clients/shadowrocket/releases/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/clients/shadowrocket/releases.md",
+      "primaryKeyword": "Shadowrocket最新版本",
+      "anchorKeywords": [
+        "Shadowrocket版本记录"
+      ],
+      "mainHanCount": 1764
+    },
+    {
+      "url": "/clients/shadowrocket/subscription/",
+      "title": "小火箭订阅链接：格式、品牌资料与保管方法 - NetWiki 2027",
+      "h1": "小火箭订阅链接百科：Shadowrocket 能读取什么、品牌资料怎么说",
+      "description": "小火箭订阅链接是服务商提供给 Shadowrocket 定期拉取节点配置的专属网址。本页按 App Store 资料说明能确认的格式信息，汇总资料库 34 家品牌“支持导入、需联系客服获取”的说法与本站尚无验证记录的现状，并说明如何私密保管链接。",
+      "canonical": "https://netwiki2027.wiki/clients/shadowrocket/subscription/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/clients/shadowrocket/subscription.md",
+      "primaryKeyword": "小火箭订阅链接",
+      "anchorKeywords": [
+        "小火箭订阅兼容性"
+      ],
+      "mainHanCount": 2047
+    },
+    {
+      "url": "/clients/shadowrocket/troubleshooting/",
+      "title": "Shadowrocket故障排查：订阅、VPN 配置与超时诊断 - NetWiki 2027",
+      "h1": "Shadowrocket 故障类型百科：分层定位订阅、隧道、节点与 DNS 问题",
+      "description": "Shadowrocket故障排查的关键是先判断问题出在哪一层。本页按订阅更新失败、系统 VPN 配置授权、全部节点超时、DNS 异常、与其他 VPN 配置冲突、iOS 后台与省电限制六类故障，说明各自的现象与诊断思路，只讲原理与排查逻辑。",
+      "canonical": "https://netwiki2027.wiki/clients/shadowrocket/troubleshooting/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/clients/shadowrocket/troubleshooting.md",
+      "primaryKeyword": "Shadowrocket故障排查",
+      "anchorKeywords": [
+        "Shadowrocket故障排查"
+      ],
+      "mainHanCount": 1938
+    },
+    {
+      "url": "/clients/sing-box/",
+      "title": "sing-box是什么？通用代理平台与官方客户端 - NetWiki 2027",
+      "h1": "sing-box 百科：SagerNet 通用代理平台、JSON 配置与官方图形客户端",
+      "description": "sing-box 是 SagerNet/sing-box 项目开发的通用代理平台。本页依据 README 与官方文档站，说明内核与官方图形客户端的区别、各平台客户端的发布渠道、JSON 配置的整体结构、远程配置与机场订阅的差异，以及 Hiddify 等第三方客户端与它的关系。",
+      "canonical": "https://netwiki2027.wiki/clients/sing-box/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "SoftwareApplication"
+      ],
+      "source": "src/content/wiki/clients/sing-box.md",
+      "primaryKeyword": "sing-box",
+      "anchorKeywords": [
+        "sing-box"
+      ],
+      "mainHanCount": 1671
+    },
+    {
+      "url": "/clients/stash/",
+      "title": "Stash是什么？iOS 规则代理客户端资料 - NetWiki 2027",
+      "h1": "Stash 百科：App Store 规则代理应用的功能、Clash 配置适配与获取渠道",
+      "description": "Stash 是 Stash Networks Limited 在 App Store 发售的规则代理应用，商品名为 Stash - Rule Based Proxy。本页依据商品页说明它宣称的 Clash 配置适配、主要功能、隐私标签、设备与价格信息的查看方式，以及机场品牌资料中的兼容性状态。",
+      "canonical": "https://netwiki2027.wiki/clients/stash/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "SoftwareApplication"
+      ],
+      "source": "src/content/wiki/clients/stash.md",
+      "primaryKeyword": "Stash",
+      "anchorKeywords": [
+        "Stash"
+      ],
+      "mainHanCount": 1880
+    },
+    {
+      "url": "/clients/surge/",
+      "title": "Surge是什么？iOS 高级网络工具箱与授权模式 - NetWiki 2027",
+      "h1": "Surge 百科：Surge 6 商品页、功能范围与内购授权模式",
+      "description": "Surge 是 Surge Networks Inc. 开发的高级网络工具箱，App Store 商品名目前为 Surge 6。本页依据商品页与官网说明它面向开发者的定位、接管与转发等核心能力、免费下载加 App 内购买的授权模式、隐私标签，以及与 Shadowrocket 等同类应用的关系。",
+      "canonical": "https://netwiki2027.wiki/clients/surge/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "SoftwareApplication"
+      ],
+      "source": "src/content/wiki/clients/surge.md",
+      "primaryKeyword": "Surge",
+      "anchorKeywords": [
+        "Surge"
+      ],
+      "mainHanCount": 1962
+    },
+    {
+      "url": "/clients/v2rayn/",
+      "title": "v2rayN是什么？桌面客户端、内核与订阅兼容性 - NetWiki 2027",
+      "h1": "v2rayN 百科：跨平台桌面图形客户端、内核与发布渠道",
+      "description": "v2rayN是开发者2dust维护的开源桌面图形客户端。本页依据官方README与Wiki，说明它支持的Windows、Linux、macOS平台与架构，可调用的Xray、sing-box等内核，正式版与预发布版的区别，订阅导入概念，与v2rayNG的关系以及下载安全要点。",
+      "canonical": "https://netwiki2027.wiki/clients/v2rayn/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "SoftwareApplication",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/clients/v2rayn.md",
+      "primaryKeyword": "v2rayN",
+      "anchorKeywords": [
+        "v2rayN百科"
+      ],
+      "mainHanCount": 2950
+    },
+    {
+      "url": "/clients/v2rayn/download/",
+      "title": "v2rayN下载：官方渠道、安装包命名与校验方法 - NetWiki 2027",
+      "h1": "v2rayN 下载渠道档案：如何辨认 GitHub Releases 里的官方附件",
+      "description": "v2rayN下载只有一个官方渠道：2dust/v2rayN 仓库的 GitHub Releases。本页解释发布附件按系统、架构和界面类型的命名规律，安装包是否自带内核，运行环境要求，GPG 签名与 SHA-256 校验习惯，以及假冒下载站的常见特征。",
+      "canonical": "https://netwiki2027.wiki/clients/v2rayn/download/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/clients/v2rayn/download.md",
+      "primaryKeyword": "v2rayN下载",
+      "anchorKeywords": [
+        "v2rayN下载渠道"
+      ],
+      "mainHanCount": 2184
+    },
+    {
+      "url": "/clients/v2rayn/releases/",
+      "title": "v2rayN最新版本：正式版、预发布版与版本兼容性 - NetWiki 2027",
+      "h1": "v2rayN 版本记录：区分正式版与预发布版，并在升级前处理兼容性",
+      "description": "v2rayN最新版本应以GitHub上没有Pre-release标记的正式版为准。本页说明版本面板数据的来源与含义、正式版与预发布版的区别、两条发布线的发布说明摘要、主版本变化对用户的影响、客户端与内核之间的版本兼容性，以及升级前备份配置的做法。",
+      "canonical": "https://netwiki2027.wiki/clients/v2rayn/releases/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/clients/v2rayn/releases.md",
+      "primaryKeyword": "v2rayN最新版本",
+      "anchorKeywords": [
+        "v2rayN版本记录"
+      ],
+      "mainHanCount": 2411
+    },
+    {
+      "url": "/clients/v2rayn/subscription/",
+      "title": "v2rayN订阅链接：可识别格式与兼容性判断 - NetWiki 2027",
+      "h1": "v2rayN 订阅兼容性：能识别哪些订阅内容，品牌兼容状态从何而来",
+      "description": "v2rayN订阅链接是一个返回节点信息的 http 或 https 地址。本页依据官方 Wiki 与源码，说明它能识别的分享链接、Base64 列表、SIP008、WireGuard 与 Xray、sing-box、Clash 配置，并说明资料库中 v2rayN 兼容状态的来源。",
+      "canonical": "https://netwiki2027.wiki/clients/v2rayn/subscription/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/clients/v2rayn/subscription.md",
+      "primaryKeyword": "v2rayN订阅链接",
+      "anchorKeywords": [
+        "v2rayN订阅兼容性"
+      ],
+      "mainHanCount": 2626
+    },
+    {
+      "url": "/clients/v2rayn/troubleshooting/",
+      "title": "v2rayN故障排查：订阅、内核、系统代理与DNS - NetWiki 2027",
+      "h1": "v2rayN 故障排查：按订阅、内核、系统代理、DNS 逐层定位",
+      "description": "v2rayN故障排查的关键是先判断问题出在订阅、内核、系统代理、TUN 还是 DNS 与时间。本页依据 v2rayN 官方 Wiki 常见问题以及 Xray、V2Fly 文档，整理各类故障的典型表现、日志位置与判断思路，不提供任何网络规避操作教程。",
+      "canonical": "https://netwiki2027.wiki/clients/v2rayn/troubleshooting/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/clients/v2rayn/troubleshooting.md",
+      "primaryKeyword": "v2rayN故障排查",
+      "anchorKeywords": [
+        "v2rayN故障排查"
+      ],
+      "mainHanCount": 2020
+    },
+    {
+      "url": "/clients/v2rayng/",
+      "title": "v2rayNG是什么？Android客户端、内核与发布渠道 - NetWiki 2027",
+      "h1": "v2rayNG 百科：2dust 开发的 Android 图形客户端档案",
+      "description": "v2rayNG是v2rayN开发者2dust维护的Android开源客户端。本页依据官方README、Wiki与发布说明，介绍它支持的Xray与v2fly内核、GitHub Releases安装包的架构命名与F-Droid变体、VPN与仅代理两种模式、近期功能变化，以及与桌面端v2rayN的区别。",
+      "canonical": "https://netwiki2027.wiki/clients/v2rayng/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "SoftwareApplication"
+      ],
+      "source": "src/content/wiki/clients/v2rayng.md",
+      "primaryKeyword": "v2rayNG",
+      "anchorKeywords": [
+        "v2rayNG"
+      ],
+      "mainHanCount": 1817
+    },
+    {
+      "url": "/compatibility/",
+      "title": "第三方客户端兼容性：34家机场研究表 - NetWiki 2027",
+      "h1": "2026–2027年度机场第三方客户端兼容性综合研究表",
+      "description": "按品牌逐项列出 Clash、Clash Verge Rev、v2rayN、Shadowrocket、v2rayNG 等第三方客户端的兼容性状态、订阅提供条件、是否需要人工申请与原始依据（资料 2026-12-09），不按协议名称推断。",
+      "canonical": "https://netwiki2027.wiki/compatibility/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "客户端兼容性表"
+      ],
+      "mainHanCount": 6145
+    },
+    {
+      "url": "/contact/",
+      "title": "联系 NetWiki 2027：纠错与资料补充 - NetWiki 2027",
+      "h1": "联系 NetWiki 2027",
+      "description": "通过电子邮件联系 NetWiki 2027 的作者凯文：报告错误或过期信息、补充品牌或客户端资料、提出版权与商标问题。本站不通过邮件提供订阅、账号或软件安装包。",
+      "canonical": "https://netwiki2027.wiki/contact/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "ContactPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 225
+    },
+    {
+      "url": "/disclosure/",
+      "title": "商业关系披露：推广链接与编辑推荐说明 - NetWiki 2027",
+      "h1": "商业关系披露：推广链接、返利与编辑推荐",
+      "description": "NetWiki 2027 的商业关系说明：哪些机场链接带推广参数、可能获得返利，编辑推荐 TOP 12 与资料排序的区别，链接标注方式，以及尚待登记的其他合作关系。",
+      "canonical": "https://netwiki2027.wiki/disclosure/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "商业关系披露"
+      ],
+      "mainHanCount": 713
+    },
+    {
+      "url": "/editorial-policy/",
+      "title": "编辑政策：选题、核查、更新与纠错规则 - NetWiki 2027",
+      "h1": "NetWiki 2027 编辑政策",
+      "description": "NetWiki 2027 的编辑规则：一个页面只回答一个问题、品牌宣称与验证资料分开、客户端版本与下载渠道的核对方式、发布与更新时间的规则、禁止的写法与纠错流程。",
+      "canonical": "https://netwiki2027.wiki/editorial-policy/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "编辑政策"
+      ],
+      "mainHanCount": 826
+    },
+    {
+      "url": "/methodology/",
+      "title": "研究方法：资料状态、兼容性与价格计算口径 - NetWiki 2027",
+      "h1": "NetWiki 2027 研究方法：资料状态、兼容性判定与计算口径",
+      "description": "本站如何处理机场品牌资料、判定客户端兼容状态、读取客户端版本、换算套餐价格、记录测速图与风险事件，以及每类资料的复核周期与局限。",
+      "canonical": "https://netwiki2027.wiki/methodology/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "评价方法"
+      ],
+      "mainHanCount": 914
+    },
+    {
+      "url": "/network/",
+      "title": "网络百科：代理协议、DNS、延迟与线路术语 - NetWiki 2027",
+      "h1": "网络百科：代理协议、DNS、延迟、丢包与专线术语",
+      "description": "网络百科词条索引：代理、DNS、HTTPS、V2Ray、Xray、延迟、丢包、抖动、IEPL / IPLC 专线、IP 类型等术语的定义、工作原理、常见误解与风险，供理解客户端与订阅时查阅。",
+      "canonical": "https://netwiki2027.wiki/network/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "CollectionPage",
+        "ItemList"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "网络知识百科"
+      ],
+      "mainHanCount": 1728
+    },
+    {
+      "url": "/network/bandwidth/",
+      "title": "带宽是什么？带宽、吞吐量与Mbps换算 - NetWiki 2027",
+      "h1": "带宽百科：带宽、吞吐量与延迟的区别及测速结果解读",
+      "description": "带宽是一条连接单位时间内能传输的最大数据量。本页辨析带宽、吞吐量与延迟，讲清 Mbps 与 MB/s 的换算，解释测速工具为什么只反映到某一台测速服务器的结果，以及晚高峰共享带宽争用为何会让速度下降。",
+      "canonical": "https://netwiki2027.wiki/network/bandwidth/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle"
+      ],
+      "source": "src/content/wiki/network/bandwidth.md",
+      "primaryKeyword": "带宽",
+      "anchorKeywords": [
+        "带宽"
+      ],
+      "mainHanCount": 1575
+    },
+    {
+      "url": "/network/dedicated-lines/",
+      "title": "专线是什么？IPLC与IEPL线路的基本概念 - NetWiki 2027",
+      "h1": "专线百科：IPLC、IEPL、BGP 与中转、直连线路的区别",
+      "description": "专线原指运营商出租给企业的专用传输电路。本页介绍 IPLC 与 IEPL 线路的基本概念、BGP 与中转、直连的含义和相关监管背景，并说明代理服务宣传中的“专线”为何在没有证据时只能视为品牌宣称。",
+      "canonical": "https://netwiki2027.wiki/network/dedicated-lines/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/network/dedicated-lines.md",
+      "primaryKeyword": "专线",
+      "anchorKeywords": [
+        "专线"
+      ],
+      "mainHanCount": 1815
+    },
+    {
+      "url": "/network/dns/",
+      "title": "DNS是什么？域名解析基础知识 - NetWiki 2027",
+      "h1": "DNS 百科：递归解析、权威服务器、TTL 缓存与加密 DNS",
+      "description": "DNS 负责把域名翻译成 IP 地址。本页讲解递归解析器与权威服务器的分工、TTL 缓存、DoH（RFC 8484）与 DoT（RFC 7858）、DNS 污染与劫持的概念、DNS 泄露的含义，以及代理客户端为什么要单独提供 DNS 设置。",
+      "canonical": "https://netwiki2027.wiki/network/dns/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/network/dns.md",
+      "primaryKeyword": "DNS",
+      "anchorKeywords": [
+        "DNS"
+      ],
+      "mainHanCount": 1711
+    },
+    {
+      "url": "/network/https/",
+      "title": "HTTPS是什么？HTTPS与网络代理之间的关系 - NetWiki 2027",
+      "h1": "HTTPS 百科：TLS 握手、证书、SNI 与代理的可见范围",
+      "description": "HTTPS 是使用 TLS 加密的 HTTP。本页说明 TLS 提供的身份认证、保密与完整性，证书和证书颁发机构的作用，SNI 与 ECH 的区别，并逐项分析网络代理在 HTTPS 连接中能看到什么、看不到什么。",
+      "canonical": "https://netwiki2027.wiki/network/https/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle"
+      ],
+      "source": "src/content/wiki/network/https.md",
+      "primaryKeyword": "HTTPS",
+      "anchorKeywords": [
+        "HTTPS"
+      ],
+      "mainHanCount": 1578
+    },
+    {
+      "url": "/network/internet/",
+      "title": "科学上网是什么意思？网络用语、概念与法律风险 - NetWiki 2027",
+      "h1": "科学上网词条：一个中文网络俗语的含义、技术背景与合规边界",
+      "description": "科学上网是中文互联网上的俗语，泛指借助代理、VPN 等工具访问在当地网络环境下无法直接访问的网站。本页解释这个词的含义与使用语境、背后涉及的网络概念、相关法规与服务条款提醒以及主要风险，不提供任何操作教程。",
+      "canonical": "https://netwiki2027.wiki/network/internet/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/network/internet.md",
+      "primaryKeyword": "科学上网",
+      "anchorKeywords": [
+        "科学上网"
+      ],
+      "mainHanCount": 1829
+    },
+    {
+      "url": "/network/jitter/",
+      "title": "抖动是什么？网络抖动对通话与游戏的影响 - NetWiki 2027",
+      "h1": "抖动百科：时延变化、RTP 到达间隔抖动与抖动缓冲",
+      "description": "抖动指数据包时延忽大忽小的程度。本页依据 RFC 3550 的到达间隔抖动与 RFC 3393 的时延变化定义解释抖动的含义和算法，说明它为什么会让语音通话断续、游戏操作不跟手，以及抖动缓冲的作用与代价。",
+      "canonical": "https://netwiki2027.wiki/network/jitter/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle"
+      ],
+      "source": "src/content/wiki/network/jitter.md",
+      "primaryKeyword": "抖动",
+      "anchorKeywords": [
+        "抖动"
+      ],
+      "mainHanCount": 1515
+    },
+    {
+      "url": "/network/latency/",
+      "title": "网络延迟是什么？RTT、ping与客户端延迟测试 - NetWiki 2027",
+      "h1": "网络延迟百科：往返时延、握手耗时与节点延迟数字的含义",
+      "description": "网络延迟是数据从一端到达另一端所需的时间。本页解释 RTT、ping 与 TCP/TLS 握手延迟的区别，代理客户端“延迟测试”实际依赖什么请求，以及地理距离、排队和服务器处理如何共同决定延迟的高低。",
+      "canonical": "https://netwiki2027.wiki/network/latency/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/network/latency.md",
+      "primaryKeyword": "网络延迟",
+      "anchorKeywords": [
+        "网络延迟"
+      ],
+      "mainHanCount": 1617
+    },
+    {
+      "url": "/network/magic/",
+      "title": "魔法梯子是什么意思？魔法、梯子与机场用语 - NetWiki 2027",
+      "h1": "魔法梯子词条：魔法、梯子、机场、节点等中文网络俗语释义",
+      "description": "魔法梯子是两个中文网络俗语的组合说法，“魔法”“梯子”“机场”等词都被用来委婉指代跨境网络访问的工具与服务。本页逐一解释这些说法的含义、对应的技术概念、与“科学上网”一词的区别，以及合规与消费风险提示。",
+      "canonical": "https://netwiki2027.wiki/network/magic/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/network/magic.md",
+      "primaryKeyword": "魔法梯子",
+      "anchorKeywords": [
+        "魔法梯子"
+      ],
+      "mainHanCount": 1856
+    },
+    {
+      "url": "/network/native-ip/",
+      "title": "原生IP是什么？原生IP与广播IP的区别 - NetWiki 2027",
+      "h1": "原生IP百科：IP 登记地、地理定位数据库与服务方的识别方式",
+      "description": "原生IP是中文网络用语，通常指登记地区、实际使用地与主流地理定位数据库判断一致的 IP 地址。本页解释它与广播IP的区别、为什么不同数据库给出的归属地会不一致、网站如何给 IP 分类，以及品牌“原生IP”宣称为何需要证据。",
+      "canonical": "https://netwiki2027.wiki/network/native-ip/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/network/native-ip.md",
+      "primaryKeyword": "原生IP",
+      "anchorKeywords": [
+        "原生IP"
+      ],
+      "mainHanCount": 1668
+    },
+    {
+      "url": "/network/packet-loss/",
+      "title": "丢包是什么？丢包原因、测量方法与对应用的影响 - NetWiki 2027",
+      "h1": "丢包百科：拥塞、无线干扰与 TCP、UDP 应用的不同表现",
+      "description": "丢包指数据包在传输途中没能按时到达目的地。本页说明丢包的常见原因、丢包率如何测量（RFC 7680 单向丢包指标），TCP 重传与拥塞控制为何让少量丢包也拖慢下载，以及语音、游戏等 UDP 实时应用受到的影响。",
+      "canonical": "https://netwiki2027.wiki/network/packet-loss/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/network/packet-loss.md",
+      "primaryKeyword": "丢包",
+      "anchorKeywords": [
+        "丢包"
+      ],
+      "mainHanCount": 1663
+    },
+    {
+      "url": "/network/proxy/",
+      "title": "代理是什么？代理服务器的原理、类型与VPN区别 - NetWiki 2027",
+      "h1": "代理百科：正向代理、HTTP CONNECT、SOCKS5 与 TUN 接管",
+      "description": "代理是替客户端转发网络请求的中间节点。本页解释正向代理与反向代理、HTTP CONNECT 隧道与 SOCKS5（RFC 1928）、系统代理、分应用代理与 TUN 接管三种接入方式，以及代理与 VPN 的区别和使用风险。",
+      "canonical": "https://netwiki2027.wiki/network/proxy/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle"
+      ],
+      "source": "src/content/wiki/network/proxy.md",
+      "primaryKeyword": "代理",
+      "anchorKeywords": [
+        "代理是什么"
+      ],
+      "mainHanCount": 1656
+    },
+    {
+      "url": "/network/residential-ip/",
+      "title": "住宅IP是什么？住宅IP与机房IP的区别 - NetWiki 2027",
+      "h1": "住宅IP百科：家宽地址、机房地址、ASN 分类与住宅代理风险",
+      "description": "住宅IP指宽带运营商分配给家庭用户的 IP 地址，与云服务和托管商的机房 IP 相对。本页说明两者如何通过 ISP 与 ASN 被区分、IP 数据库怎样标记住宅代理、住宅代理网络涉及的伦理与法律风险，以及品牌“家宽IP”宣称为何需要证据。",
+      "canonical": "https://netwiki2027.wiki/network/residential-ip/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/network/residential-ip.md",
+      "primaryKeyword": "住宅IP",
+      "anchorKeywords": [
+        "住宅IP"
+      ],
+      "mainHanCount": 1743
+    },
+    {
+      "url": "/network/stable-nodes/",
+      "title": "稳定节点是什么？衡量指标与单次测速的局限 - NetWiki 2027",
+      "h1": "稳定节点百科：可用率、延迟、丢包、抖动与长期测试方法",
+      "description": "稳定节点不是一张测速截图能证明的结论。本页解释“稳定”可以指什么、需要看哪些指标（可用率、延迟、丢包、抖动、吞吐量），为什么单次测速不能证明长期网络稳定性，并说明如何阅读本页面板中 6 份未经复核的品牌方测速资料。",
+      "canonical": "https://netwiki2027.wiki/network/stable-nodes/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/network/stable-nodes.md",
+      "primaryKeyword": "稳定节点",
+      "anchorKeywords": [
+        "稳定节点"
+      ],
+      "mainHanCount": 2879
+    },
+    {
+      "url": "/network/v2ray/",
+      "title": "V2Ray是什么？Project V与v2ray-core概念解析 - NetWiki 2027",
+      "h1": "V2Ray 百科：Project V、v2fly 社区仓库与 VMess 协议",
+      "description": "V2Ray是Project V网络工具集的核心程序，现由V2Fly社区在GitHub仓库v2fly/v2ray-core维护。本页依据官方README与v2fly.org文档，解释它的入站、出站与路由概念，VMess等协议，仓库沿革，与Xray的关系，以及v2rayN等客户端为何不等于V2Ray本身。",
+      "canonical": "https://netwiki2027.wiki/network/v2ray/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "SoftwareApplication"
+      ],
+      "source": "src/content/wiki/network/v2ray.md",
+      "primaryKeyword": "V2Ray",
+      "anchorKeywords": [
+        "V2Ray"
+      ],
+      "mainHanCount": 1795
+    },
+    {
+      "url": "/network/xray/",
+      "title": "Xray是什么？Xray-core与VLESS、REALITY概念 - NetWiki 2027",
+      "h1": "Xray 百科：Project X 的 Xray-core 及 VLESS、XTLS、REALITY",
+      "description": "Xray指Project X的代理内核Xray-core，由GitHub组织XTLS维护，最初从v2ray-core分叉而来。本页依据官方README与文档，解释它与v2ray-core的关系，VLESS、XTLS、REALITY的概念，日期式版本号与升级注意事项，以及哪些客户端以它为内核。",
+      "canonical": "https://netwiki2027.wiki/network/xray/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "SoftwareApplication"
+      ],
+      "source": "src/content/wiki/network/xray.md",
+      "primaryKeyword": "Xray",
+      "anchorKeywords": [
+        "Xray"
+      ],
+      "mainHanCount": 1818
+    },
+    {
+      "url": "/network/yaml/",
+      "title": "YAML配置是什么？YAML配置格式的基础知识 - NetWiki 2027",
+      "h1": "YAML 配置百科：缩进、映射、列表、锚点与常见报错",
+      "description": "YAML 是许多代理客户端配置文件采用的数据格式。本页依据 yaml.org 规范讲解 YAML配置的缩进、键值映射、列表、锚点与别名、布尔值差异，用一个虚构的 Clash 风格示例说明结构，并整理常见语法错误与安全提醒。",
+      "canonical": "https://netwiki2027.wiki/network/yaml/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle"
+      ],
+      "source": "src/content/wiki/network/yaml.md",
+      "primaryKeyword": "YAML配置",
+      "anchorKeywords": [
+        "YAML配置"
+      ],
+      "mainHanCount": 1543
+    },
+    {
+      "url": "/pricing/",
+      "title": "机场价格：34家套餐月均价与每GB成本 - NetWiki 2027",
+      "h1": "机场套餐价格与使用成本：月均价、每 GB 单价与隐藏条件",
+      "description": "资料库 34 家机场的套餐价格（2026-12-09）：入门月付、长周期折算月均价、每 GB 单价、一次性流量包与退款条件，并说明流量重置、不结转等会抬高实际成本的规则。",
+      "canonical": "https://netwiki2027.wiki/pricing/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "机场套餐价格"
+      ],
+      "mainHanCount": 1852
+    },
+    {
+      "url": "/privacy/",
+      "title": "隐私说明：本站收集与不收集的信息 - NetWiki 2027",
+      "h1": "NetWiki 2027 隐私说明",
+      "description": "NetWiki 2027 是静态网站：不设账号、不放统计脚本与广告追踪、不收集订阅链接；站内搜索在浏览器本地完成。本页说明托管服务可能处理的访问信息与外部链接的隐私影响。",
+      "canonical": "https://netwiki2027.wiki/privacy/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 375
+    },
+    {
+      "url": "/providers/",
+      "title": "机场品牌大全：34家品牌资料与完整度 - NetWiki 2027",
+      "h1": "机场品牌资料库：34 家品牌的套餐、客户端与订阅资料",
+      "description": "NetWiki 机场品牌资料库收录 34 家品牌（资料 2026-12-09），逐一列出入门价格、每 GB 单价、节点地区、官方客户端系统、第三方订阅条件与资料完整度。",
+      "canonical": "https://netwiki2027.wiki/providers/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "CollectionPage",
+        "ItemList"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "机场品牌资料库"
+      ],
+      "mainHanCount": 1366
+    },
+    {
+      "url": "/providers/bianyuan/",
+      "title": "边缘节点怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "边缘节点品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "边缘节点品牌档案（资料 2026-12-09）：入门月付 ¥15、50 GB，节点 50+ 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/bianyuan/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2347
+    },
+    {
+      "url": "/providers/dalaoyun/",
+      "title": "大佬云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "大佬云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "大佬云品牌档案（资料 2026-12-09）：入门月付 ¥19.99、120 GB，节点 60 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/dalaoyun/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2396
+    },
+    {
+      "url": "/providers/ermaoyun/",
+      "title": "二猫云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "二猫云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "二猫云品牌档案（资料 2026-12-09）：入门月付 ¥20、130 GB，节点 50+ 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/ermaoyun/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2215
+    },
+    {
+      "url": "/providers/feimaoyun/",
+      "title": "飞猫云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "飞猫云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "飞猫云品牌档案（资料 2026-12-09）：入门月付 ¥25、150 GB，节点 63 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/feimaoyun/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2451
+    },
+    {
+      "url": "/providers/firefly/",
+      "title": "Firefly怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "Firefly品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "Firefly品牌档案（资料 2026-12-09）：入门月付 ¥25、150 GB，节点 49 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/firefly/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2526
+    },
+    {
+      "url": "/providers/flyv/",
+      "title": "飞V怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "飞V品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "飞V品牌档案（资料 2026-12-09）：入门月付 ¥25、150 GB，节点 60 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/flyv/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 3027
+    },
+    {
+      "url": "/providers/guangnianti/",
+      "title": "光年梯怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "光年梯品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "光年梯品牌档案（资料 2026-12-09）：入门月付 ¥18、110 GB，节点 50+ 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/guangnianti/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2220
+    },
+    {
+      "url": "/providers/guangsuyun/",
+      "title": "光速云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "光速云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "光速云品牌档案（资料 2026-12-09）：入门月付 ¥25、168 GB，节点 60+ 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/guangsuyun/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2418
+    },
+    {
+      "url": "/providers/huanqiuyun/",
+      "title": "环球云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "环球云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "环球云品牌档案（资料 2026-12-09）：入门月付 ¥12、70 GB，节点 60 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/huanqiuyun/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2290
+    },
+    {
+      "url": "/providers/jilianyun/",
+      "title": "极连云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "极连云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "极连云品牌档案（资料 2026-12-09）：入门月付 ¥18、100 GB，节点 50+ 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/jilianyun/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2511
+    },
+    {
+      "url": "/providers/kexinyun/",
+      "title": "可信云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "可信云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "可信云品牌档案（资料 2026-12-09）：入门月付 ¥15、60 GB，节点 60+ 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/kexinyun/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2223
+    },
+    {
+      "url": "/providers/kuaili/",
+      "title": "快狸怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "快狸品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "快狸品牌档案（资料 2026-12-09）：入门月付 ¥15、50 GB，节点 50+ 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/kuaili/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2194
+    },
+    {
+      "url": "/providers/kuajieyun/",
+      "title": "跨界云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "跨界云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "跨界云品牌档案（资料 2026-12-09）：入门月付 ¥20、120 GB，节点 50 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/kuajieyun/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2394
+    },
+    {
+      "url": "/providers/langwang/",
+      "title": "浪网怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "浪网品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "浪网品牌档案（资料 2026-12-09）：入门月付 ¥30、150 GB，节点 60 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/langwang/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2421
+    },
+    {
+      "url": "/providers/lingdongyun/",
+      "title": "灵动云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "灵动云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "灵动云品牌档案（资料 2026-12-09）：入门月付 ¥20、100 GB，节点 60 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/lingdongyun/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 3408
+    },
+    {
+      "url": "/providers/lingmao/",
+      "title": "灵猫网络怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "灵猫网络品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "灵猫网络品牌档案（资料 2026-12-09）：入门月付 ¥25、150 GB，节点 50 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/lingmao/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2304
+    },
+    {
+      "url": "/providers/liulianyun/",
+      "title": "榴莲云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "榴莲云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "榴莲云品牌档案（资料 2026-12-09）：入门月付 ¥24、140 GB，节点 60 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/liulianyun/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2142
+    },
+    {
+      "url": "/providers/muguang/",
+      "title": "暮光加速怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "暮光加速品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "暮光加速品牌档案（资料 2026-12-09）：入门月付 ¥20、120 GB，节点 60 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/muguang/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2693
+    },
+    {
+      "url": "/providers/quanqiuyun/",
+      "title": "全球云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "全球云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "全球云品牌档案（资料 2026-12-09）：入门月付 ¥20、120 GB，节点 60 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/quanqiuyun/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2316
+    },
+    {
+      "url": "/providers/shandianyun/",
+      "title": "闪电云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "闪电云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "闪电云品牌档案（资料 2026-12-09）：入门月付 ¥19.9、100 GB，节点 60 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/shandianyun/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2193
+    },
+    {
+      "url": "/providers/shanyue/",
+      "title": "闪跃怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "闪跃品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "闪跃品牌档案（资料 2026-12-09）：入门月付 ¥24、150 GB，节点 50 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/shanyue/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2331
+    },
+    {
+      "url": "/providers/shenxingyun/",
+      "title": "神行云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "神行云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "神行云品牌档案（资料 2026-12-09）：入门月付 ¥19.88、100 GB，节点 50+ 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/shenxingyun/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2362
+    },
+    {
+      "url": "/providers/sogoyun/",
+      "title": "Sogo云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "Sogo云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "Sogo云品牌档案（资料 2026-12-09）：入门月付 ¥25、150 GB，节点 55 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/sogoyun/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2150
+    },
+    {
+      "url": "/providers/sujie/",
+      "title": "速界怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "速界品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "速界品牌档案（资料 2026-12-09）：入门月付 ¥15、50 GB，节点 50+ 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/sujie/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2182
+    },
+    {
+      "url": "/providers/tiziyun/",
+      "title": "梯子云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "梯子云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "梯子云品牌档案（资料 2026-12-09）：入门月付 ¥25、125 GB，节点 60 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/tiziyun/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2966
+    },
+    {
+      "url": "/providers/u1s1/",
+      "title": "U1S1（有一说一）怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "U1S1（有一说一）品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "U1S1（有一说一）品牌档案（资料 2026-12-09）：入门月付 ¥20、120 GB，节点 66 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/u1s1/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2412
+    },
+    {
+      "url": "/providers/weifeng/",
+      "title": "微风网络怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "微风网络品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "微风网络品牌档案（资料 2026-12-09）：入门月付 ¥25、200 GB，节点 53 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/weifeng/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2551
+    },
+    {
+      "url": "/providers/weituyun/",
+      "title": "唯兔云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "唯兔云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "唯兔云品牌档案（资料 2026-12-09）：入门月付 ¥14.9、100 GB，节点 65 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/weituyun/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2570
+    },
+    {
+      "url": "/providers/wuyou/",
+      "title": "无忧连接怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "无忧连接品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "无忧连接品牌档案（资料 2026-12-09）：入门月付 ¥19、100 GB，节点 50 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/wuyou/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2438
+    },
+    {
+      "url": "/providers/xingdaomeng/",
+      "title": "星岛梦怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "星岛梦品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "星岛梦品牌档案（资料 2026-12-09）：入门月付 ¥25、150 GB，节点 50+ 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/xingdaomeng/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2187
+    },
+    {
+      "url": "/providers/yifanyun/",
+      "title": "一翻云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "一翻云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "一翻云品牌档案（资料 2026-12-09）：入门月付 ¥20、150 GB，节点 50+ 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/yifanyun/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2337
+    },
+    {
+      "url": "/providers/yinxingren/",
+      "title": "隐形人怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "隐形人品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "隐形人品牌档案（资料 2026-12-09）：入门月付 ¥24、144 GB，节点 60 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/yinxingren/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2790
+    },
+    {
+      "url": "/providers/yunjieyun/",
+      "title": "云界云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "云界云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "云界云品牌档案（资料 2026-12-09）：入门月付 ¥22、150 GB，节点 60 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/yunjieyun/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2188
+    },
+    {
+      "url": "/providers/yuzhouyun/",
+      "title": "宇宙云怎么样？套餐价格、客户端与订阅条件 - NetWiki 2027",
+      "h1": "宇宙云品牌档案：套餐、客户端支持与第三方订阅条件",
+      "description": "宇宙云品牌档案（资料 2026-12-09）：入门月付 ¥25、160 GB，节点 50+ 个（品牌宣称）；Clash、v2rayN、Shadowrocket 等导入为品牌说明，订阅需联系客服获取，附套餐折算与资料缺口。",
+      "canonical": "https://netwiki2027.wiki/providers/yuzhouyun/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 2355
+    },
+    {
+      "url": "/ranking/",
+      "title": "2027机场排行榜：TOP 12编辑推荐与资料对比 - NetWiki 2027",
+      "h1": "2026–2027 年度机场排行榜：TOP 12 编辑推荐与可核对资料",
+      "description": "NetWiki 2026–2027 年度机场排行榜：TOP 12 编辑推荐顺序、每家品牌可核对的价格、订阅条件、测速记录与资料缺口；编辑推荐不等于测试成绩，研究评分暂无品牌达到完整条件。",
+      "canonical": "https://netwiki2027.wiki/ranking/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "CollectionPage",
+        "ItemList"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "年度机场排行榜"
+      ],
+      "mainHanCount": 3152
+    },
+    {
+      "url": "/releases/",
+      "title": "客户端更新追踪：Clash、v2rayN 与 Shadowrocket - NetWiki 2027",
+      "h1": "第三方客户端更新追踪：正式版、预发布版与维护状态",
+      "description": "追踪 Clash Verge Rev、Mihomo、v2rayN、v2rayNG、Shadowrocket、sing-box 等第三方客户端的最新正式版与预发布版，数据直接读取 GitHub Releases 与 App Store，读取失败时保留上次记录。",
+      "canonical": "https://netwiki2027.wiki/releases/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "客户端更新资讯"
+      ],
+      "mainHanCount": 887
+    },
+    {
+      "url": "/releases/archive/",
+      "title": "客户端版本记录归档 - NetWiki 2027",
+      "h1": "第三方客户端版本记录归档",
+      "description": "本站登记的第三方客户端版本记录：首次基线与之后每一次检测到的正式版、预发布版变化，每条记录都附 GitHub 或 App Store 原始链接与检测时间。",
+      "canonical": "https://netwiki2027.wiki/releases/archive/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "客户端版本归档"
+      ],
+      "mainHanCount": 265
+    },
+    {
+      "url": "/search/",
+      "title": "站内搜索 - NetWiki 2027",
+      "h1": "站内搜索",
+      "description": "在 NetWiki 2027 的百科词条、研究文章与机场品牌资料中搜索。搜索在浏览器本地完成，不会把搜索词发送给第三方。",
+      "canonical": "https://netwiki2027.wiki/search/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [],
+      "mainHanCount": 9089
+    },
+    {
+      "url": "/security/",
+      "title": "网络账户安全：代理工具使用者的六类风险 - NetWiki 2027",
+      "h1": "网络账户安全总览：假冒软件、凭据泄露、支付与传闻",
+      "description": "网络账户安全在使用代理客户端和机场服务时，涉及的不只是密码：假冒客户端、仿冒官网、订阅凭据泄露、来源不明的免费节点、支付纠纷与未经核实的停运传闻都会造成损失。本页列出这六类威胁和需要保护的资产，并指向各专题页。",
+      "canonical": "https://netwiki2027.wiki/security/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/security.md",
+      "primaryKeyword": "网络账户安全",
+      "anchorKeywords": [
+        "网络安全"
+      ],
+      "mainHanCount": 1805
+    },
+    {
+      "url": "/security/fake-clients/",
+      "title": "假冒客户端识别：安装包来源、校验与签名 - NetWiki 2027",
+      "h1": "假冒客户端防范：把安装包追溯到官方发布页",
+      "description": "假冒客户端指冒用 Clash、v2rayN、Shadowrocket 等名称的仿冒下载站和重新打包的安装包。本页说明如何把安装包追溯到 GitHub Releases 或 App Store 商品页，如何用 SHA-256、GPG 与系统签名信息核对文件，以及如何识别来源不明的Clash安装包。",
+      "canonical": "https://netwiki2027.wiki/security/fake-clients/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/security/fake-clients.md",
+      "primaryKeyword": "假冒客户端",
+      "anchorKeywords": [
+        "假冒客户端"
+      ],
+      "mainHanCount": 1594
+    },
+    {
+      "url": "/security/free-nodes/",
+      "title": "免费节点风险：来源不明的出口能看到什么 - NetWiki 2027",
+      "h1": "免费节点风险解析：出口可见性、夹带配置与捆绑软件",
+      "description": "免费节点风险的根源在于不知道谁在运营出口：出口服务器能看到你访问的域名和未加密内容，网上流传的整份配置可能夹带规则、DNS 与解密设置，所谓免费客户端套装还可能捆绑恶意程序。本页从原理解释这些风险，不提供任何节点来源。",
+      "canonical": "https://netwiki2027.wiki/security/free-nodes/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/security/free-nodes.md",
+      "primaryKeyword": "免费节点风险",
+      "anchorKeywords": [
+        "免费节点风险"
+      ],
+      "mainHanCount": 1671
+    },
+    {
+      "url": "/security/provider-risk/",
+      "title": "机场品牌风险怎么评估？证据等级与传闻核查 - NetWiki 2027",
+      "h1": "机场品牌风险评估：证据等级、官方公告与更正机制",
+      "description": "评估机场品牌风险，先要回答“这条消息有多可靠”：官方公告原文、他人转述、多个独立社区报告与单一报告的分量各不相同。本页以一份 2026-12-12 完成的公开风险研究（21 条记录、E1–E4 四级证据）为例，说明核查方法、付款前的风险信号与本站的处理原则。",
+      "canonical": "https://netwiki2027.wiki/security/provider-risk/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/security/provider-risk.md",
+      "primaryKeyword": "机场品牌风险",
+      "anchorKeywords": [
+        "品牌风险"
+      ],
+      "mainHanCount": 2103
+    },
+    {
+      "url": "/security/subscription-risk/",
+      "title": "订阅泄露风险：倒卖、共享与“免费订阅”钓鱼 - NetWiki 2027",
+      "h1": "订阅泄露风险：链接如何被倒卖、共享与钓鱼利用",
+      "description": "订阅泄露风险关注链接离开所有者之后会发生什么：被转卖、在共享渠道流转、被“免费订阅”页面收集，或通过一键导入链接把陌生配置送进客户端。本页从风险来源与各方损失的角度分析，日常保管做法另见订阅链接安全页。",
+      "canonical": "https://netwiki2027.wiki/security/subscription-risk/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/security/subscription-risk.md",
+      "primaryKeyword": "订阅泄露风险",
+      "anchorKeywords": [
+        "订阅泄露风险"
+      ],
+      "mainHanCount": 1633
+    },
+    {
+      "url": "/selection/",
+      "title": "机场筛选中心：按预算、流量与设备筛选 - NetWiki 2027",
+      "h1": "机场筛选中心：按预算、流量、设备与资料完整度筛选",
+      "description": "用资料库 34 家机场的真实字段筛选：入门月付预算、每月流量、支持系统、是否有试用或一次性流量包、资料完整度。筛选只是按字段过滤，不代表推荐或评分。",
+      "canonical": "https://netwiki2027.wiki/selection/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "机场筛选中心"
+      ],
+      "mainHanCount": 1547
+    },
+    {
+      "url": "/sources/",
+      "title": "资料来源：客户端渠道、品牌资料与图片来源 - NetWiki 2027",
+      "h1": "NetWiki 2027 资料来源与图片来源",
+      "description": "本站使用的全部资料来源：客户端的 GitHub 仓库与 App Store 商品页、站长机场资料库、风险研究来源、测速图来源、品牌标志与作者头像等图片的来源与使用依据。",
+      "canonical": "https://netwiki2027.wiki/sources/",
+      "indexable": true,
+      "inSitemap": true,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "source": "src/pages",
+      "primaryKeyword": null,
+      "anchorKeywords": [
+        "资料来源"
+      ],
+      "mainHanCount": 544
+    },
+    {
+      "url": "/subscription/",
+      "title": "第三方导入链接是什么？机场订阅链接原理与获取政策 - NetWiki 2027",
+      "h1": "第三方导入链接百科：订阅的拉取机制、品牌政策与兼容状态",
+      "description": "第三方导入链接，也就是常说的机场订阅链接，是客户端定期拉取节点与配置的地址。本页解释它的拉取与刷新机制、品牌官方客户端与第三方导入的区别、资料库 34 家品牌“联系客服获取”的政策现状，以及本站兼容状态词的含义。",
+      "canonical": "https://netwiki2027.wiki/subscription/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/subscription.md",
+      "primaryKeyword": "第三方导入链接",
+      "anchorKeywords": [
+        "第三方订阅知识"
+      ],
+      "mainHanCount": 3312
+    },
+    {
+      "url": "/subscription/application/",
+      "title": "订阅链接申请：品牌规则、购前确认与套餐差异 - NetWiki 2027",
+      "h1": "订阅链接申请指南：三类品牌说法与购买前要问的问题",
+      "description": "订阅链接申请是向服务商客服索取第三方导入链接的过程。本页按资料库 34 家品牌原文，把说法分为“所有套餐可申请”“购买后申请”“需联系客服”三类，列出购买前应向客服确认的问题，并解释机场订阅权限为何存在套餐差异。",
+      "canonical": "https://netwiki2027.wiki/subscription/application/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-14",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/subscription/application.md",
+      "primaryKeyword": "订阅链接申请",
+      "anchorKeywords": [
+        "订阅链接申请条件"
+      ],
+      "mainHanCount": 2079
+    },
+    {
+      "url": "/subscription/errors/",
+      "title": "订阅更新失败怎么办？七类原因与排查顺序 - NetWiki 2027",
+      "h1": "订阅更新失败排查：从提示信息到七类常见原因",
+      "description": "订阅更新失败通常不是单一原因造成的：套餐到期、链接被重置、格式不匹配、订阅服务器不可达、客户端解析出错、系统时间偏差与请求过于频繁，都会让拉取失败。本页按“先读提示、再分层排除”的顺序整理诊断逻辑。",
+      "canonical": "https://netwiki2027.wiki/subscription/errors/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/subscription/errors.md",
+      "primaryKeyword": "订阅更新失败",
+      "anchorKeywords": [
+        "订阅更新失败原因"
+      ],
+      "mainHanCount": 2180
+    },
+    {
+      "url": "/subscription/formats/",
+      "title": "订阅格式有哪些？分享链接、YAML 与 JSON 对照 - NetWiki 2027",
+      "h1": "订阅格式百科：分享链接列表、Clash YAML、sing-box JSON 与 conf 配置",
+      "description": "订阅格式决定客户端能否读懂订阅地址返回的内容。本页按官方文档整理常见四类：Base64 编码或明文的分享链接列表、Clash/Mihomo 的 YAML 配置、sing-box 的 JSON 配置，以及 Surge、Quantumult X、Loon 的 conf 类配置，并在表格中注明每条结论的来源。",
+      "canonical": "https://netwiki2027.wiki/subscription/formats/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/subscription/formats.md",
+      "primaryKeyword": "订阅格式",
+      "anchorKeywords": [
+        "订阅格式"
+      ],
+      "mainHanCount": 1584
+    },
+    {
+      "url": "/subscription/security/",
+      "title": "订阅链接安全：把订阅地址当作登录凭据 - NetWiki 2027",
+      "h1": "订阅链接安全指南：泄露后果、重置思路与保管习惯",
+      "description": "订阅链接安全的核心是把订阅地址当成密码保管：拿到完整地址的人通常就能拉取同一份配置、消耗同一份流量。本页说明泄露的常见后果、在服务商提供时重置链接的思路、在线转换网站的风险，以及保护小火箭相关账户及订阅凭据的要点。",
+      "canonical": "https://netwiki2027.wiki/subscription/security/",
+      "indexable": false,
+      "inSitemap": false,
+      "lastmod": "2026-12-12",
+      "schemaTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "TechArticle",
+        "FAQPage"
+      ],
+      "source": "src/content/wiki/subscription/security.md",
+      "primaryKeyword": "订阅链接安全",
+      "anchorKeywords": [
+        "订阅链接安全"
+      ],
+      "mainHanCount": 2031
+    }
+  ]
+}

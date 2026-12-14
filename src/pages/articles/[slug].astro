@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import Wiki from '../../layouts/Wiki.astro';
+import Sources from '../../components/Sources.astro';
+import Related from '../../components/Related.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import { articleNode } from '../../lib/seo';
+import { toISODate } from '../../lib/data';
+import { labelsFor } from '../../lib/labels';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('articles');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const url = `/articles/${entry.id}/`;
+const h1 = d.h1 ?? d.title;
+const { Content, headings } = await render(entry);
+const published = toISODate(d.publishDate);
+const modified = toISODate(d.updatedDate);
+const labels = await labelsFor(d.related);
+const nodes = [articleNode({ type: 'Article', url, headline: h1, description: d.description, published, modified, section: d.category, keywords: [d.keyword, ...d.secondary] })];
+const toc = [...headings.filter((h) => h.depth === 2), ...(d.sources.length ? [{ depth: 2, slug: 'ref-sources', text: '参考来源' }] : [])];
+---
+<Wiki title={d.title} description={d.description} path={url} h1={h1} eyebrow={d.category} crumbs={[{ name: '研究文章', url: '/articles/' }, { name: d.title.split(/[：？?]/)[0], url }]} toc={toc} published={published} modified={modified} ogType="article" nodes={nodes} noindex={!d.indexable}>
+  <div class="prose">
+    <Content />
+  </div>
+  <Sources items={d.sources} />
+  <Related urls={d.related} labels={labels} title="相关阅读" />
+  <AuthorCard />
+</Wiki>

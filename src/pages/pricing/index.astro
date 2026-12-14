@@ -1,0 +1,80 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import Faq from '../../components/Faq.astro';
+import { providers, cny, perGB, dataDate } from '../../lib/data';
+import { articleNode, faqNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/pricing/';
+const title = '机场价格：34家套餐月均价与每GB成本';
+const h1 = '机场套餐价格与使用成本：月均价、每 GB 单价与隐藏条件';
+const description = `资料库 ${providers.length} 家机场的套餐价格（${dataDate}）：入门月付、长周期折算月均价、每 GB 单价、一次性流量包与退款条件，并说明流量重置、不结转等会抬高实际成本的规则。`;
+const entry = providers.map((p) => p.pricing.entryMonthly!.price).sort((a, b) => a - b);
+const median = entry[Math.floor(entry.length / 2)];
+const sorted = [...providers].sort((a, b) => (a.pricing.lowestPerGB?.perGB ?? 9) - (b.pricing.lowestPerGB?.perGB ?? 9));
+const onceBrands = providers.filter((p) => p.pricing.periods.includes('once'));
+const noRefund = providers.filter((p) => /^(不支持|不接受|不提供)退款$/.test(p.refund ?? ''));
+const refundUnpublished = providers.filter((p) => /未公开|未公布|未见|后续公布/.test(p.refund ?? ''));
+const resetRule = providers.filter((p) => p.trafficRules.some((t) => /不结转|清零|不累计/.test(t)));
+const buckets = [
+  { label: '¥15 及以下', test: (x: number) => x <= 15 },
+  { label: '¥15–20', test: (x: number) => x > 15 && x <= 20 },
+  { label: '¥20–25', test: (x: number) => x > 20 && x <= 25 },
+  { label: '¥25 以上', test: (x: number) => x > 25 },
+].map((b) => ({ ...b, n: entry.filter(b.test).length }));
+const faq = [
+  { q: '“每 GB 单价”是怎么算出来的？', a: '周期套餐用“该付款周期的价格 ÷ 月数”得到月均价，再除以每月流量；一次性流量包用“价格 ÷ 总流量”。这只是名义单价：用不完的流量通常不结转，所以实际每 GB 成本往往更高。' },
+  { q: '优惠码能让价格再低多少？', a: '资料库里的优惠码多为 8–9 折，并且常常只适用于部分套餐（例如周期套餐），不适用于年付小包或流量包。本页的折算价格不含优惠码，实付以结算页为准。' },
+];
+const nodes = [articleNode({ type: 'Article', url, headline: h1, description, published: SITE.launched, modified: SITE.today, section: '年度研究', keywords: ['机场价格', '机场套餐价格'] }), faqNode(faq)];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="价格与成本" crumbs={[{ name: '套餐价格与成本', url }]} toc={[{ depth: 2, slug: 'overview', text: '价格概况' }, { depth: 2, slug: 'table', text: '逐家价格折算' }, { depth: 2, slug: 'hidden', text: '会抬高实际成本的条件' }, { depth: 2, slug: 'method', text: '计算方法' }, { depth: 2, slug: 'faq', text: '常见问题' }]} published={SITE.launched} modified={SITE.today} nodes={nodes} dataNote={`价格资料 ${dataDate}`}>
+  <p class="lede">按 {dataDate} 的资料库，{providers.length} 家机场的入门月付在 {cny(entry[0])}–{cny(entry[entry.length - 1])} 之间，中位数 {cny(median)}；按最划算的长周期折算，每 GB 名义单价最低约 {perGB(sorted[0].pricing.lowestPerGB?.perGB)}。但机场价格不能只看标价，流量重置、退款与优惠码适用范围都会改变实际成本。</p>
+
+  <h2 id="overview" class="section-title">价格概况</h2>
+  <div class="grid grid--4">
+    {buckets.map((b) => <div class="stat"><b>{b.n}</b><span>入门月付 {b.label}</span></div>)}
+  </div>
+  <p class="small muted" style="margin-top:8px">另有 {onceBrands.length} 家提供一次性（不限时）流量包；独享 / 定制线路不参与入门价比较。</p>
+
+  <h2 id="table" class="section-title">逐家价格折算</h2>
+  <p class="small muted">按最低每 GB 单价排序（这是价格数据排序，不是推荐顺序）。点击品牌可查看每个套餐、每个付款周期的完整折算。</p>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">机场套餐价格折算</caption>
+      <thead><tr><th>品牌</th><th>入门月付</th><th>最低每 GB</th><th>对应套餐 · 周期</th><th>折算月均</th><th>长周期折扣</th><th>退款</th></tr></thead>
+      <tbody>
+        {sorted.map((p) => (
+          <tr>
+            <td><a href={`/providers/${p.slug}/`}>{p.name}</a></td>
+            <td class="num">{cny(p.pricing.entryMonthly?.price)}<br /><span class="small muted">{p.pricing.entryMonthly?.trafficGB} GB</span></td>
+            <td class="num">{perGB(p.pricing.lowestPerGB?.perGB)}</td>
+            <td class="small">{p.pricing.lowestPerGB?.plan} · {p.pricing.lowestPerGB?.period}</td>
+            <td class="num">{cny(p.pricing.lowestPerGB?.perMonth)}</td>
+            <td class="small cell-wide">{p.discountRules ?? '暂无资料'}</td>
+            <td class="small cell-wide">{p.refund ?? '暂无资料'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="hidden" class="section-title">会抬高实际成本的条件</h2>
+  <div class="prose">
+    <ul>
+      <li><strong>流量不结转：</strong>资料中明确写到“未用完流量不结转 / 清零”的品牌有 {resetRule.length} 家。每月用不完的部分等于白付，长周期的“低单价”只有在你每月都用得差不多时才成立。</li>
+      <li><strong>退款限制：</strong>资料写明不支持 / 不提供退款的有 {noRefund.length} 家，退款条款未公开或未公布的有 {refundUnpublished.length} 家，其余多为“以客服答复 / 订单条款为准”。长周期一次付清时，这个风险会被放大。</li>
+      <li><strong>优惠码范围：</strong>优惠码常常只适用于周期套餐，不适用于年付小包、流量包或独享线路。</li>
+      <li><strong>倍率与设备：</strong>大多数品牌写明 1x 倍率，但有 {providers.filter((p) => p.missingFields.includes('倍率')).length} 家没有说明倍率；设备数限制也会影响多设备家庭的实际成本。</li>
+    </ul>
+    <p>怎样根据自己的用量估算真实成本，见文章<a href="/articles/real-cost/">机场套餐的真实使用成本</a>；按预算与条件筛选见<a href="/selection/">机场筛选中心</a>。</p>
+  </div>
+
+  <h2 id="method" class="section-title">计算方法</h2>
+  <div class="prose">
+    <p>月均价 = 付款周期价格 ÷ 月数（季付 3、半年付 6、年付 12、两年付 24、三年付 36）；每 GB = 月均价 ÷ 每月（或每 30 天）流量；一次性流量包的每 GB = 价格 ÷ 总流量。价格均为人民币，来自站长资料库，未计入优惠码；计算脚本见项目中的 scripts/import-providers.mjs，结果可复算。</p>
+  </div>
+  <Faq items={faq} />
+  <AuthorCard />
+</Wiki>

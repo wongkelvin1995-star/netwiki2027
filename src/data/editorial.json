@@ -1,0 +1,24 @@
+{
+  "note": "TOP 12 编辑推荐顺序（站长指定，2026-12-12 沿用此前确定的顺序）。这是编辑推荐，不是客观测试得出的年度成绩；顺序不因返利高低调整。研究评分的维度与权重见 /assessment/ 页面（定义在 src/pages/assessment/index.astro），资料不足的维度不计分。",
+  "decidedBy": "站长（凯文）指定",
+  "decidedAt": "2026-12-12",
+  "top12": [
+    { "rank": 1, "slug": "lingdongyun", "listedAs": "灵动云" },
+    { "rank": 2, "slug": "muguang", "listedAs": "暮光加速" },
+    { "rank": 3, "slug": "weifeng", "listedAs": "微风网络" },
+    { "rank": 4, "slug": "feimaoyun", "listedAs": "飞猫云" },
+    { "rank": 5, "slug": "dalaoyun", "listedAs": "大佬云" },
+    { "rank": 6, "slug": "flyv", "listedAs": "FLYV" },
+    { "rank": 7, "slug": "langwang", "listedAs": "浪网" },
+    { "rank": 8, "slug": "yinxingren", "listedAs": "隐形人" },
+    { "rank": 9, "slug": "tiziyun", "listedAs": "梯子云" },
+    { "rank": 10, "slug": "wuyou", "listedAs": "无忧" },
+    { "rank": 11, "slug": "firefly", "listedAs": "Firefly" },
+    { "rank": 12, "slug": "quanqiuyun", "listedAs": "全球云" }
+  ],
+  "editorsPick": {
+    "slug": "lingdongyun",
+    "basis": "编辑推荐顺序第 1 位；资料库中字段完整（缺失 0 项），并且是唯一一家登记了晚高峰时段（20:00–21:00）客户端延迟整理图、且同时有 Cloudflare Speed Test 汇总图的品牌。以上记录均为品牌方或资料库提供，本站未独立复核。"
+  },
+  "disclosure": "本页的品牌链接带有推广参数：你通过这些链接注册或购买时，本站可能获得返利。凯文不是任何收录品牌的运营者（作者资料 2026-12-11 确认），与各品牌之间除推广返利以外的其他合作关系尚未逐一登记（待确认）。因此本站不把任何品牌内容称为无利益关系的独立评测。"
+}

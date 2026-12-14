@@ -1,0 +1,48 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import { providers, cny, perGB, dataDate } from '../../lib/data';
+import { itemListNode, webPageNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/providers/';
+const title = `机场品牌大全：${providers.length}家品牌资料与完整度`;
+const description = `NetWiki 机场品牌资料库收录 ${providers.length} 家品牌（资料 ${dataDate}），逐一列出入门价格、每 GB 单价、节点地区、官方客户端系统、第三方订阅条件与资料完整度。`;
+const full = providers.filter((p) => p.completeness === '完整').length;
+const partial = providers.filter((p) => p.completeness === '部分缺失').length;
+const weak = providers.filter((p) => p.completeness === '缺失较多').length;
+const nodes = [
+  webPageNode({ type: 'CollectionPage', url, name: title, description, modified: SITE.today, published: SITE.launched }),
+  itemListNode('机场品牌资料库', providers.filter((p) => p.indexable).map((p) => ({ name: p.name, url: `/providers/${p.slug}/` }))),
+];
+---
+<Wiki title={title} description={description} path={url} h1={`机场品牌资料库：${providers.length} 家品牌的套餐、客户端与订阅资料`} eyebrow="品牌资料库" crumbs={[{ name: '品牌资料库', url }]} toc={[{ depth: 2, slug: 'list', text: '全部品牌' }, { depth: 2, slug: 'completeness', text: '资料完整度说明' }]} published={SITE.launched} modified={SITE.today} nodes={nodes} dataNote={`资料库日期 ${dataDate}`}>
+  <p class="lede">资料库共收录 {providers.length} 家机场品牌：资料完整的 {full} 家、部分缺失的 {partial} 家、缺失较多的 {weak} 家。每家都有独立档案，记录套餐价格与折算、官方客户端、第三方订阅提供条件、测试记录、风险提示与资料缺口。</p>
+  <Disclosure compact />
+  <h2 id="list" class="section-title">全部品牌</h2>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">机场品牌资料库</caption>
+      <thead><tr><th>品牌</th><th>编辑推荐</th><th>入门月付</th><th>最低每 GB</th><th>节点地区</th><th>官方客户端系统</th><th>订阅提供方式</th><th>资料完整度</th></tr></thead>
+      <tbody>
+        {providers.map((p) => (
+          <tr>
+            <td><a href={`/providers/${p.slug}/`}><strong>{p.name}</strong></a>{p.nameEn && <><br /><span class="small muted">{p.nameEn}</span></>}</td>
+            <td class="num">{p.editorialRank ? `第 ${p.editorialRank} 位` : '—'}</td>
+            <td class="num">{cny(p.pricing.entryMonthly?.price)}<br /><span class="small muted">{p.pricing.entryMonthly?.trafficGB} GB</span></td>
+            <td class="num">{perGB(p.pricing.lowestPerGB?.perGB)}</td>
+            <td class="small cell-wide">{p.regions.join('、') || '—'}</td>
+            <td class="small cell-mid">{p.platforms.join(' / ') || '未说明'}</td>
+            <td class="small cell-mid">{p.compat.requestRequired ? '联系客服获取' : '未说明'}{p.compat.subscriptionScope === '所有套餐（品牌说明）' ? '（所有套餐）' : ''}</td>
+            <td>{p.completeness === '完整' ? <span class="badge badge--ok">完整</span> : p.completeness === '部分缺失' ? <span class="badge badge--provider-stated">部分缺失 {p.missingFields.length}</span> : <span class="badge badge--pre">缺失 {p.missingFields.length} · noindex</span>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <h2 id="completeness" class="section-title">资料完整度说明</h2>
+  <div class="prose">
+    <p>资料完整度按资料库标记的缺失字段计算：0 项为“完整”，1–5 项为“部分缺失”，6 项及以上为“缺失较多”。缺失较多的档案仍然公开可读，但设置为 noindex，不进入站点地图；资料补齐后自动恢复索引。</p>
+    <p>节点数量、线路类型、流媒体与 AI 解锁等字段都是品牌宣称；第三方客户端兼容性为品牌称兼容，本站已实际验证 0 项。按客户端逐项对比见<a href="/compatibility/">客户端兼容性表</a>，按预算与条件筛选见<a href="/selection/">机场筛选中心</a>。</p>
+  </div>
+</Wiki>

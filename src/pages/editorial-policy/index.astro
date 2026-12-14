@@ -1,0 +1,56 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import { webPageNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/editorial-policy/';
+const title = '编辑政策：选题、核查、更新与纠错规则';
+const h1 = 'NetWiki 2027 编辑政策';
+const description = 'NetWiki 2027 的编辑规则：一个页面只回答一个问题、品牌宣称与验证资料分开、客户端版本与下载渠道的核对方式、发布与更新时间的规则、禁止的写法与纠错流程。';
+const nodes = [webPageNode({ url, name: h1, description, modified: SITE.today, published: SITE.launched })];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="关于本站" crumbs={[{ name: '编辑政策', url }]} toc={[{ depth: 2, slug: 'topics', text: '选题' }, { depth: 2, slug: 'truth', text: '真实性规则' }, { depth: 2, slug: 'clients', text: '客户端资料规则' }, { depth: 2, slug: 'dates', text: '发布与更新时间' }, { depth: 2, slug: 'words', text: '禁止的写法' }, { depth: 2, slug: 'links', text: '链接规则' }, { depth: 2, slug: 'fix', text: '纠错' }]} published={SITE.launched} modified={SITE.today} nodes={nodes}>
+  <div class="prose">
+    <h2 id="topics">选题</h2>
+    <ul>
+      <li>每个页面只回答一个主要问题。新选题如果与已有词条讨论的是同一件事，就更新原词条，不另建近似页面。</li>
+      <li>Clash、v2rayN、Shadowrocket 各只有一个核心专题，下设下载渠道、版本、订阅导入、故障排查等子页面，不在别处重复建设同类专题。</li>
+      <li>资料不足以支撑一个有价值的页面时，宁可不发布；首页的模块也遵循这个规则。</li>
+    </ul>
+
+    <h2 id="truth">真实性规则</h2>
+    <ul>
+      <li>不虚构软件版本、下载链接、品牌兼容性、订阅权限、测速结果、年度评分、用户评价或品牌停运事件。</li>
+      <li>品牌方提供的信息注明为品牌宣称，客户端兼容性标注为“品牌称兼容”；本站目前没有作者亲自测试的资料，不使用“实测”“亲测”一类的说法。</li>
+      <li>缺失的资料写“暂无资料”，品牌资料没有提到的客户端写“品牌未提及”；缺失不等于 0 分，也不等于满分。</li>
+      <li>2026 年的资料归档在 <a href="/annual/2026/">2026 年度资料归档</a>，不冒充 2027 年的测试结果。</li>
+      <li>风险记录只收录有来源的事件，并注明证据等级；单一来源的报告不写成定论。</li>
+    </ul>
+
+    <h2 id="clients">客户端资料规则</h2>
+    <ul>
+      <li>下载与获取渠道只链接开发者的 GitHub 仓库 Releases 页面或 App Store 商品页，不提供安装包、网盘或镜像。</li>
+      <li>版本号与发布日期由脚本读取 GitHub Releases API 与 Apple iTunes Lookup API 写入；正文不手写版本号，避免过期。</li>
+      <li>正式版与预发布版分开显示。仓库归档或不可访问时如实标注，不寻找替代下载。</li>
+      <li>不根据协议名称推断某个机场“支持”某个客户端；兼容状态只来自品牌书面资料或实际验证记录。</li>
+      <li>本站不是任何第三方软件的开发者或官方网站，结构化数据中软件的作者始终写真实的开发者。</li>
+    </ul>
+
+    <h2 id="dates">发布与更新时间</h2>
+    <p>“发布时间”是页面首次公开的时间，发布后不再改动。“最后更新”只在事实、数据、结论或章节发生变化时修改，修正错别字或调整样式不算。页面可见日期、结构化数据中的 datePublished / dateModified 与站点地图的 lastmod 保持一致。</p>
+
+    <h2 id="words">禁止的写法</h2>
+    <ul>
+      <li>“最好”“最快”“永不掉线”“百分百解锁”等无法兑现的绝对化表述。</li>
+      <li>“官方推荐”“破解版”“免费版下载”等误导性用语。</li>
+      <li>为关键词重复堆砌词语、隐藏文字或为搜索引擎单独准备的内容。</li>
+      <li>以读者或用户口吻撰写的品牌评价。</li>
+    </ul>
+
+    <h2 id="links">链接规则</h2>
+    <p>推广链接标注 <code>rel="sponsored nofollow"</code>；引用资料的外部链接只指向原始来源。本站不与其他网站交换链接，也不为提升排名建立站群或互链。</p>
+
+    <h2 id="fix">纠错</h2>
+    <p>读者或品牌方可以通过<a href="/contact/">联系方式</a>指出错误。确认有误后更正正文，并在<a href="/changelog/">更新日志</a>中记录更正日期与内容。</p>
+  </div>
+</Wiki>

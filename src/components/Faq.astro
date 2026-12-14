@@ -1,0 +1,15 @@
+---
+interface Props { items: { q: string; a: string }[]; title?: string; id?: string; open?: boolean }
+const { items, title = '常见问题', id = 'faq', open = false } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="faq" aria-labelledby={id}>
+    <h2 id={id} class="section-title">{title}</h2>
+    {items.map((f) => (
+      <details open={open || undefined}>
+        <summary>{f.q}</summary>
+        <div><p>{f.a}</p></div>
+      </details>
+    ))}
+  </section>
+)}

@@ -1,0 +1,38 @@
+---
+import Wiki from '../../../layouts/Wiki.astro';
+import { history, ymd } from '../../../lib/data';
+import { webPageNode } from '../../../lib/seo';
+import { SITE } from '../../../data/site';
+
+const url = '/releases/archive/';
+const title = '客户端版本记录归档';
+const h1 = '第三方客户端版本记录归档';
+const description = '本站登记的第三方客户端版本记录：首次基线与之后每一次检测到的正式版、预发布版变化，每条记录都附 GitHub 或 App Store 原始链接与检测时间。';
+const events = [...history].sort((a, b) => String(b.detectedAt).localeCompare(String(a.detectedAt)) || a.name.localeCompare(b.name));
+const CH: Record<string, string> = { baseline: '首次登记', stable: '正式版更新', prerelease: '预发布更新' };
+const nodes = [webPageNode({ url, name: h1, description, modified: SITE.today, published: SITE.launched })];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="更新追踪" crumbs={[{ name: '软件更新追踪', url: '/releases/' }, { name: '版本记录归档', url }]} toc={[{ depth: 2, slug: 'records', text: '全部记录' }]} published={SITE.launched} modified={SITE.today} nodes={nodes}>
+  <p class="lede">这里保存每一条版本记录，旧记录不会被覆盖或删除。“首次登记”只表示本站从这一天开始追踪，并不代表该版本在这一天发布；真正的发布日期见“发布日期”一列。</p>
+  <h2 id="records" class="section-title">全部记录（{events.length} 条）</h2>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">客户端版本记录</caption>
+      <thead><tr><th>检测时间</th><th>项目</th><th>类型</th><th>版本</th><th>发布日期</th><th>同时存在的预发布版</th><th>原始链接</th></tr></thead>
+      <tbody>
+        {events.map((e) => (
+          <tr>
+            <td class="num">{ymd(e.detectedAt)}</td>
+            <td>{e.name}</td>
+            <td>{CH[e.channel] ?? e.channel}</td>
+            <td>{e.from && <><code>{e.from}</code> → </>}<code>{e.to ?? '—'}</code></td>
+            <td class="num">{ymd(e.publishedAt)}</td>
+            <td>{e.prerelease ? <code>{e.prerelease}</code> : '—'}</td>
+            <td>{e.url ? <a href={e.url} rel="noopener">查看</a> : '—'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">仓库已不可访问（GitHub 404）的项目没有版本记录。</p>
+</Wiki>

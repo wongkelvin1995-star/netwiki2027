@@ -1,0 +1,40 @@
+---
+import { providers, COMPAT_CLIENTS, COMPAT_LABEL, dataDate } from '../lib/data';
+interface Props { focus?: string }
+const { focus } = Astro.props;
+const statuses = ['verified-tested', 'provider-stated', 'plan-restricted', 'unsupported', 'unknown'];
+const rows = COMPAT_CLIENTS.map((c) => {
+  const counts: Record<string, number> = {};
+  for (const s of statuses) counts[s] = 0;
+  let req = 0;
+  for (const p of providers) {
+    const e = (p.compat.clients as any)[c.key];
+    counts[e.status] = (counts[e.status] ?? 0) + 1;
+    if (e.requestRequired) req++;
+  }
+  return { ...c, counts, req };
+});
+const total = providers.length;
+---
+<section class="panel" aria-label="品牌兼容性状态汇总">
+  <div class="panel__head">
+    <p class="panel__title">资料库 {total} 家品牌的第三方客户端兼容性状态</p>
+    <span class="panel__meta">依据：站长资料库 {dataDate}（品牌公开资料整理）· 不按协议名称推断</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">各客户端的兼容性状态计数</caption>
+      <thead><tr><th>客户端</th>{statuses.map((s) => <th>{COMPAT_LABEL[s]}</th>)}<th>其中需人工申请</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr style={focus === r.key ? 'background:#eef2ff' : undefined}>
+            <th scope="row" class="nowrap"><a href={r.href}>{r.label}</a></th>
+            {statuses.map((s) => <td class="num">{r.counts[s]}</td>)}
+            <td class="num">{r.req}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted" style="margin:0">“品牌称兼容”只代表品牌这样说（品牌公开资料，或站长联系品牌客服后转告），不代表本站验证过；目前“已实际验证”为 0 项。完整逐品牌表格见<a href="/compatibility/">客户端兼容性表</a>。</p>
+</section>

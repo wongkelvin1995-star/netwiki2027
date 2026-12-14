@@ -1,0 +1,217 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import CompatBadge from '../../components/CompatBadge.astro';
+import SpeedtestPanel from '../../components/SpeedtestPanel.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import Related from '../../components/Related.astro';
+import { providers, COMPAT_CLIENTS, COMPAT_LABEL, cny, perGB, dataDate, speedtests } from '../../lib/data';
+import { webPageNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return providers.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const url = `/providers/${p.slug}/`;
+// 资料库原文中的“实测”是站长资料的记录方式，本站展示时改写为可追溯的说法
+const clean = (s: string) => s.replace(/站长实测结论/g, '资料库登记的站长测速结论').replace(/站长实测/g, '资料库登记的站长测速').replace(/实测图/g, '测速整理图').replace(/以实测为准/g, '以实际使用为准');
+const em = p.pricing.entryMonthly;
+// 品牌称兼容的客户端：品牌资料写明，或站长联系品牌客服确认
+const cc = p.compat.clients as Record<string, any>;
+const confirmed = COMPAT_CLIENTS.filter((c) => cc[c.key].status === 'provider-stated').map((c) => {
+  const e = cc[c.key];
+  const label = c.key === 'others' ? (e.clients ? e.clients.join('、') : '其他第三方客户端（品牌未逐一列名）') : c.label;
+  const basis = e.via === 'contact'
+    ? `站长联系品牌客服确认（${e.contact.date}）`
+    : e.contact ? `品牌资料写明（${e.checkedAt}）；站长联系品牌客服再次确认（${e.contact.date}）` : `品牌资料写明（${e.checkedAt}）`;
+  return { key: c.key, label, href: c.key === 'others' ? null : c.href, basis };
+});
+const contactDate = Object.values(cc).map((e) => e.contact?.date).filter(Boolean).sort().pop() as string | undefined;
+const modified = contactDate && contactDate > SITE.today ? contactDate : SITE.today;
+const descClients = confirmed.filter((c) => ['clash', 'v2rayn', 'shadowrocket'].includes(c.key)).map((c) => c.label);
+const desc = `${p.name}品牌档案（资料 ${dataDate}）：入门月付 ${cny(em?.price)}、${em?.trafficGB ?? '—'} GB，节点 ${p.nodeCount ?? '—'} 个（品牌宣称）；${descClients.length ? `${descClients.join('、')} 等导入为品牌说明，订阅需联系客服获取` : '第三方客户端支持情况见正文'}，附套餐折算与资料缺口。`;
+const title = `${p.name}怎么样？套餐价格、客户端与订阅条件`;
+const h1 = `${p.name}品牌档案：套餐、客户端支持与第三方订阅条件`;
+const PERIODS = ['month', 'quarter', 'halfyear', 'year', 'twoyear', 'threeyear', 'once', 'week', 'day'];
+const LABEL: Record<string, string> = { month: '月付', quarter: '季付', halfyear: '半年付', year: '年付', twoyear: '两年付', threeyear: '三年付', once: '一次性', week: '周付', day: '日付' };
+const usedPeriods = PERIODS.filter((k) => p.plans.some((pl) => pl.rows.some((r) => r.period === k)));
+const speedCount = speedtests.items.filter((s: any) => s.slug === p.slug).length;
+const facts: [string, string | null | undefined][] = [
+  ['英文名 / 别名', p.nameEn],
+  ['成立时间（品牌说明）', p.founded],
+  ['节点数量（品牌宣称）', p.nodeCount ? `${p.nodeCount}${p.nodeNote ? `：${p.nodeNote}` : ''}` : null],
+  ['节点地区', p.regions.join('、') || null],
+  ['线路类型（品牌宣称）', p.lineType],
+  ['协议（品牌资料）', p.protocols.join('、') || null],
+  ['流量倍率', p.multiplier],
+  ['设备数', p.devices],
+  ['支持系统（官方客户端）', p.platformsText],
+  ['免费试用', p.trial],
+  ['付款方式', p.payment],
+  ['客服渠道', p.support],
+  ['客服时效', p.supportHours],
+  ['退款政策', p.refund],
+];
+const toc = [
+  { depth: 2, slug: 'overview', text: '品牌简介与定位' },
+  { depth: 2, slug: 'facts', text: '基本资料' },
+  { depth: 2, slug: 'plans', text: '套餐价格与折算' },
+  { depth: 2, slug: 'clients', text: '客户端支持与第三方订阅' },
+  { depth: 2, slug: 'tests', text: '测试记录' },
+  { depth: 2, slug: 'claims', text: '品牌卖点与使用限制' },
+  { depth: 2, slug: 'risk', text: '风险提示' },
+  { depth: 2, slug: 'gaps', text: '资料缺口与来源' },
+];
+const nodes = [webPageNode({ url, name: title, description: desc, modified, published: SITE.launched })];
+---
+<Wiki title={title} description={desc} path={url} h1={h1} eyebrow={p.editorialRank ? `品牌档案 · 编辑推荐第 ${p.editorialRank} 位` : '品牌档案'} crumbs={[{ name: '品牌资料库', url: '/providers/' }, { name: p.name, url }]} toc={toc} published={SITE.launched} modified={modified} noindex={!p.indexable} nodes={nodes} dataNote={`资料库日期 ${p.checkedAt}`}>
+  <Disclosure compact />
+  {!p.indexable && <div class="notice notice--warn"><p><strong>资料完整度不足：</strong>本档案缺失 {p.missingFields.length} 项关键字段（{p.missingFields.join('、')}），暂不提交搜索引擎索引。资料补齐并核对后再开放索引。</p></div>}
+
+  <h2 id="overview" class="section-title">品牌简介与定位</h2>
+  <div class="provider-head">
+    {p.logo ? <img class="logo" src={p.logo} alt={`${p.name} 标志`} width="56" height="56" decoding="async" /> : <span class="logo logo--ph" aria-hidden="true">{p.name.slice(0, 1)}</span>}
+    <div>
+      <p style="margin:0"><strong>{p.name}</strong>{p.nameEn && <span class="muted"> · {p.nameEn}</span>}</p>
+      <p class="small muted" style="margin:0">资料完整度：{p.completeness}{p.editorialRank ? ` · 编辑推荐第 ${p.editorialRank} 位（非测试成绩）` : ''}</p>
+    </div>
+  </div>
+  <p>{p.name}在品牌资料中的定位是：{p.positioning}。按资料库 {dataDate} 的套餐表，入门月付为 {cny(em?.price)}（{em?.plan}，{em?.trafficGB} GB{em?.trafficUnit === '30days' ? ' / 每 30 天' : ' / 每月'}），最低每 GB 折算单价为 {perGB(p.pricing.lowestPerGB?.perGB)}（{p.pricing.lowestPerGB?.plan} · {p.pricing.lowestPerGB?.period}）。</p>
+  <p>第三方客户端方面，{p.compat.thirdPartyText ? `品牌资料写明“${p.compat.thirdPartyText}”` : '品牌资料没有说明第三方客户端'}；订阅链接的提供方式为“{p.compat.subscriptionPolicy ?? '暂无资料'}”。{contactDate && `站长于 ${contactDate} 告知本站，已联系品牌客服确认订阅可导入 ${confirmed.filter((c) => cc[c.key].contact).map((c) => c.label).join('、')}。`}这些都是品牌说明，本站尚未实际验证。</p>
+  <p><a class="btn" href={p.affLink} rel="sponsored nofollow noopener" target="_blank">访问 {p.name} 官网（推广链接）</a></p>
+
+  <h2 id="facts" class="section-title">基本资料</h2>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">{p.name} 基本资料</caption>
+      <tbody>
+        {facts.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v ?? <span class="muted">暂无资料</span>}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="plans" class="section-title">套餐价格与折算</h2>
+  <p>价格来自站长资料库 {dataDate}。“月均”与“每 GB”是本站按价格与流量计算的结果，便于横向比较，实付以官网结算页为准。</p>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">{p.name} 套餐价格</caption>
+      <thead><tr><th>分组 / 套餐</th><th>流量</th>{usedPeriods.map((k) => <th>{LABEL[k]}</th>)}</tr></thead>
+      <tbody>
+        {p.plans.map((pl) => (
+          <tr>
+            <td><strong>{pl.name}</strong><br /><span class="small muted">{pl.group}{pl.note ? ` · ${pl.note}` : ''}</span></td>
+            <td class="num">{pl.trafficLabel}</td>
+            {usedPeriods.map((k) => {
+              const r = pl.rows.find((x) => x.period === k);
+              return <td class="num">{r ? <>{cny(r.price)}{r.perMonth != null && k !== 'month' && <><br /><span class="small muted">月均 {cny(r.perMonth)}</span></>}{r.perGB != null && <><br /><span class="small muted">{perGB(r.perGB)}</span></>}</> : <span class="muted">—</span>}</td>;
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li><strong>长周期折扣：</strong>{p.discountRules ?? '暂无资料'}</li>
+    {p.trafficRules.map((t) => <li>{t}</li>)}
+  </ul>
+  {p.coupon && (
+    <div class="notice"><p><strong>优惠码（品牌资料）：</strong><code>{p.coupon.code}</code>，{p.coupon.discount}；适用：{p.coupon.appliesTo ?? '未注明'}{p.coupon.excludes ? `；不适用：${p.coupon.excludes}` : ''}。{p.coupon.howTo}</p><p class="small">优惠码来自品牌提供的推广资料，可能与推广返利相关；是否仍然有效以结算页为准。</p></div>
+  )}
+
+  <h2 id="clients" class="section-title">客户端支持与第三方订阅</h2>
+  <p><strong>官方客户端：</strong>{p.platformsText ?? '品牌资料未说明支持系统'}。</p>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">{p.name} 第三方客户端兼容性</caption>
+      <thead><tr><th>客户端</th><th>状态</th><th>依据</th></tr></thead>
+      <tbody>
+        {COMPAT_CLIENTS.map((c) => {
+          const e = (p.compat.clients as any)[c.key];
+          return <tr><td><a href={c.href}>{c.label}</a></td><td><CompatBadge entry={e} tone={c.key === 'others' ? 'cyan' : undefined} /></td><td class="small cell-wide">{e.status === 'unknown' ? '—' : <>{e.evidence}{e.clients ? `（${e.clients.join('、')}）` : ''}</>}</td></tr>;
+        })}
+      </tbody>
+    </table>
+  </div>
+  {COMPAT_CLIENTS.some((c) => (p.compat.clients as any)[c.key].status === 'unknown') && <p class="small muted">“品牌未提及”表示品牌资料没有提到该客户端，站长联系确认时也没有涉及；本站不根据协议名称推断兼容性。</p>}
+  {confirmed.length > 0 && (
+    <>
+      <h3 id="import-confirmed">品牌确认可导入的第三方客户端</h3>
+      <ul>
+        {confirmed.map((c) => <li>{c.href ? <a href={c.href}><strong>{c.label}</strong></a> : <strong>{c.label}</strong>}：{c.basis}</li>)}
+      </ul>
+      <div class="notice"><p><strong>本站不公开订阅链接。</strong>{p.name}的订阅链接需要在购买套餐后联系品牌客服申请，本站不提供、不收集、也不代为获取任何订阅链接。拿到链接后的导入步骤见对应客户端的百科页面。</p></div>
+      <p class="small muted">以上是品牌的说法（品牌资料原文，或站长联系品牌客服后转告本站），本站未实际导入验证；能否使用以品牌最新说明为准。</p>
+    </>
+  )}
+  <ul>
+    <li><strong>第三方订阅提供条件：</strong>{p.compat.subscriptionPolicy ?? '暂无资料'}</li>
+    <li><strong>适用套餐范围：</strong>{p.compat.subscriptionScope}</li>
+    <li><strong>是否需要人工申请：</strong>{p.compat.requestRequired ? '是（联系客服）' : '资料未说明'}</li>
+    <li><strong>核查状态：</strong>{COMPAT_LABEL['provider-stated']}（品牌资料 {p.checkedAt}{contactDate ? `；站长联系品牌确认 ${contactDate}` : ''}）；本站已实际验证 0 项。</li>
+  </ul>
+  <details class="toc-inline" style="display:block">
+    <summary>品牌资料原文（客户端与订阅部分）</summary>
+    <ul class="small">{p.clientNotes.map((n) => <li>{n}</li>)}</ul>
+  </details>
+  <p class="small">订阅链接相当于账户凭据，请勿外传；相关知识见<a href="/subscription/">第三方订阅知识</a>与<a href="/compatibility/">客户端兼容性表</a>。</p>
+
+  <h2 id="tests" class="section-title">测试记录</h2>
+  {speedCount > 0 && <SpeedtestPanel slug={p.slug} />}
+  {p.testRecords.length > 0 ? (
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">{p.name} 资料库测试记录</caption>
+        <thead><tr><th>来源</th><th>日期 / 时段</th><th>环境 / 工具</th><th>记录内容</th></tr></thead>
+        <tbody>
+          {p.testRecords.map((t: any) => (
+            <tr>
+              <td>{t.origin === 'brand' ? <span class="badge badge--provider-stated">品牌方提供</span> : <span class="badge badge--muted">资料库登记</span>}<br /><span class="small muted">{clean(t.label)}</span></td>
+              <td class="num">{t.date ?? '—'}<br /><span class="small muted">{t.timeWindow ?? ''}</span></td>
+              <td class="small cell-wide">{[t.location, t.content].filter(Boolean).map(clean).join('；') || '未注明'}</td>
+              <td class="small cell-mid">{clean(t.headline ?? '')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ) : <p class="muted">资料库没有登记 {p.name} 的测试记录。</p>}
+  <p class="small muted">以上均为单次记录，测试环境多未完整登记，本站没有复核，也没有进行长期监测，不能代表长期稳定性或不同地区、运营商的表现。</p>
+
+  <h2 id="claims" class="section-title">品牌卖点与使用限制</h2>
+  <h3>品牌资料中的卖点（品牌宣称）</h3>
+  <ul>{p.strengths.map((s) => <li>{clean(s)}</li>)}</ul>
+  {p.streaming && <p><strong>流媒体（品牌宣称）：</strong>{p.streaming}</p>}
+  {p.ai && <p><strong>AI 工具（品牌宣称）：</strong>{p.ai}</p>}
+  {p.unlockCaveat && <p class="small muted">{clean(p.unlockCaveat)}</p>}
+  {p.suitableFor.length > 0 && <p><strong>品牌说明的适合人群：</strong>{p.suitableFor.join('、')}</p>}
+  <h3>使用限制与注意事项</h3>
+  <ul>{p.statedLimitations.map((s) => <li>{clean(s)}</li>)}</ul>
+
+  <h2 id="risk" class="section-title">风险提示</h2>
+  {p.risk.length > 0 ? p.risk.map((r: any) => (
+    <div class="notice notice--warn">
+      <p><strong>公开风险记录：{r.name}</strong>（证据等级：{r.evidenceLevel}；事件类型：{r.eventType}；时间：{r.eventDate}）</p>
+      <p>{r.laterStatus}</p>
+      <p class="small">名称核对：{r.identityRisk}</p>
+      <p class="small">说明：{r.notes}</p>
+      <p class="small">来源：{r.sources.map((s: any, i: number) => <>{i > 0 && '；'}<a href={s.url} rel="noopener nofollow">{s.title}</a>（{s.date}）</>)}</p>
+    </div>
+  )) : <p>截至 {SITE.today}，本站的公开风险资料库（2026-12-12 整理）没有与 {p.name} 匹配的记录。没有记录不代表没有风险。</p>}
+  <ul>
+    <li>付费前确认退款条件：资料显示“{p.refund ?? '暂无资料'}”。</li>
+    <li>服务不确定时优先选择短周期套餐，避免一次性支付长周期费用。</li>
+    <li>只从品牌官网下载官方客户端，不使用网上转卖的订阅链接或网盘分发的安装包，参见<a href="/security/fake-clients/">假冒客户端</a>。</li>
+  </ul>
+
+  <h2 id="gaps" class="section-title">资料缺口与来源</h2>
+  <p>{p.missingFields.length ? `资料库标记的缺失字段：${p.missingFields.join('、')}。缺失不等于不提供，以官网为准。` : '资料库没有标记缺失字段。'}</p>
+  <ul class="small">
+    <li>品牌资料：站长资料库（source-data/brands，{p.checkedAt}，内部原始资料，不公开）。</li>
+    <li>兼容性：同上，按品牌原文转述，不根据协议推断。</li>
+    {speedCount > 0 && <li>测速整理图：站长于 2026-12-12 提供，本站转录未复核。</li>}
+    <li>风险资料：本站 2026-12-12 整理的公开风险资料（GitHub 社区报告、官方频道等）。</li>
+  </ul>
+  <Related urls={['/compatibility/', '/pricing/', '/selection/', '/ranking/', '/subscription/application/', '/security/provider-risk/']} title="继续阅读" />
+  <AuthorCard />
+</Wiki>

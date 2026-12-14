@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Wiki from '../../layouts/Wiki.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import { webPageNode, itemListNode } from '../../lib/seo';
+import { toISODate } from '../../lib/data';
+import { SITE } from '../../data/site';
+
+const url = '/articles/';
+const title = '研究文章：客户端兼容性、价格与网络知识';
+const h1 = 'NetWiki 2027 研究文章：客户端兼容性、使用成本与网络知识';
+const description = 'NetWiki 2027 的原创研究文章：机场客户端兼容性回顾、2027 选择清单、套餐真实成本、单次测速与长期稳定性、Clash 与 Shadowrocket 对比、v2rayN 与 v2rayNG、延迟丢包抖动与 AI 隐私。';
+const CATS = ['年度机场研究', 'Clash 知识', 'v2rayN 知识', 'Shadowrocket 知识', '网络技术', 'AI 工具'] as const;
+const all = (await getCollection('articles')).sort((a, b) => (a.data.plan ?? 99) - (b.data.plan ?? 99));
+const groups = CATS.map((c, i) => ({ c, id: `cat-${i + 1}`, list: all.filter((a) => a.data.category === c) })).filter((g) => g.list.length);
+const nodes = [
+  webPageNode({ type: 'CollectionPage', url, name: h1, description, modified: SITE.today, published: SITE.launched }),
+  itemListNode('研究文章', all.map((a) => ({ name: a.data.title, url: `/articles/${a.id}/` }))),
+];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="研究文章" crumbs={[{ name: '研究文章', url }]} toc={[...groups.map((g) => ({ depth: 2, slug: g.id, text: g.c })), { depth: 2, slug: 'plan', text: '文章计划说明' }]} published={SITE.launched} modified={SITE.today} nodes={nodes}>
+  <p class="lede">研究文章回答百科词条之外的“怎么判断、怎么比较”的问题。共 {all.length} 篇，全部基于本站资料库与项目官方文档写成；涉及数字的地方都给出计算口径，可以自行复算。</p>
+  {groups.map((g) => (
+    <section>
+      <h2 id={g.id} class="section-title">{g.c}</h2>
+      <ul class="article-list">
+        {g.list.map((a) => (
+          <li>
+            <a href={`/articles/${a.id}/`}>{a.data.h1 ?? a.data.title}</a>
+            <p class="small muted">{a.data.description}</p>
+            <p class="small muted">凯文 · 更新于 <time datetime={toISODate(a.data.updatedDate)}>{toISODate(a.data.updatedDate)}</time></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <h2 id="plan" class="section-title">文章计划说明</h2>
+  <div class="prose">
+    <p>原计划的 40 个选题中，有一部分与百科词条讨论的是同一个问题（例如“Clash 节点怎么配置”与 Clash 节点词条），为避免同一主题出现两个相互竞争的页面，这些选题已并入对应词条，不再单独成文。尚未发布的选题只会在有足够资料时发布，不会为了数量补写。</p>
+  </div>
+  <AuthorCard />
+</Wiki>

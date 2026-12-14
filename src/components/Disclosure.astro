@@ -1,0 +1,9 @@
+---
+import { editorial } from '../lib/data';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<div class="notice notice--warn" role="note">
+  <p><strong>商业关系披露：</strong>{compact ? '本页的品牌链接带有推广参数，你通过这些链接注册或购买时，本站可能获得返利。编辑推荐顺序不等于客观测试成绩。' : editorial.disclosure}</p>
+  {!compact && <p>编辑推荐顺序由站长指定，不因返利高低调整；客观研究评分单独管理，资料不足时显示“暂无评分”。详见<a href="/disclosure/">商业关系披露</a>与<a href="/methodology/">评价方法</a>。</p>}
+</div>

@@ -1,0 +1,102 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import { providers, dataDate, speedtests, perGB } from '../../lib/data';
+import { articleNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/assessment/';
+const title = '机场综合评分：七维度方法与证据门槛';
+const h1 = 'NetWiki 年度机场综合评价：100 分制方法、证据门槛与当前状态';
+const description = 'NetWiki Annual Compatibility Benchmark 的七个评价维度、权重、评分规则与证据门槛，以及资料库 34 家品牌在每个维度上的资料状态；资料不足时总分显示“暂无评分”。';
+const DIMS = [
+  { key: 'compat', name: '第三方客户端兼容性', w: 25, need: '在注明日期、设备、客户端版本的条件下实际导入订阅并连接成功的记录；覆盖 Clash 系、v2rayN、Shadowrocket 至少各一个。', rule: '每个已验证客户端按覆盖面计分；“品牌称兼容”只作参考，不计分。' },
+  { key: 'stable', name: '节点稳定性与网络表现', w: 20, need: '同一测试点至少 30 天、覆盖晚高峰的连续监测（可用率、延迟、丢包、抖动），并公开测试环境。', rule: '按长期指标分档；单次截图不计分。' },
+  { key: 'sub', name: '订阅申请条件及透明度', w: 15, need: '官网或客服公开的订阅政策原文、适用套餐与变更公告，并经本站核对。', rule: '条件越明确、越容易查到、变更越有公告，得分越高。' },
+  { key: 'price', name: '套餐价格与性价比', w: 15, need: '有日期的套餐价格、流量、周期、重置规则与退款条件。', rule: '按月均价、每 GB 单价与限制条件分档（规则见下文）。' },
+  { key: 'device', name: '客户端及设备支持', w: 10, need: '官方客户端支持的系统、设备数限制，最好有安装验证。', rule: '按覆盖系统与限制条件计分。' },
+  { key: 'ops', name: '运营记录及售后服务', w: 10, need: '成立时间、公告记录、客服渠道与响应记录、退款条款、公开风险记录。', rule: '有记录的正面与负面事件都计入，负面信息须有来源。' },
+  { key: 'ip', name: 'IP 质量及服务兼容性', w: 5, need: '有日期的 IP 类型查询与服务连通性记录（非品牌宣称）。', rule: '按独立记录计分；品牌宣称的解锁不计分。' },
+];
+// 每个品牌在每个维度上的资料状态（不是分数）
+function status(p: (typeof providers)[number], key: string) {
+  switch (key) {
+    case 'compat':
+      return ['仅品牌说明', '未实际验证'];
+    case 'stable': {
+      const n = speedtests.items.filter((s: any) => s.slug === p.slug).length;
+      if (n) return ['仅单次记录', `${n} 份单次整理图`];
+      return p.testRecords.length ? ['仅单次记录', `${p.testRecords.length} 条单次记录`] : ['无资料', '无记录'];
+    }
+    case 'sub':
+      return ['资料部分具备', p.compat.subscriptionPolicy ? '订阅提供方式已登记' : '无资料'];
+    case 'price':
+      return p.pricing.lowestPerGB ? ['可比资料已具备', `最低 ${perGB(p.pricing.lowestPerGB.perGB)}`] : ['资料部分具备', '无法折算'];
+    case 'device':
+      return p.platforms.length ? ['仅品牌说明', p.platforms.join('/')] : ['无资料', '未说明系统'];
+    case 'ops': {
+      const miss = ['成立时间', '客服渠道', '退款', '付款方式'].filter((f) => p.missingFields.includes(f));
+      return miss.length ? ['资料部分具备', `缺：${miss.join('、')}`] : ['资料部分具备', '基础字段齐全，未核对公告记录'];
+    }
+    case 'ip':
+      return ['仅品牌说明', '品牌宣称，未核实'];
+  }
+  return ['—', ''];
+}
+const cls = (s: string) => (s === '可比资料已具备' ? 'badge--ok' : s === '待评估' || s === '无资料' ? 'badge--unknown' : 'badge--provider-stated');
+const nodes = [articleNode({ type: 'TechArticle', url, headline: h1, description, published: SITE.launched, modified: SITE.today, section: '年度研究', keywords: ['机场综合评分', '机场评价方法'] })];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="年度综合评价" crumbs={[{ name: '年度综合评价', url }]} toc={[{ depth: 2, slug: 'model', text: '七个维度与权重' }, { depth: 2, slug: 'rules', text: '评分规则' }, { depth: 2, slug: 'price-rule', text: '价格维度的计算方法' }, { depth: 2, slug: 'matrix', text: '34 家品牌的资料状态' }, { depth: 2, slug: 'plan', text: '2027 年的评估计划' }]} published={SITE.launched} modified={SITE.today} nodes={nodes} rail={false} dataNote={`品牌资料 ${dataDate}`}>
+  <p class="lede">机场综合评分要回答“这家服务整体上值不值得用”，但只有在证据足够时才有意义。NetWiki Annual Compatibility Benchmark 采用 100 分制研究权重，七个维度全部有可验证资料时才给出总分。截至 {SITE.today}，没有品牌满足条件，所有总分显示“暂无评分”。</p>
+
+  <h2 id="model" class="section-title">七个维度与权重</h2>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">评价维度</caption>
+      <thead><tr><th>维度</th><th>权重</th><th>需要的证据</th><th>计分方式</th></tr></thead>
+      <tbody>{DIMS.map((d) => <tr><td><strong>{d.name}</strong></td><td class="num">{d.w}</td><td class="small">{d.need}</td><td class="small">{d.rule}</td></tr>)}</tbody>
+    </table>
+  </div>
+
+  <h2 id="rules" class="section-title">评分规则</h2>
+  <div class="prose">
+    <ol>
+      <li>每个维度的得分都必须指向具体资料；资料不足的维度只标出现有资料的状态（如“仅品牌说明”“仅单次记录”），不估分、不取平均、不参照同类品牌推算。</li>
+      <li>缺失资料不等于 0 分，也不等于满分。</li>
+      <li>七个维度全部评估完成才给总分，否则显示“暂无评分”；已评估的维度可以单独列出。</li>
+      <li>编辑推荐顺序与研究评分分开管理；推广返利不影响评分，也不影响排序（见<a href="/disclosure/">商业关系披露</a>）。</li>
+      <li>评分注明评估日期；所依据的资料过期后标注“资料已过期”。复核周期：价格 30 天、兼容性 90 天、退款与客服政策 180 天。</li>
+      <li>评分不输出为 AggregateRating 结构化数据，因为本站没有多位用户的评分汇总。</li>
+    </ol>
+  </div>
+
+  <h2 id="price-rule" class="section-title">价格维度的计算方法</h2>
+  <div class="prose">
+    <p>价格维度是目前唯一具备可比资料的维度。计算方式：每个套餐的每个付款周期按“价格 ÷ 月数”得到月均价，再按“月均价 ÷ 每月流量”得到每 GB 单价；一次性流量包按“价格 ÷ 总流量”。独享 / 定制线路单独列示，不参与入门价比较。全部计算结果见<a href="/pricing/">机场套餐价格</a>。</p>
+    <p>这些数字只说明“名义单价”：周期套餐的流量一般每月重置、未用完不结转，长周期往往不可退款，所以本站暂不把它换算成分数，避免把单一维度包装成综合结论。</p>
+  </div>
+
+  <h2 id="matrix" class="section-title">34 家品牌的资料状态</h2>
+  <p class="small muted">表中是“资料状态”，不是分数。可横向滚动。</p>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">各品牌各维度资料状态</caption>
+      <thead><tr><th>品牌</th>{DIMS.map((d) => <th>{d.name}（{d.w}）</th>)}<th>总分</th></tr></thead>
+      <tbody>
+        {providers.map((p) => (
+          <tr>
+            <td><a href={`/providers/${p.slug}/`}>{p.name}</a></td>
+            {DIMS.map((d) => { const [s, why] = status(p, d.key); return <td><span class={`badge ${cls(s)}`}>{s}</span><br /><span class="small muted">{why}</span></td>; })}
+            <td><span class="badge badge--unknown">暂无评分</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="plan" class="section-title">2027 年的评估计划</h2>
+  <div class="prose">
+    <p>2027 年度的评估只会在拿到真实资料后进行：兼容性维度需要逐个客户端的导入记录；稳定性维度需要固定测试点的长期监测；IP 维度需要有日期的独立查询。每完成一项，都会在<a href="/changelog/">更新日志</a>中记录日期与范围。在那之前，<a href="/ranking/">年度机场排行榜</a>只展示编辑推荐顺序。</p>
+  </div>
+  <AuthorCard />
+</Wiki>

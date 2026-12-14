@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.cache/
+reports/mobile/
+*.log
+.env
+
+# 作者原始资料含未公开的【待确认】项，不进入代码仓库（页面只使用已确认的内容；头像已生成到 public/images/）
+source-data/author/*.md

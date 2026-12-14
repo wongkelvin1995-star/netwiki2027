@@ -1,0 +1,262 @@
+---
+import { getCollection } from 'astro:content';
+import Wiki from '../layouts/Wiki.astro';
+import Disclosure from '../components/Disclosure.astro';
+import Top12Table from '../components/Top12Table.astro';
+import ProviderMini from '../components/ProviderMini.astro';
+import CompatBadge from '../components/CompatBadge.astro';
+import SubscriptionPolicy from '../components/SubscriptionPolicy.astro';
+import SpeedtestPanel from '../components/SpeedtestPanel.astro';
+import VersionTable from '../components/VersionTable.astro';
+import AiToolsPanel from '../components/AiToolsPanel.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../data/site';
+import faqHome from '../data/faq-home.json';
+import changelog from '../data/changelog.json';
+import { providers, top12, editorial, clients, getClient, getProvider, COMPAT_CLIENTS, cny, perGB, dataDate, compatContactDate, speedtests, ymd, clientsCheckedAt } from '../lib/data';
+import { faqNode, itemListNode, webPageNode } from '../lib/seo';
+
+const wiki = await getCollection('wiki');
+const articles = (await getCollection('articles')).sort((a, b) => +b.data.updatedDate - +a.data.updatedDate || a.id.localeCompare(b.id));
+const has = (u: string) => wiki.some((e) => e.data.url === u);
+const pick = editorial.editorsPick;
+const pickP = getProvider(pick.slug)!;
+const indexable = providers.filter((p) => p.indexable).length;
+const tracked = clients.length;
+const compatCells = providers.flatMap((p) => Object.entries(p.compat.clients).map(([k, c]: [string, any]) => ({ k, status: c.status })));
+const stated = compatCells.filter((c) => c.status === 'provider-stated');
+const statedBy = (k: string) => stated.filter((c) => c.k === k).length;
+const entryPrices = providers.map((p) => p.pricing.entryMonthly?.price).filter((x): x is number => x != null).sort((a, b) => a - b);
+const median = entryPrices[Math.floor(entryPrices.length / 2)];
+const perGBs = providers.map((p) => p.pricing.lowestPerGB?.perGB).filter((x): x is number => x != null).sort((a, b) => a - b);
+const cheapest = [...providers].filter((p) => p.pricing.lowestPerGB).sort((a, b) => a.pricing.lowestPerGB!.perGB - b.pricing.lowestPerGB!.perGB).slice(0, 5);
+const networkTerms = wiki.filter((e) => e.data.section === '网络百科').sort((a, b) => a.data.url.localeCompare(b.data.url));
+const securityPages = wiki.filter((e) => e.data.section === '网络安全').sort((a, b) => a.data.url.length - b.data.url.length);
+const DIMENSIONS = [
+  { name: '第三方客户端兼容性', weight: 25, state: '仅品牌说明', why: '34 家均为品牌称兼容，已实际验证 0 项' },
+  { name: '节点稳定性与网络表现', weight: 20, state: '仅单次记录', why: '只有 6 份单次整理图，没有长期监测' },
+  { name: '订阅申请条件及透明度', weight: 15, state: '资料部分具备', why: '各品牌的订阅提供方式已登记，未与官网条款逐条核对' },
+  { name: '套餐价格与性价比', weight: 15, state: '可比资料已具备', why: `34 家的套餐价格可折算每月均价与每 GB 单价（资料 ${dataDate}）` },
+  { name: '客户端及设备支持', weight: 10, state: '仅品牌说明', why: '支持系统来自品牌资料，3 家未填写' },
+  { name: '运营记录及售后服务', weight: 10, state: '资料部分具备', why: '13 家缺成立时间，13 家缺付款方式' },
+  { name: 'IP 质量及服务兼容性', weight: 5, state: '仅品牌说明', why: '流媒体 / AI 解锁均为品牌宣称或品牌方检测' },
+];
+const MAIN_CLIENTS = [
+  { id: 'clash', title: 'Clash 核心知识中心', href: '/clients/clash/', text: '原版 Clash 内核、Clash Meta / Mihomo 与 Clash Verge Rev、Clash Party、FlClash 等图形客户端的关系、官方发布渠道、版本记录、节点与订阅知识。', versions: ['mihomo', 'clash-verge-rev'] },
+  { id: 'v2rayn', title: 'v2rayN 核心知识中心', href: '/clients/v2rayn/', text: 'v2rayN 图形客户端与 Xray、sing-box 等内核的关系，正式版与预发布版的区别，下载渠道、订阅格式与故障类型。', versions: ['v2rayn', 'v2rayng'] },
+  { id: 'shadowrocket', title: 'Shadowrocket 核心知识中心', href: '/clients/shadowrocket/', text: 'Shadowrocket（小火箭）的软件定位、App Store 原始商品页、版本与价格核查方法，以及 Stash、Surge、Quantumult X、Loon 的资料。', versions: ['shadowrocket'] },
+];
+const toc = [
+  { depth: 2, slug: 'stats', text: '资料统计' },
+  { depth: 2, slug: 'dimensions', text: '年度评价七大维度' },
+  { depth: 2, slug: 'editors-pick', text: '年度编辑首选' },
+  { depth: 2, slug: 'top12', text: 'TOP 12 编辑推荐榜' },
+  { depth: 2, slug: 'research-score', text: '研究评分榜' },
+  { depth: 2, slug: 'compatibility', text: '客户端兼容性矩阵' },
+  { depth: 2, slug: 'subscription-policy', text: '订阅申请条件比较' },
+  { depth: 2, slug: 'pricing', text: '价格与筛选' },
+  { depth: 2, slug: 'providers', text: '全部品牌资料库' },
+  { depth: 2, slug: 'clients', text: '三大客户端知识中心' },
+  { depth: 2, slug: 'releases', text: '客户端版本资讯' },
+  { depth: 2, slug: 'tests', text: '订阅与网络测试' },
+  { depth: 2, slug: 'network', text: '网络技术百科' },
+  { depth: 2, slug: 'ai', text: 'AI 工具百科' },
+  { depth: 2, slug: 'security', text: '网络安全与防欺骗' },
+  { depth: 2, slug: 'articles', text: '原创研究文章' },
+  { depth: 2, slug: 'faq', text: '常见问题' },
+  { depth: 2, slug: 'about', text: '作者与编辑政策' },
+  { depth: 2, slug: 'changelog', text: '更新日志' },
+];
+const title = 'NetWiki 2027 - 2027机场推荐、第三方客户端与网络百科';
+const description = 'NetWiki 2027网络百科，汇集2026年度机场研究资料与2027年度更新资讯，提供机场综合排行榜、Clash、v2rayN、Shadowrocket客户端知识、第三方订阅兼容性研究、稳定节点、网络技术及AI工具百科。';
+const nodes = [
+  webPageNode({ type: 'CollectionPage', url: '/', name: title, description, modified: SITE.today, published: SITE.launched }),
+  itemListNode('2026–2027 年度 TOP 12 编辑推荐榜', top12.map((t) => ({ name: t.provider.name, url: `/providers/${t.slug}/` }))),
+  faqNode(faqHome.items),
+];
+---
+<Wiki title={title} fullTitle description={description} path="/" h1="NetWiki 2027｜年度机场推荐、Clash、v2rayN 与 Shadowrocket 网络百科" eyebrow="年度综合评分 · 第三方客户端兼容性 · 网络技术 · AI工具资讯" toc={toc} published={SITE.launched} modified={SITE.today} nodes={nodes} bodyClass="page-home" dataNote={`品牌资料 ${dataDate} · 版本核对 ${ymd(clientsCheckedAt)}`}>
+  <Fragment slot="lede">
+    <p class="lede">随着 AI 大模型、跨境数字服务及网络技术的不断发展，用户对于网络工具的需求已经从基础连接，延伸到客户端兼容性、稳定节点、低延迟体验以及多设备网络管理。NetWiki 2027 围绕 2026 年度机场资料与 2027 年度持续更新计划，建立第三方客户端百科、机场综合评价、订阅权限研究、软件版本资讯及 AI 工具知识体系。</p>
+  </Fragment>
+  <div class="prose">
+    <p>本站重点研究 Clash、v2rayN、Shadowrocket 等第三方网络客户端：软件资料只引用原始发布渠道（GitHub Releases、Apple App Store），品牌资料来自 {dataDate} 的站长资料库，测速只转录可追溯的整理图并注明局限。2027机场推荐在本页以“编辑推荐”的形式呈现，与客观研究评分分开管理；2027 年开始后，只按新增的真实资料更新，不提前虚构 2027 年的测试结果。</p>
+    <p>本站坚持实际资料、清晰来源、独立搜索意图与长期更新：客户端知识在 <a href="/clients/clash/">Clash百科</a>、<a href="/clients/v2rayn/">v2rayN百科</a> 与 <a href="/clients/shadowrocket/">Shadowrocket小火箭百科</a> 分别展开，首页只做 2027机场推荐 的选购入口。</p>
+  </div>
+  <form class="search" action="/search/" method="get" role="search" style="margin:4px 0 8px">
+    <label class="sr-only" for="q-home">搜索 NetWiki</label>
+    <input id="q-home" name="q" type="search" placeholder="例如：v2rayN 预发布版、订阅更新失败、灵动云" style="flex:1;width:auto;height:42px" />
+    <button type="submit" style="height:42px">搜索全站</button>
+  </form>
+  <p class="small muted">没有 JavaScript 时，搜索页会列出全站页面索引；也可以使用左侧的<a href="#site-nav">知识目录</a>。</p>
+
+  <h2 id="stats" class="section-title">实际品牌及客户端资料统计</h2>
+  <div class="grid grid--4">
+    <div class="stat"><b>{providers.length}</b><span>资料库收录品牌（{indexable} 家资料完整度达标）</span></div>
+    <div class="stat"><b>{tracked}</b><span>跟踪的客户端 / 内核项目（GitHub {clients.filter((c) => c.source === 'github').length} · App Store {clients.filter((c) => c.source === 'appstore').length}）</span></div>
+    <div class="stat"><b>{stated.length}</b><span>品牌称兼容的客户端条目（来自品牌资料，本站未验证）</span></div>
+    <div class="stat"><b>{speedtests.items.length}</b><span>可追溯的测速 / 延迟整理图（单次记录）</span></div>
+  </div>
+  <p class="small muted">统计口径：品牌资料 {dataDate}{compatContactDate ? `、站长联系品牌确认 ${compatContactDate}` : ''}，品牌称兼容的条目为 {COMPAT_CLIENTS.map((c) => `${c.label} ${statedBy(c.key)}`).join('、')}；客户端版本 {ymd(clientsCheckedAt)} 由 GitHub Releases API 与 iTunes Lookup API 读取。百科词条 {wiki.length} 篇、原创研究文章 {articles.length} 篇。</p>
+
+  <h2 id="dimensions" class="section-title">年度机场评价七大维度</h2>
+  <p>NetWiki Annual Compatibility Benchmark 采用 100 分制研究权重。<strong>只有七个维度都有可验证资料时才给出总分</strong>；缺失资料不等于 0 分，也不等于满分。下表是每个维度当前的资料状态。</p>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">七大维度权重与资料状态</caption>
+      <thead><tr><th>维度</th><th>权重</th><th>当前状态</th><th>原因</th></tr></thead>
+      <tbody>
+        {DIMENSIONS.map((d) => (
+          <tr><td>{d.name}</td><td class="num">{d.weight}</td><td><span class={`badge ${d.state === '可比资料已具备' ? 'badge--ok' : d.state === '待评估' ? 'badge--unknown' : 'badge--provider-stated'}`}>{d.state}</span></td><td class="small">{d.why}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small">评分规则与证据门槛见<a href="/assessment/">年度综合评价方法</a>。</p>
+
+  <h2 id="editors-pick" class="section-title">年度编辑首选品牌</h2>
+  <Disclosure compact />
+  <div class="card">
+    <div class="provider-head">
+      {pickP.logo && <img class="logo" src={pickP.logo} alt={`${pickP.name} 标志`} width="56" height="56" loading="lazy" decoding="async" />}
+      <div>
+        <h3><a href={`/providers/${pickP.slug}/`}>{pickP.name}</a> <span class="badge badge--cyan">编辑推荐第 1 位</span></h3>
+        <p class="small muted">{pickP.positioning}</p>
+      </div>
+    </div>
+    <p>{pick.basis}</p>
+    <ul class="chips">
+      <li>入门 {cny(pickP.pricing.entryMonthly?.price)}/月 · {pickP.pricing.entryMonthly?.trafficGB} GB</li>
+      <li>节点 {pickP.nodeCount}（品牌宣称）</li>
+      <li>订阅：{pickP.compat.subscriptionScope}</li>
+      <li>资料完整度：{pickP.completeness}</li>
+    </ul>
+    <div class="card__foot"><a class="btn btn--ghost" href={`/providers/${pickP.slug}/`}>查看品牌档案</a><a class="btn" href={pickP.affLink} rel="sponsored nofollow noopener" target="_blank">访问官网（推广链接）</a></div>
+  </div>
+
+  <h2 id="top12" class="section-title">2026–2027 年度 TOP 12 编辑推荐榜</h2>
+  <p>以下顺序是站长指定的<strong>编辑推荐</strong>，不是已经完成客观测试得出的年度成绩，也不因返利高低调整。每一项数据都来自品牌资料库，可在品牌档案中逐项核对。</p>
+  <Top12Table />
+  <p><a href="/ranking/">年度机场排行榜</a>页面给出每个品牌的推荐依据、使用限制与资料缺口。</p>
+
+  <h2 id="research-score" class="section-title">实际综合评分研究榜</h2>
+  <div class="notice notice--cyan"><p><strong>截至 {SITE.today}，没有任何品牌具备完整评分条件，总分一律显示“暂无评分”。</strong>本站不会用推测或平均值补齐缺失维度。</p></div>
+  <p>在“套餐价格与性价比”这一个维度上，资料已经可以比较。下面按“最低每 GB 单价”排序列出前 5 家——这是可复算的数据排序，不是评分，也不代表综合表现：</p>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">最低每 GB 单价前 5 家</caption>
+      <thead><tr><th>品牌</th><th>最低每 GB</th><th>对应套餐</th><th>折算月均</th></tr></thead>
+      <tbody>
+        {cheapest.map((p) => (
+          <tr><td><a href={`/providers/${p.slug}/`}>{p.name}</a></td><td class="num">{perGB(p.pricing.lowestPerGB?.perGB)}</td><td>{p.pricing.lowestPerGB?.plan} · {p.pricing.lowestPerGB?.period}</td><td class="num">{cny(p.pricing.lowestPerGB?.perMonth)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="compatibility" class="section-title">机场第三方客户端兼容性矩阵</h2>
+  <p>下表是 TOP 12 的摘要；全部 {providers.length} 家、含申请条件与证据原文的完整表格见<a href="/compatibility/">客户端兼容性表</a>。状态只依据品牌的说法，不根据协议名称推断：Clash 与 Shadowrocket 来自品牌资料原文；Clash Verge Rev、v2rayN、v2rayNG 与“其他客户端”来自站长联系品牌客服后的确认{compatContactDate ? `（${compatContactDate}）` : ''}；“其他客户端”用青色标示，品牌没有具体列出是哪些软件，使用前请向客服确认。本站不公开订阅链接，订阅需购买后联系客服申请；以上均未经本站实际验证。</p>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">TOP 12 品牌的第三方客户端兼容性</caption>
+      <thead><tr><th>品牌</th>{COMPAT_CLIENTS.map((c) => <th>{c.label}</th>)}</tr></thead>
+      <tbody>
+        {top12.map(({ provider: p }) => (
+          <tr><td><a href={`/providers/${p.slug}/`}>{p.name}</a></td>{COMPAT_CLIENTS.map((c) => <td><CompatBadge entry={(p.compat.clients as any)[c.key]} tone={c.key === 'others' ? 'cyan' : undefined} /></td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="subscription-policy" class="section-title">机场订阅申请条件比较</h2>
+  <SubscriptionPolicy />
+
+  <h2 id="pricing" class="section-title">套餐价格、使用成本与筛选</h2>
+  <div class="grid grid--3">
+    <div class="stat"><b>{cny(entryPrices[0])}–{cny(entryPrices[entryPrices.length - 1])}</b><span>34 家的入门月付区间（中位数 {cny(median)}）</span></div>
+    <div class="stat"><b>{perGB(perGBs[0])}</b><span>资料库最低的每 GB 折算单价</span></div>
+    <div class="stat"><b>{providers.filter((p) => p.pricing.periods.includes('once')).length}</b><span>家提供一次性（不限时）流量包</span></div>
+  </div>
+  <p>同样是月付 ¥20，流量额度、重置规则和长周期折扣都不一样。<a href="/pricing/">机场套餐价格</a>页面把每个套餐折算成月均价与每 GB 单价；<a href="/selection/">机场筛选中心</a>可以按预算、流量、付款周期、设备与订阅条件筛选，资料不足的品牌会提示“无法判断”，不会被强行放进结果。</p>
+
+  <h2 id="providers" class="section-title">全部品牌资料库</h2>
+  <p>资料库收录 {providers.length} 家品牌，按编辑推荐顺序与资料库顺序排列。资料缺失较多的 {providers.length - indexable} 家仍可查看，但暂不进入搜索引擎索引。完整列表与资料完整度见<a href="/providers/">机场品牌资料库</a>。</p>
+  <div class="grid grid--3">
+    {providers.map((p) => <ProviderMini p={p} />)}
+  </div>
+
+  <h2 id="clients" class="section-title">Clash、v2rayN 与 Shadowrocket 三大知识中心</h2>
+  <div class="grid grid--3">
+    {MAIN_CLIENTS.map((m) => (
+      <div class="card">
+        <h3><a href={m.href}>{m.title}</a></h3>
+        <p>{m.text}</p>
+        <div class="card__foot">
+          {m.versions.map((id) => { const c = getClient(id)!; return <span class="small">{c.name} <code>{c.stableVersion}</code></span>; })}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="grid grid--4" style="margin-top:14px">
+    {[
+      { h: '/clients/clash-verge-rev/', t: 'Clash Verge Rev', d: '基于 Tauri 的 Clash 系图形客户端资料。' },
+      { h: '/clients/mihomo/', t: 'Mihomo 网络内核', d: 'Clash Meta 更名后的内核与配置文档。' },
+      { h: '/clients/v2rayng/', t: 'v2rayNG', d: 'v2rayN 同一开发者的 Android 客户端。' },
+      { h: '/clients/', t: '其他客户端', d: 'sing-box、Hiddify、NekoBox、Stash、Surge 等。' },
+    ].filter((x) => x.h === '/clients/' || has(x.h)).map((x) => (
+      <a class="card card--link" href={x.h} style="color:inherit"><strong style="color:var(--c-brand)">{x.t}</strong><span class="small muted">{x.d}</span></a>
+    ))}
+  </div>
+
+  <h2 id="releases" class="section-title">客户端版本资讯中心</h2>
+  <VersionTable ids={['v2rayn', 'v2rayng', 'clash-verge-rev', 'mihomo', 'flclash', 'sing-box', 'shadowrocket']} caption="主要客户端当前版本" />
+  <p>版本只在来源真实变化时才更新；读取失败时保留上一次记录并注明状态。全部项目与历史记录见<a href="/releases/">客户端更新资讯</a>。</p>
+
+  <h2 id="tests" class="section-title">第三方订阅知识、稳定节点与网络测试</h2>
+  <p><a href="/subscription/">第三方订阅知识</a>解释订阅链接是什么、为什么需要人工申请、怎样保管；<a href="/network/stable-nodes/">稳定节点</a>说明“稳定”需要哪些长期指标。资料库目前只有以下单次记录：</p>
+  <SpeedtestPanel showLimits={false} />
+
+  <h2 id="network" class="section-title">网络技术知识百科与术语查询</h2>
+  <p>每个词条都包含概念定义、工作原理、常见误区与风险说明。完整的术语索引见<a href="/network/">网络知识百科</a>。</p>
+  <ul class="chips">
+    {networkTerms.map((e) => <li><a href={e.data.url}>{e.data.breadcrumb}</a></li>)}
+  </ul>
+
+  <h2 id="ai" class="section-title">AI 工具知识百科</h2>
+  <p>ChatGPT、Claude、Gemini、DeepSeek、Grok、Perplexity 的官方入口、服务状态与隐私注意事项。AI 工具内容只讲工具本身，不做购买引导；网络异常时如何区分服务故障，见<a href="/ai/network-issues/">AI 工具网络问题</a>与<a href="/ai/status/">AI 服务状态</a>。</p>
+  <AiToolsPanel />
+
+  <h2 id="security" class="section-title">网络账户安全与防欺骗</h2>
+  <div class="grid grid--3">
+    {securityPages.map((e) => (
+      <a class="card card--link" href={e.data.url} style="color:inherit"><strong style="color:var(--c-brand)">{e.data.breadcrumb}</strong><span class="small muted">{e.data.description.slice(0, 60)}…</span></a>
+    ))}
+  </div>
+
+  <h2 id="articles" class="section-title">年度原创研究文章</h2>
+  <ul>
+    {articles.slice(0, 10).map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.h1 ?? a.data.title}</a> <span class="small muted">· {a.data.category}</span></li>)}
+  </ul>
+  <p><a href="/articles/">查看全部原创研究文章</a></p>
+
+  <Faq items={faqHome.items} title="2027 机场推荐常见问题" open />
+
+  <h2 id="about" class="section-title">作者、资料来源及编辑政策</h2>
+  <div class="author-card" style="margin-top:0">
+    <img src={SITE.author.avatarSmall} alt="作者凯文的头像" width="72" height="72" loading="lazy" decoding="async" />
+    <div>
+      <p><strong>作者与编辑：<a href={SITE.author.url} rel="author">凯文</a></strong></p>
+      <p>{SITE.author.bioShort}</p>
+      <p class="small"><a href="/editorial-policy/">编辑政策</a> · <a href="/methodology/">评价方法</a> · <a href="/disclosure/">商业关系披露</a> · <a href="/sources/">资料来源</a></p>
+    </div>
+  </div>
+
+  <h2 id="changelog" class="section-title">真实更新日志</h2>
+  {changelog.entries.slice(0, 1).map((e) => (
+    <div>
+      <p><strong><time datetime={e.date}>{e.date}</time> · {e.title}</strong></p>
+      <ul>{e.items.map((i) => <li>{i}</li>)}</ul>
+    </div>
+  ))}
+  <p><a href="/changelog/">全部更新日志</a></p>
+</Wiki>

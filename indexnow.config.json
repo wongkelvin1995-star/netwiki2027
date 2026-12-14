@@ -1,0 +1,8 @@
+{
+  "note": "IndexNow 配置。key 文件位于 public/{key}.txt，部署后应能通过 https://netwiki2027.wiki/{key}.txt 访问。scripts/indexnow.mjs 默认只做演练（dry-run），只有加 --submit 才会真正提交，且只提交 .cache/changed-urls.json 中真实变化的 URL。",
+  "host": "netwiki2027.wiki",
+  "key": "b6fc40d5d66e38714e29fa8918a6155e",
+  "keyLocation": "https://netwiki2027.wiki/b6fc40d5d66e38714e29fa8918a6155e.txt",
+  "endpoint": "https://api.indexnow.org/indexnow",
+  "maxUrlsPerSubmit": 500
+}

@@ -1,0 +1,76 @@
+---
+import Base from './Base.astro';
+import LeftNav from '../components/LeftNav.astro';
+import Rail from '../components/Rail.astro';
+import { SITE } from '../data/site';
+import { breadcrumbNode, graph, personNode, websiteNode } from '../lib/seo';
+
+export interface TocItem { depth: number; slug: string; text: string }
+interface Props {
+  title: string;
+  fullTitle?: boolean;
+  description: string;
+  path: string;
+  h1: string;
+  eyebrow?: string;
+  crumbs?: { name: string; url: string }[];
+  toc?: TocItem[];
+  published?: string;
+  modified: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  nodes?: (Record<string, unknown> | null)[];
+  byline?: boolean;
+  rail?: boolean;
+  bodyClass?: string;
+  dataNote?: string;
+}
+const p = Astro.props;
+const crumbs = [{ name: '首页', url: '/' }, ...(p.crumbs ?? [])];
+const toc = (p.toc ?? []).filter((t) => t.depth === 2 || t.depth === 3);
+const schema = graph(websiteNode(), personNode(), crumbs.length > 1 ? breadcrumbNode(crumbs) : null, ...(p.nodes ?? []));
+const showRail = p.rail !== false;
+---
+<Base title={p.title} fullTitle={p.fullTitle} description={p.description} path={p.path} modified={p.modified} noindex={p.noindex} ogType={p.ogType} schema={schema} bodyClass={p.bodyClass}>
+  <div class:list={['shell', { 'shell--wide': !showRail }]}>
+    <main class="main" id="content">
+      <article class="doc">
+        {crumbs.length > 1 && (
+          <nav class="crumbs" aria-label="面包屑">
+            <ol>
+              {crumbs.map((c, i) => (i === crumbs.length - 1 ? <li aria-current="page">{c.name}</li> : <li><a href={c.url}>{c.name}</a></li>))}
+            </ol>
+          </nav>
+        )}
+        {p.eyebrow && <p class="eyebrow">{p.eyebrow}</p>}
+        <h1>{p.h1}</h1>
+        <slot name="lede" />
+        {p.byline !== false && (
+          <p class="byline">
+            <span>作者：<a href={SITE.author.url} rel="author">凯文</a></span>
+            {p.published && <span>发布：<time datetime={p.published}>{p.published}</time></span>}
+            <span>最后更新：<time datetime={p.modified}>{p.modified}</time></span>
+            {p.dataNote && <span>{p.dataNote}</span>}
+          </p>
+        )}
+        {toc.length > 2 && (
+          <details class="toc-inline">
+            <summary>本页目录</summary>
+            <ol class="toc">
+              {toc.map((t) => <li class={`toc--${t.depth}`}><a href={`#${t.slug}`}>{t.text}</a></li>)}
+            </ol>
+          </details>
+        )}
+        <slot />
+      </article>
+    </main>
+    <nav id="site-nav" class="sitenav" aria-label="知识目录">
+      <LeftNav />
+    </nav>
+    {showRail && (
+      <aside class="rail" aria-label="本页目录与版本资讯">
+        <Rail toc={toc} />
+      </aside>
+    )}
+  </div>
+</Base>

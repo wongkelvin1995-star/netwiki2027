@@ -1,0 +1,53 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import { COMPAT_LABEL, providers, dataDate } from '../../lib/data';
+import { webPageNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/methodology/';
+const title = '研究方法：资料状态、兼容性与价格计算口径';
+const h1 = 'NetWiki 2027 研究方法：资料状态、兼容性判定与计算口径';
+const description = '本站如何处理机场品牌资料、判定客户端兼容状态、读取客户端版本、换算套餐价格、记录测速图与风险事件，以及每类资料的复核周期与局限。';
+const nodes = [webPageNode({ url, name: h1, description, modified: SITE.today, published: SITE.launched })];
+const review = [
+  ['价格、优惠码、运营状态', '30 天'],
+  ['测速与延迟资料', '30 天'],
+  ['节点、线路、协议、客户端兼容性', '90 天'],
+  ['退款政策与客服渠道', '180 天'],
+  ['客户端版本', '每次构建前自动读取；建议每日定时检查'],
+];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="关于本站" crumbs={[{ name: '研究方法', url }]} toc={[{ depth: 2, slug: 'providers', text: '机场品牌资料' }, { depth: 2, slug: 'compat', text: '兼容状态判定' }, { depth: 2, slug: 'versions', text: '客户端版本读取' }, { depth: 2, slug: 'price', text: '价格换算' }, { depth: 2, slug: 'tests', text: '测速资料' }, { depth: 2, slug: 'risk', text: '风险记录' }, { depth: 2, slug: 'review', text: '复核周期' }]} published={SITE.launched} modified={SITE.today} nodes={nodes}>
+  <div class="prose">
+    <h2 id="providers">机场品牌资料</h2>
+    <p>{providers.length} 家品牌的资料来自站长资料库（{dataDate}），资料库本身整理自品牌官网、套餐页与公开说明。导入时由脚本统一字段、换算价格并统计缺失项；关键字段缺失 6 项及以上的品牌档案设为 noindex，等资料补齐后再开放收录。品牌在资料中描述的优点一律标注为“品牌宣称”。</p>
+
+    <h2 id="compat">兼容状态判定</h2>
+    <p>每个“品牌 × 客户端”单元格只能是以下六种状态之一：</p>
+    <ul>
+      {Object.entries(COMPAT_LABEL).map(([k, v]) => <li><strong>{v}</strong>（{k}）</li>)}
+    </ul>
+    <p>判定依据有三种：品牌书面资料中直接点名该客户端（或给出订阅格式说明）；站长联系品牌客服后转告本站的确认（注明来源与日期，例如 2026-12-14 关于 Clash Verge Rev、v2rayN、v2rayNG 以及未列名的其他第三方客户端的确认）；或者本站留有实际导入验证的记录。前两种都记为“品牌称兼容”，只有第三种才记为“已实际验证”。品牌只写了协议名称（例如 VMess、Trojan）时，不推断任何客户端“支持”。品牌资料没有提到该客户端时记为“品牌未提及”，不是“不支持”。详见<a href="/compatibility/">客户端兼容性研究表</a>。</p>
+
+    <h2 id="versions">客户端版本读取</h2>
+    <p>GitHub 项目读取 Releases API：第一个未标记为 Pre-release 的发布记为正式版，比它更新的预发布版单独显示；支持平台依据正式版附件的文件名判断。App Store 应用读取 iTunes Lookup API（美国区）。读取失败时保留上一次成功的记录并标注状态；仓库归档、404 也如实记录。</p>
+
+    <h2 id="price">价格换算</h2>
+    <p>月均价 = 付款周期总价 ÷ 月数；每 GB = 月均价 ÷ 每月流量；一次性流量包按总价 ÷ 总流量。入门月付只统计按月（或每 30 天）重置的普通套餐，不含独享与定制线路。换算不含优惠码，也不考虑用不完的流量，因此是名义价格。详见<a href="/pricing/">套餐价格与成本</a>。</p>
+
+    <h2 id="tests">测速资料</h2>
+    <p>本站收录的测速 / 延迟图由站长提供，图中数字逐项转录，并注明时间、工具、节点数与局限。带有其他网站水印的原图不在本站转载，只转录数字。单张图只代表某一时刻、某一地区的结果，不能代表长期稳定性，也不用于跨品牌评分。</p>
+
+    <h2 id="risk">风险记录</h2>
+    <p>风险记录来自资料库的风险研究，每条都有来源链接与证据等级：E1 官方公告原文可访问、E2 他人转述的官方公告、E3 多个相互独立的社区报告、E4 单一社区报告。单一来源的报告只写“有报告称”，不写成停运定论；同名、近似名品牌无法确认是否同一主体时，如实注明。</p>
+
+    <h2 id="review">复核周期</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>资料类型</th><th>建议复核周期</th></tr></thead>
+        <tbody>{review.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p>超过复核周期的资料会标注资料日期，不会被悄悄当作最新资料使用。</p>
+  </div>
+</Wiki>

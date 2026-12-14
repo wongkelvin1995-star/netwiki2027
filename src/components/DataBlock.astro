@@ -1,0 +1,36 @@
+---
+import ClientPanel from './ClientPanel.astro';
+import VersionTable from './VersionTable.astro';
+import CompatSummary from './CompatSummary.astro';
+import SubscriptionPolicy from './SubscriptionPolicy.astro';
+import SpeedtestPanel from './SpeedtestPanel.astro';
+import AiToolsPanel from './AiToolsPanel.astro';
+interface Props { kind: string; clientId?: string; url: string }
+const { kind, clientId, url } = Astro.props;
+const CLASH = ['mihomo', 'clash-verge-rev', 'clash-party', 'flclash', 'clash-original', 'clash-for-windows', 'clash-verge'];
+const APPLE = ['shadowrocket', 'stash', 'surge', 'quantumult-x', 'loon'];
+const focus = url.includes('/v2rayn/') ? 'v2rayn' : url.includes('/shadowrocket/') ? 'shadowrocket' : url.includes('/clash/') ? 'clash' : undefined;
+---
+{kind === 'client-card' && clientId && <ClientPanel id={clientId} />}
+{kind === 'clash-family' && <VersionTable ids={CLASH} caption="Clash 相关项目版本与状态" />}
+{kind === 'clash-download' && <VersionTable ids={CLASH} caption="Clash 相关项目的官方发布渠道" mode="download" />}
+{kind === 'clash-releases' && (
+  <>
+    <VersionTable ids={CLASH} caption="Clash 相关项目版本" />
+    <ClientPanel id="mihomo" recent />
+  </>
+)}
+{kind === 'v2rayn-download' && <VersionTable ids={['v2rayn', 'v2rayng', 'xray-core', 'v2ray-core', 'sing-box']} caption="v2rayN 及相关项目的官方发布渠道" mode="download" />}
+{kind === 'v2rayn-releases' && <ClientPanel id="v2rayn" recent />}
+{kind === 'shadowrocket-download' && <ClientPanel id="shadowrocket" />}
+{kind === 'shadowrocket-releases' && (
+  <>
+    <ClientPanel id="shadowrocket" />
+    <VersionTable ids={APPLE} caption="Apple 平台网络客户端当前版本" />
+  </>
+)}
+{kind === 'apple-clients' && <VersionTable ids={APPLE} caption="Apple 平台网络客户端" />}
+{kind === 'compat-summary' && <CompatSummary focus={focus} />}
+{kind === 'subscription-policy' && <SubscriptionPolicy />}
+{kind === 'speedtests' && <SpeedtestPanel />}
+{kind === 'ai-tools' && <AiToolsPanel page={url === '/ai/compare/' || url === '/ai/status/' ? undefined : url} />}

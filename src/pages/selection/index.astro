@@ -1,0 +1,135 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import { providers, cny, perGB, dataDate } from '../../lib/data';
+import { webPageNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/selection/';
+const title = '机场筛选中心：按预算、流量与设备筛选';
+const h1 = '机场筛选中心：按预算、流量、设备与资料完整度筛选';
+const description = `用资料库 ${providers.length} 家机场的真实字段筛选：入门月付预算、每月流量、支持系统、是否有试用或一次性流量包、资料完整度。筛选只是按字段过滤，不代表推荐或评分。`;
+const rows = [...providers]
+  .sort((a, b) => a.pricing.entryMonthly!.price - b.pricing.entryMonthly!.price || a.name.localeCompare(b.name, 'zh'))
+  .map((p) => {
+    const trialYes = /有\s*¥?\d|单月试用/.test(p.trial ?? '');
+    const once = p.pricing.periods.includes('once');
+    return {
+      p,
+      price: p.pricing.entryMonthly!.price,
+      entryGB: p.pricing.entryMonthly!.trafficGB,
+      maxGB: p.pricing.maxMonthlyTrafficGB ?? 0,
+      pgb: p.pricing.lowestPerGB?.perGB ?? null,
+      platforms: p.platforms ?? [],
+      trialYes,
+      once,
+      unlimitedDevices: /不限/.test(p.devices ?? ''),
+      complete: p.missingFields.length === 0,
+      risk: Array.isArray(p.risk) && p.risk.length > 0,
+    };
+  });
+const nodes = [webPageNode({ url, name: h1, description, modified: SITE.today })];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="筛选工具" crumbs={[{ name: '机场筛选中心', url }]} toc={[{ depth: 2, slug: 'filters', text: '筛选条件' }, { depth: 2, slug: 'results', text: '筛选结果' }, { depth: 2, slug: 'not-filterable', text: '为什么不能按某些条件筛选' }]} published={SITE.launched} modified={SITE.today} nodes={nodes} dataNote={`资料日期 ${dataDate}`}>
+  <p class="lede">这里只按资料库里真实存在的字段过滤，不打分、不排序推荐。资料没有提供的字段（例如某品牌没写设备数）不会被当作“满足条件”，而是被筛掉并在表中显示“未说明”。</p>
+
+  <h2 id="filters" class="section-title">筛选条件</h2>
+  <noscript><div class="notice notice--info">浏览器未启用 JavaScript：下表直接列出全部 {providers.length} 家品牌（按入门月付从低到高），你可以按列自行比较；启用 JavaScript 后会出现筛选与排序控件。</div></noscript>
+  <form class="filter-form" id="sel-form" hidden aria-label="机场筛选条件">
+    <label>入门月付预算
+      <select name="budget"><option value="">不限</option><option value="15">¥15 及以下</option><option value="20">¥20 及以下</option><option value="25">¥25 及以下</option></select>
+    </label>
+    <label>入门套餐每月流量
+      <select name="gb"><option value="">不限</option><option value="100">≥ 100 GB</option><option value="150">≥ 150 GB</option><option value="200">≥ 200 GB</option></select>
+    </label>
+    <label>需要支持的系统
+      <select name="os"><option value="">不限</option><option>Windows</option><option>macOS</option><option>iOS</option><option>Android</option><option>Linux</option><option>路由器</option></select>
+    </label>
+    <label>排序
+      <select name="sort"><option value="price">入门月付从低到高</option><option value="pgb">最低每 GB 从低到高</option><option value="max">最大月流量从高到低</option></select>
+    </label>
+    <fieldset>
+      <legend>其他条件</legend>
+      <label class="check"><input type="checkbox" name="once" value="1" /> 有一次性流量包</label>
+      <label class="check"><input type="checkbox" name="devices" value="1" /> 资料写明不限设备数</label>
+      <label class="check"><input type="checkbox" name="trial" value="1" /> 有试用或试用套餐</label>
+      <label class="check"><input type="checkbox" name="complete" value="1" /> 只看资料完整的品牌</label>
+      <label class="check"><input type="checkbox" name="norisk" value="1" /> 排除有风险记录的品牌</label>
+    </fieldset>
+    <div class="filter-actions"><button type="reset" class="btn btn--ghost">清除条件</button></div>
+    <p class="small muted" id="sel-count" aria-live="polite"></p>
+  </form>
+
+  <h2 id="results" class="section-title">筛选结果</h2>
+  <div class="table-wrap">
+    <table id="sel-table">
+      <caption class="sr-only">机场字段筛选结果</caption>
+      <thead><tr><th>品牌</th><th>入门月付</th><th>最大月流量</th><th>最低每 GB</th><th>支持系统</th><th>设备数</th><th>试用</th><th>流量包</th><th>资料</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr data-price={r.price} data-gb={r.entryGB} data-max={r.maxGB} data-pgb={r.pgb ?? 99} data-os={r.platforms.join('|')} data-once={r.once ? 1 : 0} data-devices={r.unlimitedDevices ? 1 : 0} data-trial={r.trialYes ? 1 : 0} data-complete={r.complete ? 1 : 0} data-risk={r.risk ? 1 : 0}>
+            <td><a href={`/providers/${r.p.slug}/`}>{r.p.name}</a>{r.risk && <span class="badge badge--warn">有风险记录</span>}</td>
+            <td class="num">{cny(r.price)}<br /><span class="small muted">{r.entryGB} GB</span></td>
+            <td class="num">{r.maxGB ? `${r.maxGB} GB` : '未说明'}</td>
+            <td class="num">{perGB(r.pgb)}</td>
+            <td class="small cell-mid">{r.platforms.length ? r.platforms.join(' / ') : '未说明'}</td>
+            <td class="small cell-mid">{r.p.devices ?? '未说明'}</td>
+            <td class="small cell-mid">{r.p.trial ?? '未说明'}</td>
+            <td class="small">{r.once ? '有' : '无'}</td>
+            <td class="small">{r.p.completeness}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted" id="sel-empty" hidden>没有品牌同时满足这些条件。试着放宽预算或流量条件。</p>
+
+  <h2 id="not-filterable" class="section-title">为什么不能按某些条件筛选</h2>
+  <div class="prose">
+    <ul>
+      <li><strong>客户端支持：</strong>{providers.length} 家品牌的资料都写了“支持导入 Clash、Shadowrocket 等兼容客户端”，并且都要求联系客服获取订阅；用它筛选不会排除任何品牌。v2rayN、v2rayNG 与 Clash Verge Rev 在品牌资料中没有提及，2026-12-14 站长告知已联系品牌客服确认可以导入，其他第三方客户端也可以导入（品牌未逐一列名），同样记为“品牌称兼容”；本站不根据协议名称推断，也没有实际验证。详见<a href="/compatibility/">客户端兼容性研究表</a>。</li>
+      <li><strong>线路类型：</strong>所有品牌都自称使用 IEPL / IPLC 专线，这是品牌宣称，本站没有办法逐一核实，因此不作为筛选条件。</li>
+      <li><strong>速度与稳定性：</strong>只有少数品牌有测速记录，而且是单次、单地区的结果，不能用于跨品牌筛选。见<a href="/assessment/">年度评估方法</a>。</li>
+    </ul>
+  </div>
+  <AuthorCard />
+</Wiki>
+
+<script is:inline>
+(function () {
+  var form = document.getElementById('sel-form');
+  var table = document.getElementById('sel-table');
+  if (!form || !table) return;
+  form.hidden = false;
+  var tbody = table.tBodies[0];
+  var rows = Array.prototype.slice.call(tbody.rows);
+  var count = document.getElementById('sel-count');
+  var empty = document.getElementById('sel-empty');
+  function apply() {
+    var f = new FormData(form);
+    var budget = Number(f.get('budget') || 0), gb = Number(f.get('gb') || 0), os = f.get('os') || '', sort = f.get('sort') || 'price';
+    var shown = 0;
+    rows.forEach(function (tr) {
+      var d = tr.dataset, ok = true;
+      if (budget && Number(d.price) > budget) ok = false;
+      if (gb && Number(d.gb) < gb) ok = false;
+      if (os && d.os.split('|').indexOf(os) < 0) ok = false;
+      ['once', 'devices', 'trial', 'complete'].forEach(function (k) { if (f.get(k) && d[k] !== '1') ok = false; });
+      if (f.get('norisk') && d.risk === '1') ok = false;
+      tr.hidden = !ok;
+      if (ok) shown++;
+    });
+    var key = sort === 'pgb' ? 'pgb' : sort === 'max' ? 'max' : 'price';
+    rows.slice().sort(function (a, b) {
+      var x = Number(a.dataset[key]), y = Number(b.dataset[key]);
+      return key === 'max' ? y - x : x - y;
+    }).forEach(function (tr) { tbody.appendChild(tr); });
+    count.textContent = '符合条件：' + shown + ' / ' + rows.length + ' 家';
+    empty.hidden = shown !== 0;
+  }
+  form.addEventListener('change', apply);
+  form.addEventListener('reset', function () { setTimeout(apply, 0); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); apply(); });
+  apply();
+})();
+</script>

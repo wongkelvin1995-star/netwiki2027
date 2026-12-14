@@ -1,0 +1,21 @@
+---
+import { NAV } from '../data/site';
+const current = Astro.url.pathname;
+// 当前页面不在目录中时（如品牌档案、文章详情），展开“最长前缀匹配”的栏目，并标记其所属入口
+const items = NAV.flatMap((g) => g.items.map((i) => ({ g: g.id, href: i.href })));
+const exact = items.find((i) => i.href === current);
+const parent = exact ?? items.filter((i) => i.href !== '/' && current.startsWith(i.href)).sort((a, b) => b.href.length - a.href.length)[0];
+const openId = parent?.g ?? (current === '/' ? 'annual' : null);
+const parentHref = exact ? null : parent?.href;
+---
+<p class="sitenav__title">知识目录</p>
+{NAV.map((g) => (
+  <details open={g.id === openId || undefined}>
+    <summary>{g.label}</summary>
+    <ul>
+      {g.items.map((i) => (
+        <li><a href={i.href} aria-current={i.href === current ? 'page' : i.href === parentHref ? 'location' : undefined}>{i.label}</a></li>
+      ))}
+    </ul>
+  </details>
+))}

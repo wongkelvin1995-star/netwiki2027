@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import Wiki from '../../layouts/Wiki.astro';
+import { providers } from '../../lib/data';
+import { labelMap } from '../../lib/labels';
+import { SITE } from '../../data/site';
+
+const url = '/search/';
+const labels = await labelMap();
+type Item = { t: string; u: string; d: string; g: string };
+const items: Item[] = [];
+const seen = new Set<string>();
+const push = (it: Item) => { if (!seen.has(it.u)) { seen.add(it.u); items.push(it); } };
+for (const e of await getCollection('wiki')) push({ t: e.data.h1, u: e.data.url, d: e.data.description, g: e.data.section });
+for (const a of await getCollection('articles')) push({ t: a.data.h1 ?? a.data.title, u: `/articles/${a.id}/`, d: a.data.description, g: '研究文章' });
+for (const p of providers) push({ t: `${p.name}${p.nameEn ? `（${p.nameEn}）` : ''}品牌资料`, u: `/providers/${p.slug}/`, d: `${p.positioning ?? ''} 入门月付 ¥${p.pricing.entryMonthly?.price}，${p.lineType ?? ''}`.trim(), g: '机场品牌' });
+const STATIC_DESC: Record<string, string> = {
+  '/compatibility/': '各机场 × Clash、v2rayN、Shadowrocket 等客户端的兼容状态与证据来源',
+  '/ranking/': '2027 编辑推荐 TOP 12 与资料对比',
+  '/assessment/': '年度综合评估的 100 分基准与资料状态',
+  '/pricing/': '套餐月均价、每 GB 单价与隐藏条件',
+  '/selection/': '按预算、流量、系统筛选机场',
+  '/releases/': '第三方客户端正式版与预发布版追踪',
+};
+for (const [u, t] of labels) if (!u.startsWith('/providers/') && !seen.has(u) && u !== '/search/') push({ t, u, d: STATIC_DESC[u] ?? '', g: '栏目与说明' });
+const groups = ['客户端百科', '订阅知识', '网络百科', 'AI工具百科', '网络安全', '研究文章', '机场品牌', '栏目与说明'].map((g) => ({ g, list: items.filter((i) => i.g === g) })).filter((x) => x.list.length);
+---
+<Wiki title="站内搜索" description="在 NetWiki 2027 的百科词条、研究文章与机场品牌资料中搜索。搜索在浏览器本地完成，不会把搜索词发送给第三方。" path={url} h1="站内搜索" crumbs={[{ name: '站内搜索', url }]} modified={SITE.today} noindex={true} byline={false}>
+  <form class="filter-form" action="/search/" method="get" role="search" aria-label="站内搜索">
+    <label>搜索关键词<input type="search" name="q" id="q-page" placeholder="例如：Clash 订阅、v2rayN、延迟" autocomplete="off" /></label>
+    <button type="submit" class="btn">搜索</button>
+  </form>
+  <p class="small muted" id="s-count" aria-live="polite">共 {items.length} 个页面。<noscript>浏览器未启用 JavaScript，无法按关键词过滤，下面列出全站页面索引。</noscript></p>
+  <div id="s-results">
+    {groups.map((x) => (
+      <section class="s-group">
+        <h2 class="section-title">{x.g}</h2>
+        <ul class="search-results">
+          {x.list.map((i) => (
+            <li data-s={`${i.t} ${i.d} ${i.u}`.toLowerCase()}><a href={i.u}>{i.t}</a>{i.d && <p class="small muted">{i.d}</p>}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <p id="s-empty" hidden>没有找到匹配的页面。可以换一个更短的关键词，或从<a href="/clients/">客户端百科</a>、<a href="/network/">网络百科</a>开始浏览。</p>
+</Wiki>
+
+<script is:inline>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var q = (params.get('q') || '').trim();
+  var input = document.getElementById('q-page');
+  var top = document.getElementById('q-top');
+  if (input) input.value = q;
+  if (top) top.value = q;
+  var lis = Array.prototype.slice.call(document.querySelectorAll('#s-results li'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.s-group'));
+  var count = document.getElementById('s-count'), empty = document.getElementById('s-empty');
+  function run(v) {
+    var terms = v.toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+    lis.forEach(function (li) {
+      var ok = terms.every(function (t) { return li.dataset.s.indexOf(t) >= 0; });
+      li.hidden = !ok; if (ok) n++;
+    });
+    groups.forEach(function (g) { g.hidden = !g.querySelector('li:not([hidden])'); });
+    count.textContent = terms.length ? '“' + v + '”：找到 ' + n + ' 个页面' : '共 ' + lis.length + ' 个页面';
+    empty.hidden = n !== 0;
+  }
+  if (input) input.addEventListener('input', function () { run(input.value.trim()); });
+  run(q);
+})();
+</script>

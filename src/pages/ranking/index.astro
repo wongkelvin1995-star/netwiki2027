@@ -1,0 +1,61 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Top12Table from '../../components/Top12Table.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import { top12, providers, cny, perGB, dataDate, speedtests } from '../../lib/data';
+import { itemListNode, webPageNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/ranking/';
+const title = '2027机场排行榜：TOP 12编辑推荐与资料对比';
+const h1 = '2026–2027 年度机场排行榜：TOP 12 编辑推荐与可核对资料';
+const description = `NetWiki 2026–2027 年度机场排行榜：TOP 12 编辑推荐顺序、每家品牌可核对的价格、订阅条件、测速记录与资料缺口；编辑推荐不等于测试成绩，研究评分暂无品牌达到完整条件。`;
+const nodes = [
+  webPageNode({ type: 'CollectionPage', url, name: title, description, modified: SITE.today, published: SITE.launched }),
+  itemListNode('2026–2027 年度 TOP 12 编辑推荐', top12.map((t) => ({ name: t.provider.name, url: `/providers/${t.slug}/` }))),
+];
+const notes = top12.map(({ rank, provider: p }) => {
+  const st = speedtests.items.filter((s: any) => s.slug === p.slug);
+  const points: string[] = [];
+  points.push(`入门 ${cny(p.pricing.entryMonthly?.price)}/${p.pricing.entryMonthly?.trafficGB} GB，最低每 GB ${perGB(p.pricing.lowestPerGB?.perGB)}（${p.pricing.lowestPerGB?.plan}·${p.pricing.lowestPerGB?.period}）`);
+  points.push(`节点 ${p.nodeCount ?? '—'} 个，地区：${p.regions.join('、') || '未说明'}（品牌宣称）`);
+  points.push(`第三方订阅：${p.compat.subscriptionPolicy ?? '暂无资料'}`);
+  if (st.length) points.push(`测速整理图 ${st.length} 份：${st.map((s: any) => `${s.timeWindow}${s.summary ? `，平均 ${s.summary.avg} ms，${s.summary.responded}/${s.summary.nodes} 节点有响应` : '，四节点 Cloudflare Speed Test'}`).join('；')}（单次，未复核）`);
+  else if (p.testRecords.length) points.push(`资料库测试记录 ${p.testRecords.length} 条（品牌方提供或资料库登记，未复核）`);
+  else points.push('资料库没有测试记录');
+  const limits = [p.refund ? `退款：${p.refund}` : null, p.trial ? `试用：${p.trial}` : null, p.missingFields.length ? `缺失字段：${p.missingFields.join('、')}` : null].filter(Boolean);
+  return { rank, p, points, limits };
+});
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="年度排行榜" crumbs={[{ name: '年度排行榜', url }]} toc={[{ depth: 2, slug: 'list', text: 'TOP 12 编辑推荐榜' }, { depth: 2, slug: 'notes', text: '逐家资料要点' }, { depth: 2, slug: 'score', text: '研究评分榜' }, { depth: 2, slug: 'how', text: '如何使用这份排行榜' }]} published={SITE.launched} modified={SITE.today} nodes={nodes} dataNote={`资料库日期 ${dataDate}`}>
+  <p class="lede">这份 2027机场排行榜分成两部分：<strong>编辑推荐顺序</strong>由站长指定，用于选购入口；<strong>研究评分</strong>只在七个维度都有可验证资料时才给出，目前没有品牌达到条件。两者分开管理，推荐顺序不会被包装成测试成绩。</p>
+  <Disclosure />
+
+  <h2 id="list" class="section-title">TOP 12 编辑推荐榜</h2>
+  <Top12Table />
+
+  <h2 id="notes" class="section-title">逐家资料要点</h2>
+  <p>下面每一条都能在品牌档案中找到出处。“推荐依据”只说明有哪些资料，不代表这些资料经过本站验证。</p>
+  {notes.map(({ rank, p, points, limits }) => (
+    <section class="card" style="margin-bottom:12px">
+      <h3><span class="rank">{rank}</span> <a href={`/providers/${p.slug}/`}>{p.name}</a> <span class="small muted">资料完整度：{p.completeness}</span></h3>
+      <ul class="small" style="margin:4px 0 0;padding-left:1.2em">{points.map((t) => <li>{t}</li>)}</ul>
+      {limits.length > 0 && <p class="small muted">注意：{limits.join('；')}</p>}
+    </section>
+  ))}
+
+  <h2 id="score" class="section-title">研究评分榜</h2>
+  <div class="notice notice--cyan"><p><strong>暂无评分。</strong>截至 {SITE.today}，{providers.length} 家品牌都缺少“第三方客户端兼容性”的实际验证与“节点稳定性”的长期监测资料，因此本站不生成任何品牌的综合总分。各维度的资料状态见<a href="/assessment/">年度综合评价方法</a>。</p></div>
+
+  <h2 id="how" class="section-title">如何使用这份排行榜</h2>
+  <div class="prose">
+    <ol>
+      <li>先在<a href="/compatibility/">客户端兼容性表</a>确认你常用的客户端是否在品牌资料中被提到；v2rayN 用户要特别注意，资料库中没有品牌提到它。</li>
+      <li>用<a href="/pricing/">机场套餐价格</a>比较月均价与每 GB 单价，再看流量是否每月重置、是否可退款。</li>
+      <li>不确定时先买短周期，自行确认连接与速度；测速截图只能说明一次读数，参见<a href="/network/stable-nodes/">稳定节点</a>。</li>
+      <li>需要按条件筛选（预算、设备、付款周期）时，使用<a href="/selection/">机场筛选中心</a>，筛选结果不受推荐顺序影响。</li>
+    </ol>
+  </div>
+  <AuthorCard />
+</Wiki>

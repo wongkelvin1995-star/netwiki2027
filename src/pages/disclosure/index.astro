@@ -1,0 +1,45 @@
+---
+import Wiki from '../../layouts/Wiki.astro';
+import { providers, editorial, top12 } from '../../lib/data';
+import { webPageNode } from '../../lib/seo';
+import { SITE } from '../../data/site';
+
+const url = '/disclosure/';
+const title = '商业关系披露：推广链接与编辑推荐说明';
+const h1 = '商业关系披露：推广链接、返利与编辑推荐';
+const description = 'NetWiki 2027 的商业关系说明：哪些机场链接带推广参数、可能获得返利，编辑推荐 TOP 12 与资料排序的区别，链接标注方式，以及尚待登记的其他合作关系。';
+const withAff = providers.filter((p) => p.affLink);
+const nodes = [webPageNode({ url, name: h1, description, modified: SITE.today, published: SITE.launched })];
+---
+<Wiki title={title} description={description} path={url} h1={h1} eyebrow="关于本站" crumbs={[{ name: '商业关系披露', url }]} toc={[{ depth: 2, slug: 'summary', text: '一句话说明' }, { depth: 2, slug: 'affiliate', text: '推广链接' }, { depth: 2, slug: 'editorial', text: '编辑推荐与资料排序' }, { depth: 2, slug: 'not', text: '本站不会做的事' }, { depth: 2, slug: 'pending', text: '尚待登记的关系' }]} published={SITE.launched} modified={SITE.today} nodes={nodes}>
+  <div class="prose">
+    <h2 id="summary">一句话说明</h2>
+    <p>{editorial.disclosure}</p>
+
+    <h2 id="affiliate">推广链接</h2>
+    <ul>
+      <li>资料库中有 {withAff.length} 家品牌登记了带推广参数的链接。你通过这些链接注册或购买时，本站可能获得返利；你支付的价格不会因此改变。</li>
+      <li>这些链接在 HTML 中统一标注 <code>rel="sponsored nofollow noopener"</code>，并只出现在品牌档案、编辑推荐与首页推荐模块中。百科词条与研究文章正文不放推广链接。</li>
+      <li>品牌档案中的优惠码同样来自资料库，可能与推广关系相关，使用前请在结算页确认实际折扣。</li>
+    </ul>
+
+    <h2 id="editorial">编辑推荐与资料排序</h2>
+    <p><a href="/ranking/">2027 编辑推荐 TOP 12</a> 的顺序（{top12.map((t) => t.listedAs).join('、')}）由站长指定，属于编辑推荐，不是测试成绩排名。本站把它与资料排序严格分开：</p>
+    <ul>
+      <li>价格、每 GB 单价等资料排序只按数据计算，在页面上注明“数据排序，不是推荐顺序”。</li>
+      <li>年度综合评分只依据可比较的测试资料；目前所有品牌都缺少这类资料，因此一律显示“暂无评分”。见<a href="/assessment/">年度评估方法</a>。</li>
+      <li>推广返利的高低不影响评分，也不影响资料排序。</li>
+    </ul>
+
+    <h2 id="not">本站不会做的事</h2>
+    <ul>
+      <li>不把任何品牌内容称为“无利益关系的独立评测”或“第三方客观推荐”。</li>
+      <li>不以读者或用户的口吻为品牌撰写评价，不编造用户评论。</li>
+      <li>不出售、转售或代购订阅，不提供共享账号或任何人的订阅链接。</li>
+      <li>不收取客户端开发者的费用，也不是任何第三方客户端的官方网站或授权分发方。</li>
+    </ul>
+
+    <h2 id="pending">尚待登记的关系</h2>
+    <p>凯文不是任何收录品牌的站长或运营者，本站没有自有品牌。除推广返利以外，本站与各品牌之间是否存在其他合作形式，仍在逐一登记中；登记完成后会更新本页，并在<a href="/changelog/">更新日志</a>中记录变更日期。</p>
+  </div>
+</Wiki>

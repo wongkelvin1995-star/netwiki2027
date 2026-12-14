@@ -1,0 +1,14 @@
+---
+interface Props { items: { label: string; url?: string }[]; title?: string }
+const { items, title = '参考来源' } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="sources" aria-labelledby="ref-sources">
+    <h2 id="ref-sources" class="section-title">{title}</h2>
+    <ol>
+      {items.map((s) => (
+        <li>{s.url ? <a href={s.url} rel="noopener" target="_blank">{s.label}</a> : s.label}</li>
+      ))}
+    </ol>
+  </section>
+)}

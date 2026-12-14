@@ -1,0 +1,42 @@
+---
+// TOP 12 编辑推荐榜：卡片列表，所有字段在任何宽度下都直接可见（不需要横向滚动）。
+import { top12, cny, perGB, COMPAT_CLIENTS, dataDate } from '../lib/data';
+interface Props { showAff?: boolean }
+const { showAff = true } = Astro.props;
+const rows = top12.map(({ rank, listedAs, provider: p }) => {
+  const cc = p.compat.clients as Record<string, any>;
+  // 品牌称兼容的客户端（品牌资料写明，或站长联系品牌客服确认）
+  const stated = COMPAT_CLIENTS.filter((c) => cc[c.key].status === 'provider-stated').flatMap((c) => (c.key === 'others' ? cc[c.key].clients ?? (cc[c.key].clientsUnnamed ? ['其他客户端'] : []) : [c.label]));
+  const em = p.pricing.entryMonthly;
+  const low = p.pricing.lowestPerGB;
+  const tests = p.speedtestIds.length ? `${p.speedtestIds.length} 份整理图` : p.testRecords.length ? `${p.testRecords.length} 条登记` : '暂无';
+  return { rank, listedAs, p, stated, em, low, tests };
+});
+---
+<ol class="top12" aria-label="2026–2027 年度 TOP 12 编辑推荐榜（编辑推荐顺序，非测试成绩）">
+  {rows.map(({ rank, listedAs, p, stated, em, low, tests }) => (
+    <li class="top12__item">
+      <div class="top12__head">
+        <span class="rank" aria-label={`第 ${rank} 位`}>{rank}</span>
+        {p.logo ? <img class="logo logo--sm" src={p.logo} alt="" width="32" height="32" loading="lazy" decoding="async" /> : <span class="logo logo--sm logo--ph" aria-hidden="true">{p.name.slice(0, 1)}</span>}
+        <div class="top12__name">
+          <a href={`/providers/${p.slug}/`}><strong>{p.name}</strong></a>
+          {listedAs !== p.name && <span class="small muted">榜单写作 {listedAs}</span>}
+        </div>
+        {showAff && <a class="btn top12__cta" href={p.affLink} rel="sponsored nofollow noopener" target="_blank">访问{p.name}官网<span class="top12__aff">（推广链接）</span></a>}
+      </div>
+      <dl class="top12__facts">
+        <div><dt>入门月付</dt><dd>{cny(em?.price)}<span>{em ? `${em.trafficGB} GB${em.trafficUnit === '30days' ? ' / 30 天' : ' / 月'}` : '暂无资料'}</span></dd></div>
+        <div><dt>最低每 GB</dt><dd>{perGB(low?.perGB)}<span>{low ? `${low.plan} · ${low.period}` : '无法折算'}</span></dd></div>
+        <div><dt>节点（品牌宣称）</dt><dd>{p.nodeCount ?? '—'}<span>{p.regions.length ? `${p.regions.length} 个地区` : '地区未说明'}</span></dd></div>
+        <div><dt>测速记录</dt><dd>{tests}<span>单次记录，非长期监测</span></dd></div>
+      </dl>
+      <div class="top12__compat">
+        <span class="badge badge--provider-stated">品牌称兼容</span>
+        <ul class="chips">{stated.map((name) => <li>{name}</li>)}</ul>
+        {p.compat.requestRequired && <span class="badge badge--request-required">订阅需联系客服申请</span>}
+      </div>
+    </li>
+  ))}
+</ol>
+<p class="small muted">价格来自站长资料库 {dataDate}，“最低每 GB”按该品牌最划算的长周期套餐折算，仅作比较参考，实付以官网结算页为准。“品牌称兼容”是品牌的说法（品牌资料，或站长联系品牌客服确认），本站未实际验证；本站不公开订阅链接。“访问官网”为推广链接，本站可能因此获得返利，推荐顺序不受影响。</p>

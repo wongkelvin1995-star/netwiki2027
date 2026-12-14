@@ -1,0 +1,1980 @@
+{
+  "generatedAt": "2026-12-14T10:33:34.431Z",
+  "note": "内容登记：每个 Markdown 词条 / 文章的主关键词、辅助词、篇幅与资料来源数量；articlePlan 记录总指令 40 个选题的发布、合并或暂缓情况。",
+  "entries": [
+    {
+      "url": "/ai/chatgpt/",
+      "file": "src/content/wiki/ai/chatgpt.md",
+      "collection": "wiki",
+      "title": "ChatGPT是什么？OpenAI官方入口、方案与隐私设置",
+      "h1": "ChatGPT 百科：OpenAI 对话助手的入口、模型与数据设置",
+      "keyword": "ChatGPT",
+      "secondary": [
+        "ChatGPT是什么",
+        "ChatGPT官方入口",
+        "ChatGPT隐私设置"
+      ],
+      "section": "AI工具百科",
+      "hanCount": 1375,
+      "faqCount": 1,
+      "sourcesCount": 6,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/ai/claude/",
+      "file": "src/content/wiki/ai/claude-assistant.md",
+      "collection": "wiki",
+      "title": "Claude是什么？Anthropic官方入口、方案与模型",
+      "h1": "Claude 百科：Anthropic AI 助手的入口、方案与隐私选项",
+      "keyword": "Claude",
+      "secondary": [
+        "Claude是什么",
+        "Claude官方入口",
+        "Claude模型"
+      ],
+      "section": "AI工具百科",
+      "hanCount": 1265,
+      "faqCount": 1,
+      "sourcesCount": 7,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/ai/compare/",
+      "file": "src/content/wiki/ai/compare.md",
+      "collection": "wiki",
+      "title": "AI工具比较：六款AI助手的定位与官方资料对照",
+      "h1": "AI工具比较：ChatGPT、Claude、Gemini 等六款工具的定位对照表",
+      "keyword": "AI工具比较",
+      "secondary": [
+        "ChatGPT、Claude与Gemini的功能定位比较",
+        "AI助手定位对照",
+        "AI工具官方资料对照"
+      ],
+      "section": "AI工具百科",
+      "hanCount": 1309,
+      "faqCount": 1,
+      "sourcesCount": 13,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/ai/deepseek/",
+      "file": "src/content/wiki/ai/deepseek.md",
+      "collection": "wiki",
+      "title": "DeepSeek是什么？官方入口、API价格与开放权重",
+      "h1": "DeepSeek 百科：深度求索的对话服务、API 与公开模型权重",
+      "keyword": "DeepSeek",
+      "secondary": [
+        "DeepSeek是什么",
+        "DeepSeek与其他AI工具有哪些实际区别",
+        "DeepSeek开放权重"
+      ],
+      "section": "AI工具百科",
+      "hanCount": 1278,
+      "faqCount": 1,
+      "sourcesCount": 9,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/ai/gemini/",
+      "file": "src/content/wiki/ai/gemini.md",
+      "collection": "wiki",
+      "title": "Gemini是什么？Google AI助手入口、订阅与隐私",
+      "h1": "Gemini 百科：Google AI 助手应用、订阅方案与数据保留",
+      "keyword": "Gemini",
+      "secondary": [
+        "Gemini是什么",
+        "Gemini官方入口",
+        "Google AI订阅"
+      ],
+      "section": "AI工具百科",
+      "hanCount": 1114,
+      "faqCount": 1,
+      "sourcesCount": 6,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/ai/grok/",
+      "file": "src/content/wiki/ai/grok.md",
+      "collection": "wiki",
+      "title": "Grok是什么？官方入口、套餐层级与隐私设置",
+      "h1": "Grok 百科：SpaceXSI 的 AI 助手、套餐层级与数据控制",
+      "keyword": "Grok",
+      "secondary": [
+        "Grok是什么",
+        "Grok官方入口",
+        "Grok隐私设置"
+      ],
+      "section": "AI工具百科",
+      "hanCount": 1145,
+      "faqCount": 0,
+      "sourcesCount": 6,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/ai/network-issues/",
+      "file": "src/content/wiki/ai/network-issues.md",
+      "collection": "wiki",
+      "title": "AI工具网络问题：如何区分服务故障与本地异常",
+      "h1": "AI工具网络问题排查：先分清服务故障、本地网络还是地区限制",
+      "keyword": "AI工具网络问题",
+      "secondary": [
+        "AI工具出现网络异常时如何区分服务故障",
+        "AI工具打不开",
+        "AI工具报错排查"
+      ],
+      "section": "AI工具百科",
+      "hanCount": 1382,
+      "faqCount": 2,
+      "sourcesCount": 6,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/ai/perplexity/",
+      "file": "src/content/wiki/ai/perplexity.md",
+      "collection": "wiki",
+      "title": "Perplexity是什么？AI搜索入口、方案与数据设置",
+      "h1": "Perplexity 百科：带来源引用的 AI 搜索、订阅方案与模型",
+      "keyword": "Perplexity",
+      "secondary": [
+        "Perplexity是什么",
+        "Perplexity Pro",
+        "Perplexity官方入口"
+      ],
+      "section": "AI工具百科",
+      "hanCount": 1078,
+      "faqCount": 0,
+      "sourcesCount": 10,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/ai/status/",
+      "file": "src/content/wiki/ai/status.md",
+      "collection": "wiki",
+      "title": "AI服务状态怎么查？官方状态页读法与地址清单",
+      "h1": "AI服务状态查询：官方状态页的组件、事件记录与订阅方式",
+      "keyword": "AI服务状态",
+      "secondary": [
+        "AI工具的官方服务状态应该如何查询",
+        "官方状态页",
+        "AI故障查询"
+      ],
+      "section": "AI工具百科",
+      "hanCount": 1095,
+      "faqCount": 1,
+      "sourcesCount": 9,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/clash/download/",
+      "file": "src/content/wiki/clients/clash/download.md",
+      "collection": "wiki",
+      "title": "Clash下载：官方发布渠道与安装包识别",
+      "h1": "Clash 家族下载渠道档案：发布页、附件命名与校验",
+      "keyword": "Clash下载",
+      "secondary": [
+        "Clash官方下载渠道",
+        "Clash安装包校验"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1411,
+      "faqCount": 2,
+      "sourcesCount": 10,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/clash/nodes/",
+      "file": "src/content/wiki/clients/clash/nodes.md",
+      "collection": "wiki",
+      "title": "Clash节点是什么：代理、策略组与延迟测试",
+      "h1": "Clash 节点知识：proxies、proxy-groups 与测速数字的含义",
+      "keyword": "Clash节点",
+      "secondary": [
+        "Clash策略组",
+        "Clash节点延迟测试"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1486,
+      "faqCount": 1,
+      "sourcesCount": 12,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/clash/releases/",
+      "file": "src/content/wiki/clients/clash/releases.md",
+      "collection": "wiki",
+      "title": "Clash最新版本怎么看：正式版、预发布与内核",
+      "h1": "Clash 版本记录说明：正式版、Alpha 通道与滚动构建",
+      "keyword": "Clash最新版本",
+      "secondary": [
+        "Clash版本更新",
+        "Clash预发布版"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1626,
+      "faqCount": 1,
+      "sourcesCount": 14,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/clash/subscription/",
+      "file": "src/content/wiki/clients/clash/subscription.md",
+      "collection": "wiki",
+      "title": "Clash订阅链接：配置下发、代理集合与获取方式",
+      "h1": "Clash 订阅兼容性：订阅内容、Provider 机制与品牌政策",
+      "keyword": "Clash订阅链接",
+      "secondary": [
+        "Clash订阅",
+        "Clash代理集合"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1455,
+      "faqCount": 2,
+      "sourcesCount": 8,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/clash/troubleshooting/",
+      "file": "src/content/wiki/clients/clash/troubleshooting.md",
+      "collection": "wiki",
+      "title": "Clash故障排查：订阅、节点、TUN 与 DNS 问题",
+      "h1": "Clash 故障排查思路：按故障类型逐层定位",
+      "keyword": "Clash故障排查",
+      "secondary": [
+        "Clash连不上",
+        "Clash TUN模式问题"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1798,
+      "faqCount": 2,
+      "sourcesCount": 8,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/clash-party/",
+      "file": "src/content/wiki/clients/clash-party.md",
+      "collection": "wiki",
+      "title": "Clash Party：原 Mihomo Party 的桌面客户端",
+      "h1": "Clash Party 档案：改名经过、Electron 架构与内置内核",
+      "keyword": "Clash Party",
+      "secondary": [
+        "Mihomo Party",
+        "Clash Party是什么"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1152,
+      "faqCount": 0,
+      "sourcesCount": 8,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/clash-verge-rev/",
+      "file": "src/content/wiki/clients/clash-verge-rev.md",
+      "collection": "wiki",
+      "title": "Clash Verge Rev：基于 Tauri 的 Mihomo 图形客户端",
+      "h1": "Clash Verge Rev 档案：项目来历、内置内核、平台与发布渠道",
+      "keyword": "Clash Verge Rev",
+      "secondary": [
+        "Clash Verge Rev是什么",
+        "Clash Verge"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1222,
+      "faqCount": 0,
+      "sourcesCount": 9,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/clash/",
+      "file": "src/content/wiki/clients/clash.md",
+      "collection": "wiki",
+      "title": "Clash是什么？内核、配置生态与客户端谱系",
+      "h1": "Clash 百科：从原版内核到 Mihomo 与图形客户端",
+      "keyword": "Clash",
+      "secondary": [
+        "Clash是什么",
+        "Clash客户端"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1945,
+      "faqCount": 4,
+      "sourcesCount": 10,
+      "indexable": true,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/flclash/",
+      "file": "src/content/wiki/clients/flclash.md",
+      "collection": "wiki",
+      "title": "FlClash：基于 Flutter 的多平台 Mihomo 客户端",
+      "h1": "FlClash 档案：仓库迁移、平台覆盖与官方发布渠道",
+      "keyword": "FlClash",
+      "secondary": [
+        "FlClash是什么",
+        "FlClash安卓版"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1092,
+      "faqCount": 0,
+      "sourcesCount": 6,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/hiddify/",
+      "file": "src/content/wiki/clients/hiddify.md",
+      "collection": "wiki",
+      "title": "Hiddify是什么？基于 sing-box 的跨平台代理客户端",
+      "h1": "Hiddify 百科：hiddify-app 的内核、协议、平台与官方发布渠道",
+      "keyword": "Hiddify",
+      "secondary": [
+        "Hiddify是什么",
+        "hiddify-app",
+        "Hiddify客户端"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1158,
+      "faqCount": 0,
+      "sourcesCount": 6,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/loon/",
+      "file": "src/content/wiki/clients/loon.md",
+      "collection": "wiki",
+      "title": "Loon是什么？iOS 网络调试与规则代理工具",
+      "h1": "Loon 百科：Loon Lab 出品的 iOS 网络调试与规则代理工具档案",
+      "keyword": "Loon",
+      "secondary": [
+        "Loon是什么",
+        "Loon客户端",
+        "Loon App"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1345,
+      "faqCount": 0,
+      "sourcesCount": 4,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/mihomo/",
+      "file": "src/content/wiki/clients/mihomo.md",
+      "collection": "wiki",
+      "title": "Mihomo是什么？Clash Meta 内核与原版 Clash 的区别",
+      "h1": "Mihomo 内核百科：Clash、Clash Meta 与 Mihomo 的关系",
+      "keyword": "Mihomo",
+      "secondary": [
+        "Clash Meta",
+        "Mihomo内核"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1432,
+      "faqCount": 0,
+      "sourcesCount": 10,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/nekobox/",
+      "file": "src/content/wiki/clients/nekobox.md",
+      "collection": "wiki",
+      "title": "NekoBox是什么？已归档的 Android sing-box 客户端",
+      "h1": "NekoBox 百科：NekoBoxForAndroid 的归档状态、功能与继续使用的风险",
+      "keyword": "NekoBox",
+      "secondary": [
+        "NekoBox是什么",
+        "NekoBox for Android",
+        "NekoBox归档"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1208,
+      "faqCount": 0,
+      "sourcesCount": 5,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/quantumult-x/",
+      "file": "src/content/wiki/clients/quantumult-x.md",
+      "collection": "wiki",
+      "title": "Quantumult X是什么？iOS 网络工具资料",
+      "h1": "Quantumult X 百科：Cross Utility 出品的 iOS 网络工具档案",
+      "keyword": "Quantumult X",
+      "secondary": [
+        "Quantumult X是什么",
+        "Quantumult X客户端",
+        "Quantumult X配置"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1279,
+      "faqCount": 0,
+      "sourcesCount": 4,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/shadowrocket/download/",
+      "file": "src/content/wiki/clients/shadowrocket/download.md",
+      "collection": "wiki",
+      "title": "Shadowrocket下载：正规渠道、价格与版本核查",
+      "h1": "Shadowrocket 下载渠道百科：App Store 商品页、地区差异与假站识别",
+      "keyword": "Shadowrocket下载",
+      "secondary": [
+        "小火箭下载",
+        "Shadowrocket价格",
+        "Shadowrocket App Store"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1351,
+      "faqCount": 2,
+      "sourcesCount": 6,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/shadowrocket/releases/",
+      "file": "src/content/wiki/clients/shadowrocket/releases.md",
+      "collection": "wiki",
+      "title": "Shadowrocket最新版本怎么查？版本数据来源说明",
+      "h1": "Shadowrocket 版本记录：iTunes Lookup 数据、更新说明与升级前检查",
+      "keyword": "Shadowrocket最新版本",
+      "secondary": [
+        "Shadowrocket更新",
+        "小火箭版本",
+        "Shadowrocket更新说明"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1146,
+      "faqCount": 1,
+      "sourcesCount": 5,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/shadowrocket/subscription/",
+      "file": "src/content/wiki/clients/shadowrocket/subscription.md",
+      "collection": "wiki",
+      "title": "小火箭订阅链接：格式、品牌资料与保管方法",
+      "h1": "小火箭订阅链接百科：Shadowrocket 能读取什么、品牌资料怎么说",
+      "keyword": "小火箭订阅链接",
+      "secondary": [
+        "Shadowrocket订阅",
+        "小火箭订阅格式",
+        "Shadowrocket订阅导入"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1409,
+      "faqCount": 2,
+      "sourcesCount": 3,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/shadowrocket/troubleshooting/",
+      "file": "src/content/wiki/clients/shadowrocket/troubleshooting.md",
+      "collection": "wiki",
+      "title": "Shadowrocket故障排查：订阅、VPN 配置与超时诊断",
+      "h1": "Shadowrocket 故障类型百科：分层定位订阅、隧道、节点与 DNS 问题",
+      "keyword": "Shadowrocket故障排查",
+      "secondary": [
+        "Shadowrocket故障",
+        "小火箭连不上",
+        "Shadowrocket节点超时"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1525,
+      "faqCount": 1,
+      "sourcesCount": 5,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/shadowrocket/",
+      "file": "src/content/wiki/clients/shadowrocket.md",
+      "collection": "wiki",
+      "title": "Shadowrocket是什么？小火箭客户端百科与安全须知",
+      "h1": "Shadowrocket 小火箭百科：iOS 规则代理工具的来源、定位与安全",
+      "keyword": "Shadowrocket",
+      "secondary": [
+        "小火箭",
+        "Shadowrocket是什么",
+        "小火箭客户端"
+      ],
+      "section": "客户端百科",
+      "hanCount": 2101,
+      "faqCount": 4,
+      "sourcesCount": 9,
+      "indexable": true,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/sing-box/",
+      "file": "src/content/wiki/clients/sing-box.md",
+      "collection": "wiki",
+      "title": "sing-box是什么？通用代理平台与官方客户端",
+      "h1": "sing-box 百科：SagerNet 通用代理平台、JSON 配置与官方图形客户端",
+      "keyword": "sing-box",
+      "secondary": [
+        "sing-box是什么",
+        "sing-box内核",
+        "sing-box客户端"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1219,
+      "faqCount": 0,
+      "sourcesCount": 11,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/stash/",
+      "file": "src/content/wiki/clients/stash.md",
+      "collection": "wiki",
+      "title": "Stash是什么？iOS 规则代理客户端资料",
+      "h1": "Stash 百科：App Store 规则代理应用的功能、Clash 配置适配与获取渠道",
+      "keyword": "Stash",
+      "secondary": [
+        "Stash是什么",
+        "Stash Rule Based Proxy",
+        "Stash客户端"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1468,
+      "faqCount": 0,
+      "sourcesCount": 3,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/surge/",
+      "file": "src/content/wiki/clients/surge.md",
+      "collection": "wiki",
+      "title": "Surge是什么？iOS 高级网络工具箱与授权模式",
+      "h1": "Surge 百科：Surge 6 商品页、功能范围与内购授权模式",
+      "keyword": "Surge",
+      "secondary": [
+        "Surge是什么",
+        "Surge 6",
+        "Surge iOS"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1526,
+      "faqCount": 0,
+      "sourcesCount": 5,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/v2rayn/download/",
+      "file": "src/content/wiki/clients/v2rayn/download.md",
+      "collection": "wiki",
+      "title": "v2rayN下载：官方渠道、安装包命名与校验方法",
+      "h1": "v2rayN 下载渠道档案：如何辨认 GitHub Releases 里的官方附件",
+      "keyword": "v2rayN下载",
+      "secondary": [
+        "v2rayN官方下载",
+        "v2rayN安装包",
+        "v2rayN下载地址"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1600,
+      "faqCount": 2,
+      "sourcesCount": 9,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/v2rayn/releases/",
+      "file": "src/content/wiki/clients/v2rayn/releases.md",
+      "collection": "wiki",
+      "title": "v2rayN最新版本：正式版、预发布版与版本兼容性",
+      "h1": "v2rayN 版本记录：区分正式版与预发布版，并在升级前处理兼容性",
+      "keyword": "v2rayN最新版本",
+      "secondary": [
+        "v2rayN版本兼容性",
+        "v2rayN预发布版",
+        "v2rayN不同版本的兼容性"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1721,
+      "faqCount": 1,
+      "sourcesCount": 12,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/v2rayn/subscription/",
+      "file": "src/content/wiki/clients/v2rayn/subscription.md",
+      "collection": "wiki",
+      "title": "v2rayN订阅链接：可识别格式与兼容性判断",
+      "h1": "v2rayN 订阅兼容性：能识别哪些订阅内容，品牌兼容状态从何而来",
+      "keyword": "v2rayN订阅链接",
+      "secondary": [
+        "v2rayN订阅格式",
+        "v2rayN订阅导入",
+        "v2rayN导入Clash订阅"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1757,
+      "faqCount": 3,
+      "sourcesCount": 9,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/v2rayn/troubleshooting/",
+      "file": "src/content/wiki/clients/v2rayn/troubleshooting.md",
+      "collection": "wiki",
+      "title": "v2rayN故障排查：订阅、内核、系统代理与DNS",
+      "h1": "v2rayN 故障排查：按订阅、内核、系统代理、DNS 逐层定位",
+      "keyword": "v2rayN故障排查",
+      "secondary": [
+        "v2rayN连不上",
+        "v2rayN运行core失败",
+        "v2rayN系统代理不生效"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1543,
+      "faqCount": 1,
+      "sourcesCount": 10,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/v2rayn/",
+      "file": "src/content/wiki/clients/v2rayn.md",
+      "collection": "wiki",
+      "title": "v2rayN是什么？桌面客户端、内核与订阅兼容性",
+      "h1": "v2rayN 百科：跨平台桌面图形客户端、内核与发布渠道",
+      "keyword": "v2rayN",
+      "secondary": [
+        "v2rayN是什么",
+        "v2rayN客户端",
+        "v2rayN支持平台"
+      ],
+      "section": "客户端百科",
+      "hanCount": 2166,
+      "faqCount": 4,
+      "sourcesCount": 15,
+      "indexable": true,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/clients/v2rayng/",
+      "file": "src/content/wiki/clients/v2rayng.md",
+      "collection": "wiki",
+      "title": "v2rayNG是什么？Android客户端、内核与发布渠道",
+      "h1": "v2rayNG 百科：2dust 开发的 Android 图形客户端档案",
+      "keyword": "v2rayNG",
+      "secondary": [
+        "v2rayNG是什么",
+        "v2rayNG安卓客户端",
+        "v2rayNG安装包"
+      ],
+      "section": "客户端百科",
+      "hanCount": 1387,
+      "faqCount": 0,
+      "sourcesCount": 10,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/network/bandwidth/",
+      "file": "src/content/wiki/network/bandwidth.md",
+      "collection": "wiki",
+      "title": "带宽是什么？带宽、吞吐量与Mbps换算",
+      "h1": "带宽百科：带宽、吞吐量与延迟的区别及测速结果解读",
+      "keyword": "带宽",
+      "secondary": [
+        "吞吐量",
+        "Mbps",
+        "网速"
+      ],
+      "section": "网络百科",
+      "hanCount": 1329,
+      "faqCount": 0,
+      "sourcesCount": 5,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/network/dedicated-lines/",
+      "file": "src/content/wiki/network/dedicated-lines.md",
+      "collection": "wiki",
+      "title": "专线是什么？IPLC与IEPL线路的基本概念",
+      "h1": "专线百科：IPLC、IEPL、BGP 与中转、直连线路的区别",
+      "keyword": "专线",
+      "secondary": [
+        "IPLC",
+        "IEPL",
+        "IPLC专线",
+        "IEPL专线"
+      ],
+      "section": "网络百科",
+      "hanCount": 1393,
+      "faqCount": 1,
+      "sourcesCount": 6,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/network/dns/",
+      "file": "src/content/wiki/network/dns.md",
+      "collection": "wiki",
+      "title": "DNS是什么？域名解析基础知识",
+      "h1": "DNS 百科：递归解析、权威服务器、TTL 缓存与加密 DNS",
+      "keyword": "DNS",
+      "secondary": [
+        "域名解析",
+        "DNS服务器",
+        "DNS污染",
+        "DNS泄露"
+      ],
+      "section": "网络百科",
+      "hanCount": 1379,
+      "faqCount": 1,
+      "sourcesCount": 7,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/network/https/",
+      "file": "src/content/wiki/network/https.md",
+      "collection": "wiki",
+      "title": "HTTPS是什么？HTTPS与网络代理之间的关系",
+      "h1": "HTTPS 百科：TLS 握手、证书、SNI 与代理的可见范围",
+      "keyword": "HTTPS",
+      "secondary": [
+        "TLS",
+        "SSL证书",
+        "SNI"
+      ],
+      "section": "网络百科",
+      "hanCount": 1338,
+      "faqCount": 0,
+      "sourcesCount": 8,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/network/internet/",
+      "file": "src/content/wiki/network/internet.md",
+      "collection": "wiki",
+      "title": "科学上网是什么意思？网络用语、概念与法律风险",
+      "h1": "科学上网词条：一个中文网络俗语的含义、技术背景与合规边界",
+      "keyword": "科学上网",
+      "secondary": [
+        "科学上网是什么意思",
+        "翻墙"
+      ],
+      "section": "网络百科",
+      "hanCount": 1424,
+      "faqCount": 1,
+      "sourcesCount": 4,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/network/jitter/",
+      "file": "src/content/wiki/network/jitter.md",
+      "collection": "wiki",
+      "title": "抖动是什么？网络抖动对通话与游戏的影响",
+      "h1": "抖动百科：时延变化、RTP 到达间隔抖动与抖动缓冲",
+      "keyword": "抖动",
+      "secondary": [
+        "网络抖动",
+        "jitter",
+        "时延变化"
+      ],
+      "section": "网络百科",
+      "hanCount": 1258,
+      "faqCount": 0,
+      "sourcesCount": 5,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/network/latency/",
+      "file": "src/content/wiki/network/latency.md",
+      "collection": "wiki",
+      "title": "网络延迟是什么？RTT、ping与客户端延迟测试",
+      "h1": "网络延迟百科：往返时延、握手耗时与节点延迟数字的含义",
+      "keyword": "网络延迟",
+      "secondary": [
+        "延迟",
+        "RTT",
+        "ping值"
+      ],
+      "section": "网络百科",
+      "hanCount": 1245,
+      "faqCount": 1,
+      "sourcesCount": 9,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/network/magic/",
+      "file": "src/content/wiki/network/magic.md",
+      "collection": "wiki",
+      "title": "魔法梯子是什么意思？魔法、梯子与机场用语",
+      "h1": "魔法梯子词条：魔法、梯子、机场、节点等中文网络俗语释义",
+      "keyword": "魔法梯子",
+      "secondary": [
+        "魔法上网",
+        "梯子",
+        "机场是什么意思"
+      ],
+      "section": "网络百科",
+      "hanCount": 1418,
+      "faqCount": 1,
+      "sourcesCount": 4,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/network/native-ip/",
+      "file": "src/content/wiki/network/native-ip.md",
+      "collection": "wiki",
+      "title": "原生IP是什么？原生IP与广播IP的区别",
+      "h1": "原生IP百科：IP 登记地、地理定位数据库与服务方的识别方式",
+      "keyword": "原生IP",
+      "secondary": [
+        "广播IP",
+        "IP归属地",
+        "IP地理定位"
+      ],
+      "section": "网络百科",
+      "hanCount": 1279,
+      "faqCount": 1,
+      "sourcesCount": 6,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/network/packet-loss/",
+      "file": "src/content/wiki/network/packet-loss.md",
+      "collection": "wiki",
+      "title": "丢包是什么？丢包原因、测量方法与对应用的影响",
+      "h1": "丢包百科：拥塞、无线干扰与 TCP、UDP 应用的不同表现",
+      "keyword": "丢包",
+      "secondary": [
+        "丢包率",
+        "网络丢包",
+        "数据包丢失"
+      ],
+      "section": "网络百科",
+      "hanCount": 1312,
+      "faqCount": 1,
+      "sourcesCount": 7,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/network/proxy/",
+      "file": "src/content/wiki/network/proxy.md",
+      "collection": "wiki",
+      "title": "代理是什么？代理服务器的原理、类型与VPN区别",
+      "h1": "代理百科：正向代理、HTTP CONNECT、SOCKS5 与 TUN 接管",
+      "keyword": "代理",
+      "secondary": [
+        "代理服务器",
+        "网络代理",
+        "正向代理"
+      ],
+      "section": "网络百科",
+      "hanCount": 1439,
+      "faqCount": 0,
+      "sourcesCount": 7,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/network/residential-ip/",
+      "file": "src/content/wiki/network/residential-ip.md",
+      "collection": "wiki",
+      "title": "住宅IP是什么？住宅IP与机房IP的区别",
+      "h1": "住宅IP百科：家宽地址、机房地址、ASN 分类与住宅代理风险",
+      "keyword": "住宅IP",
+      "secondary": [
+        "机房IP",
+        "家宽IP",
+        "住宅代理"
+      ],
+      "section": "网络百科",
+      "hanCount": 1347,
+      "faqCount": 1,
+      "sourcesCount": 5,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/network/stable-nodes/",
+      "file": "src/content/wiki/network/stable-nodes.md",
+      "collection": "wiki",
+      "title": "稳定节点是什么？衡量指标与单次测速的局限",
+      "h1": "稳定节点百科：可用率、延迟、丢包、抖动与长期测试方法",
+      "keyword": "稳定节点",
+      "secondary": [
+        "节点稳定性",
+        "节点测速",
+        "长期测速"
+      ],
+      "section": "网络百科",
+      "hanCount": 1761,
+      "faqCount": 2,
+      "sourcesCount": 7,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/network/v2ray/",
+      "file": "src/content/wiki/network/v2ray.md",
+      "collection": "wiki",
+      "title": "V2Ray是什么？Project V与v2ray-core概念解析",
+      "h1": "V2Ray 百科：Project V、v2fly 社区仓库与 VMess 协议",
+      "keyword": "V2Ray",
+      "secondary": [
+        "Project V",
+        "v2ray-core",
+        "V2Ray内核"
+      ],
+      "section": "网络百科",
+      "hanCount": 1335,
+      "faqCount": 0,
+      "sourcesCount": 13,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/network/xray/",
+      "file": "src/content/wiki/network/xray.md",
+      "collection": "wiki",
+      "title": "Xray是什么？Xray-core与VLESS、REALITY概念",
+      "h1": "Xray 百科：Project X 的 Xray-core 及 VLESS、XTLS、REALITY",
+      "keyword": "Xray",
+      "secondary": [
+        "Xray-core",
+        "Project X",
+        "Xray内核"
+      ],
+      "section": "网络百科",
+      "hanCount": 1373,
+      "faqCount": 0,
+      "sourcesCount": 13,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/network/yaml/",
+      "file": "src/content/wiki/network/yaml.md",
+      "collection": "wiki",
+      "title": "YAML配置是什么？YAML配置格式的基础知识",
+      "h1": "YAML 配置百科：缩进、映射、列表、锚点与常见报错",
+      "keyword": "YAML配置",
+      "secondary": [
+        "YAML语法",
+        "YAML格式",
+        "YAML缩进"
+      ],
+      "section": "网络百科",
+      "hanCount": 1274,
+      "faqCount": 0,
+      "sourcesCount": 7,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/security/fake-clients/",
+      "file": "src/content/wiki/security/fake-clients.md",
+      "collection": "wiki",
+      "title": "假冒客户端识别：安装包来源、校验与签名",
+      "h1": "假冒客户端防范：把安装包追溯到官方发布页",
+      "keyword": "假冒客户端",
+      "secondary": [
+        "仿冒下载站",
+        "安装包校验",
+        "如何识别来源不明的Clash安装包"
+      ],
+      "section": "网络安全",
+      "hanCount": 1248,
+      "faqCount": 1,
+      "sourcesCount": 8,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/security/free-nodes/",
+      "file": "src/content/wiki/security/free-nodes.md",
+      "collection": "wiki",
+      "title": "免费节点风险：来源不明的出口能看到什么",
+      "h1": "免费节点风险解析：出口可见性、夹带配置与捆绑软件",
+      "keyword": "免费节点风险",
+      "secondary": [
+        "免费节点安全吗",
+        "来源不明的节点",
+        "代理出口可见性"
+      ],
+      "section": "网络安全",
+      "hanCount": 1278,
+      "faqCount": 1,
+      "sourcesCount": 6,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/security/provider-risk/",
+      "file": "src/content/wiki/security/provider-risk.md",
+      "collection": "wiki",
+      "title": "机场品牌风险怎么评估？证据等级与传闻核查",
+      "h1": "机场品牌风险评估：证据等级、官方公告与更正机制",
+      "keyword": "机场品牌风险",
+      "secondary": [
+        "机场停运传闻",
+        "风险证据等级",
+        "机场支付风险"
+      ],
+      "section": "网络安全",
+      "hanCount": 1742,
+      "faqCount": 1,
+      "sourcesCount": 0,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/security/subscription-risk/",
+      "file": "src/content/wiki/security/subscription-risk.md",
+      "collection": "wiki",
+      "title": "订阅泄露风险：倒卖、共享与“免费订阅”钓鱼",
+      "h1": "订阅泄露风险：链接如何被倒卖、共享与钓鱼利用",
+      "keyword": "订阅泄露风险",
+      "secondary": [
+        "订阅链接倒卖",
+        "免费订阅钓鱼",
+        "共享订阅风险"
+      ],
+      "section": "网络安全",
+      "hanCount": 1231,
+      "faqCount": 1,
+      "sourcesCount": 2,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/security/",
+      "file": "src/content/wiki/security.md",
+      "collection": "wiki",
+      "title": "网络账户安全：代理工具使用者的六类风险",
+      "h1": "网络账户安全总览：假冒软件、凭据泄露、支付与传闻",
+      "keyword": "网络账户安全",
+      "secondary": [
+        "代理工具安全",
+        "机场账户安全",
+        "客户端安全风险"
+      ],
+      "section": "网络安全",
+      "hanCount": 1329,
+      "faqCount": 2,
+      "sourcesCount": 4,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/subscription/application/",
+      "file": "src/content/wiki/subscription/application.md",
+      "collection": "wiki",
+      "title": "订阅链接申请：品牌规则、购前确认与套餐差异",
+      "h1": "订阅链接申请指南：三类品牌说法与购买前要问的问题",
+      "keyword": "订阅链接申请",
+      "secondary": [
+        "订阅链接怎么获取",
+        "联系客服获取订阅链接",
+        "机场订阅权限为何存在套餐差异"
+      ],
+      "section": "订阅知识",
+      "hanCount": 1492,
+      "faqCount": 3,
+      "sourcesCount": 1,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/subscription/errors/",
+      "file": "src/content/wiki/subscription/errors.md",
+      "collection": "wiki",
+      "title": "订阅更新失败怎么办？七类原因与排查顺序",
+      "h1": "订阅更新失败排查：从提示信息到七类常见原因",
+      "keyword": "订阅更新失败",
+      "secondary": [
+        "订阅更新不了",
+        "订阅拉取失败",
+        "订阅链接失效"
+      ],
+      "section": "订阅知识",
+      "hanCount": 1672,
+      "faqCount": 2,
+      "sourcesCount": 9,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/subscription/formats/",
+      "file": "src/content/wiki/subscription/formats.md",
+      "collection": "wiki",
+      "title": "订阅格式有哪些？分享链接、YAML 与 JSON 对照",
+      "h1": "订阅格式百科：分享链接列表、Clash YAML、sing-box JSON 与 conf 配置",
+      "keyword": "订阅格式",
+      "secondary": [
+        "分享链接",
+        "Base64订阅",
+        "订阅格式区别"
+      ],
+      "section": "订阅知识",
+      "hanCount": 1161,
+      "faqCount": 1,
+      "sourcesCount": 15,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/subscription/security/",
+      "file": "src/content/wiki/subscription/security.md",
+      "collection": "wiki",
+      "title": "订阅链接安全：把订阅地址当作登录凭据",
+      "h1": "订阅链接安全指南：泄露后果、重置思路与保管习惯",
+      "keyword": "订阅链接安全",
+      "secondary": [
+        "订阅地址泄露怎么办",
+        "重置订阅链接",
+        "保护小火箭相关账户及订阅凭据"
+      ],
+      "section": "订阅知识",
+      "hanCount": 1520,
+      "faqCount": 2,
+      "sourcesCount": 3,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/subscription/",
+      "file": "src/content/wiki/subscription.md",
+      "collection": "wiki",
+      "title": "第三方导入链接是什么？机场订阅链接原理与获取政策",
+      "h1": "第三方导入链接百科：订阅的拉取机制、品牌政策与兼容状态",
+      "keyword": "第三方导入链接",
+      "secondary": [
+        "机场订阅链接",
+        "第三方订阅",
+        "订阅链接是什么"
+      ],
+      "section": "订阅知识",
+      "hanCount": 2254,
+      "faqCount": 4,
+      "sourcesCount": 7,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/articles/2026-client-compatibility-review/",
+      "file": "src/content/articles/2026-client-compatibility-review.md",
+      "collection": "articles",
+      "title": "2026机场客户端兼容性年度总结：34家品牌资料复盘",
+      "h1": "2026年度机场客户端兼容性研究总结：说明一致、验证为零",
+      "keyword": "2026机场客户端兼容性",
+      "secondary": [
+        "机场客户端兼容性年度总结",
+        "机场第三方客户端支持情况",
+        "第三方订阅获取政策"
+      ],
+      "section": "年度机场研究",
+      "hanCount": 1506,
+      "faqCount": 0,
+      "sourcesCount": 5,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/articles/2027-client-checklist/",
+      "file": "src/content/articles/2027-client-checklist.md",
+      "collection": "articles",
+      "title": "2027年选机场看哪些第三方客户端条件？8项核对清单",
+      "h1": "2027年选机场要看哪些第三方客户端条件：一份8项核对清单",
+      "keyword": "2027机场客户端条件",
+      "secondary": [
+        "选机场客户端条件",
+        "第三方客户端核对清单",
+        "第三方订阅获取方式"
+      ],
+      "section": "年度机场研究",
+      "hanCount": 1421,
+      "faqCount": 0,
+      "sourcesCount": 5,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/articles/ai-privacy/",
+      "file": "src/content/articles/ai-privacy.md",
+      "collection": "articles",
+      "title": "AI工具隐私风险：四份官方隐私文件里的对话数据去向",
+      "h1": "使用 AI 工具时需要关注哪些隐私风险：OpenAI、Anthropic、Google、DeepSeek 官方文件对照",
+      "keyword": "AI工具隐私风险",
+      "secondary": [
+        "AI聊天记录会被用来训练吗",
+        "AI对话数据保存多久",
+        "关闭模型训练设置"
+      ],
+      "section": "AI 工具",
+      "hanCount": 1868,
+      "faqCount": 0,
+      "sourcesCount": 4,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/articles/apple-network-clients/",
+      "file": "src/content/articles/apple-network-clients.md",
+      "collection": "articles",
+      "title": "苹果网络客户端类型：规则代理与网络调试工具怎么区分",
+      "h1": "Apple 设备上的网络客户端有哪些类型：五款 App Store 应用的定位对比",
+      "keyword": "苹果网络客户端类型",
+      "secondary": [
+        "iOS代理客户端有哪些",
+        "iPhone网络工具分类",
+        "NetworkExtension框架"
+      ],
+      "section": "Shadowrocket 知识",
+      "hanCount": 1448,
+      "faqCount": 0,
+      "sourcesCount": 7,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/articles/client-count-myth/",
+      "file": "src/content/articles/client-count-myth.md",
+      "collection": "articles",
+      "title": "机场支持的客户端多，就代表服务能力强吗？",
+      "h1": "支持的客户端多，就代表机场服务能力强吗？用34家资料检验",
+      "keyword": "机场客户端支持数量",
+      "secondary": [
+        "客户端支持数量",
+        "机场服务能力判断",
+        "第三方客户端支持说明"
+      ],
+      "section": "年度机场研究",
+      "hanCount": 1229,
+      "faqCount": 0,
+      "sourcesCount": 7,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/articles/client-is-not-service/",
+      "file": "src/content/articles/client-is-not-service.md",
+      "collection": "articles",
+      "title": "客户端和机场服务的区别：为什么装好App还连不上",
+      "h1": "为什么客户端安装成功不代表已经有网络服务",
+      "keyword": "客户端和机场服务的区别",
+      "secondary": [
+        "小火箭装好了为什么不能用",
+        "客户端自带节点吗",
+        "官方客户端和第三方客户端"
+      ],
+      "section": "Shadowrocket 知识",
+      "hanCount": 1500,
+      "faqCount": 0,
+      "sourcesCount": 4,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/articles/gui-client-vs-core/",
+      "file": "src/content/articles/gui-client-vs-core.md",
+      "collection": "articles",
+      "title": "客户端和内核有什么区别？以Clash与v2rayN为例",
+      "h1": "图形客户端与网络内核有什么区别：以 Clash 系客户端和 v2rayN 为例",
+      "keyword": "客户端和内核的区别",
+      "secondary": [
+        "图形客户端与内核",
+        "代理内核是什么",
+        "Clash内核与客户端"
+      ],
+      "section": "Clash 知识",
+      "hanCount": 1287,
+      "faqCount": 0,
+      "sourcesCount": 7,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/articles/ip-types-compared/",
+      "file": "src/content/articles/ip-types-compared.md",
+      "collection": "articles",
+      "title": "原生IP住宅IP机房IP区别：三种说法各看什么",
+      "h1": "原生 IP、住宅 IP 与机房 IP 的区别：判断依据与品牌说法的边界",
+      "keyword": "原生IP住宅IP机房IP区别",
+      "secondary": [
+        "机房IP是什么",
+        "家宽IP和机房IP",
+        "IP类型怎么判断"
+      ],
+      "section": "网络技术",
+      "hanCount": 1558,
+      "faqCount": 0,
+      "sourcesCount": 2,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/articles/latency-loss-jitter/",
+      "file": "src/content/articles/latency-loss-jitter.md",
+      "collection": "articles",
+      "title": "延迟丢包抖动区别：三个网络指标各自说明什么",
+      "h1": "网络延迟、丢包与抖动的区别：定义、关系与读数误区",
+      "keyword": "延迟丢包抖动区别",
+      "secondary": [
+        "延迟和抖动的关系",
+        "丢包率怎么理解",
+        "时延变化IPDV"
+      ],
+      "section": "网络技术",
+      "hanCount": 1528,
+      "faqCount": 0,
+      "sourcesCount": 5,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/articles/official-vs-third-party-client/",
+      "file": "src/content/articles/official-vs-third-party-client.md",
+      "collection": "articles",
+      "title": "机场专属客户端和第三方客户端有什么区别？",
+      "h1": "品牌专属客户端与第三方客户端的区别：谁控制软件，谁控制配置",
+      "keyword": "机场专属客户端和第三方客户端区别",
+      "secondary": [
+        "机场官方客户端",
+        "品牌专属客户端",
+        "第三方客户端优缺点"
+      ],
+      "section": "年度机场研究",
+      "hanCount": 1456,
+      "faqCount": 0,
+      "sourcesCount": 7,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/articles/real-cost/",
+      "file": "src/content/articles/real-cost.md",
+      "collection": "articles",
+      "title": "机场套餐真实成本怎么算？折合月价、每GB与重置规则",
+      "h1": "机场套餐的真实使用成本怎么算：用资料库价格算清长周期、流量与重置",
+      "keyword": "机场套餐真实成本",
+      "secondary": [
+        "机场套餐折合月价",
+        "机场流量每GB成本",
+        "流量不结转"
+      ],
+      "section": "年度机场研究",
+      "hanCount": 1404,
+      "faqCount": 0,
+      "sourcesCount": 1,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/articles/shadowrocket-vs-clash/",
+      "file": "src/content/articles/shadowrocket-vs-clash.md",
+      "collection": "articles",
+      "title": "Shadowrocket和Clash区别：一款App与一个客户端家族",
+      "h1": "Shadowrocket 与 Clash 类客户端的区别：分发、平台、配置与维护",
+      "keyword": "Shadowrocket和Clash区别",
+      "secondary": [
+        "小火箭和Clash有什么不同",
+        "Clash类客户端",
+        "iPhone上的Clash配置"
+      ],
+      "section": "Shadowrocket 知识",
+      "hanCount": 1396,
+      "faqCount": 0,
+      "sourcesCount": 6,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/articles/single-test-vs-stability/",
+      "file": "src/content/articles/single-test-vs-stability.md",
+      "collection": "articles",
+      "title": "单次测速和网络稳定性有什么区别？6份记录案例",
+      "h1": "单次测速成绩与网络稳定性的区别：拆解资料库的6份测速记录",
+      "keyword": "单次测速和网络稳定性区别",
+      "secondary": [
+        "单次测速",
+        "测速截图怎么看",
+        "节点延迟整理图"
+      ],
+      "section": "年度机场研究",
+      "hanCount": 1518,
+      "faqCount": 0,
+      "sourcesCount": 3,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "builtInDist": true
+    },
+    {
+      "url": "/articles/v2ray-vs-xray/",
+      "file": "src/content/articles/v2ray-vs-xray.md",
+      "collection": "articles",
+      "title": "V2Ray和Xray区别：同源内核为何分化，对客户端有何影响",
+      "h1": "V2Ray 与 Xray 的区别：同一祖先、两个独立演进的内核项目",
+      "keyword": "V2Ray和Xray区别",
+      "secondary": [
+        "Xray与V2Ray的关系",
+        "v2fly和Xray",
+        "Xray是不是V2Ray新版"
+      ],
+      "section": "v2rayN 知识",
+      "hanCount": 1545,
+      "faqCount": 0,
+      "sourcesCount": 7,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/articles/v2rayn-vs-v2rayng/",
+      "file": "src/content/articles/v2rayn-vs-v2rayng.md",
+      "collection": "articles",
+      "title": "v2rayN和v2rayNG有什么区别？平台、内核与发布方式",
+      "h1": "v2rayN 与 v2rayNG 有哪些不同：同一开发者的电脑版与安卓版对照",
+      "keyword": "v2rayN和v2rayNG区别",
+      "secondary": [
+        "v2rayN与v2rayNG对比",
+        "v2rayNG和v2rayN是同一个软件吗",
+        "2dust客户端"
+      ],
+      "section": "v2rayN 知识",
+      "hanCount": 1393,
+      "faqCount": 0,
+      "sourcesCount": 7,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    },
+    {
+      "url": "/articles/why-verify-compatibility/",
+      "file": "src/content/articles/why-verify-compatibility.md",
+      "collection": "articles",
+      "title": "订阅兼容性核查：品牌写“支持导入”为何还要实际确认",
+      "h1": "订阅兼容性核查：从 34 家品牌资料看“品牌说明”与“已验证”的距离",
+      "keyword": "订阅兼容性核查",
+      "secondary": [
+        "品牌兼容性说明",
+        "v2rayN能不能导入机场订阅",
+        "兼容性状态分级"
+      ],
+      "section": "v2rayN 知识",
+      "hanCount": 1602,
+      "faqCount": 0,
+      "sourcesCount": 5,
+      "indexable": false,
+      "published": "2026-12-12",
+      "updated": "2026-12-14",
+      "builtInDist": true
+    }
+  ],
+  "articlePlan": [
+    {
+      "n": 1,
+      "group": "A",
+      "topic": "2026年度机场客户端兼容性研究总结",
+      "status": "published",
+      "url": "/articles/2026-client-compatibility-review/",
+      "exists": true
+    },
+    {
+      "n": 2,
+      "group": "A",
+      "topic": "2027年机场选购需要关注哪些第三方客户端条件？",
+      "status": "published",
+      "url": "/articles/2027-client-checklist/",
+      "exists": true
+    },
+    {
+      "n": 3,
+      "group": "A",
+      "topic": "年度机场综合评分应该如何计算？",
+      "status": "merged",
+      "url": "/assessment/",
+      "exists": true
+    },
+    {
+      "n": 4,
+      "group": "A",
+      "topic": "机场客户端支持数量能否代表服务能力？",
+      "status": "published",
+      "url": "/articles/client-count-myth/",
+      "exists": true
+    },
+    {
+      "n": 5,
+      "group": "A",
+      "topic": "品牌专属客户端与第三方客户端有哪些区别？",
+      "status": "published",
+      "url": "/articles/official-vs-third-party-client/",
+      "exists": true
+    },
+    {
+      "n": 6,
+      "group": "A",
+      "topic": "机场订阅权限为何存在套餐差异？",
+      "status": "merged",
+      "url": "/subscription/application/",
+      "exists": true
+    },
+    {
+      "n": 7,
+      "group": "A",
+      "topic": "如何理解机场套餐的真实使用成本？",
+      "status": "published",
+      "url": "/articles/real-cost/",
+      "exists": true
+    },
+    {
+      "n": 8,
+      "group": "A",
+      "topic": "网络稳定性与单次测速成绩之间的区别",
+      "status": "published",
+      "url": "/articles/single-test-vs-stability/",
+      "exists": true
+    },
+    {
+      "n": 9,
+      "group": "B",
+      "topic": "Clash、Clash Meta与Mihomo之间的区别",
+      "status": "merged",
+      "url": "/clients/mihomo/",
+      "exists": true
+    },
+    {
+      "n": 10,
+      "group": "B",
+      "topic": "Clash Verge Rev的软件架构与功能研究",
+      "status": "merged",
+      "url": "/clients/clash-verge-rev/",
+      "exists": true
+    },
+    {
+      "n": 11,
+      "group": "B",
+      "topic": "Clash客户端与网络核心有什么区别？",
+      "status": "published",
+      "url": "/articles/gui-client-vs-core/",
+      "exists": true
+    },
+    {
+      "n": 12,
+      "group": "B",
+      "topic": "Clash节点与订阅配置是什么关系？",
+      "status": "merged",
+      "url": "/clients/clash/nodes/",
+      "exists": true
+    },
+    {
+      "n": 13,
+      "group": "B",
+      "topic": "YAML配置格式的基础知识",
+      "status": "merged",
+      "url": "/network/yaml/",
+      "exists": true
+    },
+    {
+      "n": 14,
+      "group": "B",
+      "topic": "Clash软件版本更新需要注意哪些问题？",
+      "status": "merged",
+      "url": "/clients/clash/releases/",
+      "exists": true
+    },
+    {
+      "n": 15,
+      "group": "B",
+      "topic": "如何识别来源不明的Clash安装包？",
+      "status": "merged",
+      "url": "/security/fake-clients/",
+      "exists": true
+    },
+    {
+      "n": 16,
+      "group": "B",
+      "topic": "Clash客户端常见故障类型与安全知识",
+      "status": "merged",
+      "url": "/clients/clash/troubleshooting/",
+      "exists": true
+    },
+    {
+      "n": 17,
+      "group": "C",
+      "topic": "v2rayN是什么？客户端与底层核心的区别",
+      "status": "merged",
+      "url": "/clients/v2rayn/",
+      "exists": true
+    },
+    {
+      "n": 18,
+      "group": "C",
+      "topic": "v2rayN与v2rayNG有哪些不同？",
+      "status": "published",
+      "url": "/articles/v2rayn-vs-v2rayng/",
+      "exists": true
+    },
+    {
+      "n": 19,
+      "group": "C",
+      "topic": "V2Ray与Xray基本概念研究",
+      "status": "published",
+      "url": "/articles/v2ray-vs-xray/",
+      "exists": true
+    },
+    {
+      "n": 20,
+      "group": "C",
+      "topic": "v2rayN不同软件版本的兼容性知识",
+      "status": "merged",
+      "url": "/clients/v2rayn/releases/",
+      "exists": true
+    },
+    {
+      "n": 21,
+      "group": "C",
+      "topic": "v2rayN支持的平台及设备条件",
+      "status": "merged",
+      "url": "/clients/v2rayn/",
+      "exists": true
+    },
+    {
+      "n": 22,
+      "group": "C",
+      "topic": "第三方订阅兼容性为什么需要实际核查？",
+      "status": "published",
+      "url": "/articles/why-verify-compatibility/",
+      "exists": true
+    },
+    {
+      "n": 23,
+      "group": "D",
+      "topic": "Shadowrocket小火箭的功能与软件定位",
+      "status": "merged",
+      "url": "/clients/shadowrocket/",
+      "exists": true
+    },
+    {
+      "n": 24,
+      "group": "D",
+      "topic": "Shadowrocket与Clash类客户端的区别",
+      "status": "published",
+      "url": "/articles/shadowrocket-vs-clash/",
+      "exists": true
+    },
+    {
+      "n": 25,
+      "group": "D",
+      "topic": "Apple设备网络客户端有哪些不同类型？",
+      "status": "published",
+      "url": "/articles/apple-network-clients/",
+      "exists": true
+    },
+    {
+      "n": 26,
+      "group": "D",
+      "topic": "Shadowrocket软件价格与版本资料如何核查？",
+      "status": "merged",
+      "url": "/clients/shadowrocket/download/",
+      "exists": true
+    },
+    {
+      "n": 27,
+      "group": "D",
+      "topic": "为什么客户端安装成功不代表已有网络服务？",
+      "status": "published",
+      "url": "/articles/client-is-not-service/",
+      "exists": true
+    },
+    {
+      "n": 28,
+      "group": "D",
+      "topic": "如何保护小火箭相关账户及订阅凭据？",
+      "status": "merged",
+      "url": "/subscription/security/",
+      "exists": true
+    },
+    {
+      "n": 29,
+      "group": "E",
+      "topic": "DNS是什么？域名解析基础知识",
+      "status": "merged",
+      "url": "/network/dns/",
+      "exists": true
+    },
+    {
+      "n": 30,
+      "group": "E",
+      "topic": "网络延迟、丢包与抖动的区别",
+      "status": "published",
+      "url": "/articles/latency-loss-jitter/",
+      "exists": true
+    },
+    {
+      "n": 31,
+      "group": "E",
+      "topic": "IPLC与IEPL线路的基本概念",
+      "status": "merged",
+      "url": "/network/dedicated-lines/",
+      "exists": true
+    },
+    {
+      "n": 32,
+      "group": "E",
+      "topic": "原生IP、住宅IP与机房IP的区别",
+      "status": "published",
+      "url": "/articles/ip-types-compared/",
+      "exists": true
+    },
+    {
+      "n": 33,
+      "group": "E",
+      "topic": "HTTPS与网络代理之间的关系",
+      "status": "merged",
+      "url": "/network/https/",
+      "exists": true
+    },
+    {
+      "n": 34,
+      "group": "E",
+      "topic": "为什么单次测速不能证明长期网络稳定性？",
+      "status": "merged",
+      "url": "/articles/single-test-vs-stability/",
+      "mergedWith": 8,
+      "exists": true
+    },
+    {
+      "n": 35,
+      "group": "F",
+      "topic": "ChatGPT、Claude与Gemini的功能定位比较",
+      "status": "merged",
+      "url": "/ai/compare/",
+      "exists": true
+    },
+    {
+      "n": 36,
+      "group": "F",
+      "topic": "DeepSeek与其他AI工具有哪些实际区别？",
+      "status": "merged",
+      "url": "/ai/deepseek/",
+      "exists": true
+    },
+    {
+      "n": 37,
+      "group": "F",
+      "topic": "AI工具出现网络异常时如何区分服务故障？",
+      "status": "merged",
+      "url": "/ai/network-issues/",
+      "exists": true
+    },
+    {
+      "n": 38,
+      "group": "F",
+      "topic": "AI工具的官方服务状态应该如何查询？",
+      "status": "merged",
+      "url": "/ai/status/",
+      "exists": true
+    },
+    {
+      "n": 39,
+      "group": "F",
+      "topic": "使用AI工具时需要关注哪些隐私风险？",
+      "status": "published",
+      "url": "/articles/ai-privacy/",
+      "exists": true
+    },
+    {
+      "n": 40,
+      "group": "F",
+      "topic": "2027年度AI工具与网络技术观察计划",
+      "status": "deferred",
+      "url": null,
+      "reason": "2027 年尚无观察资料；为避免空泛的计划文章，待 2027 年有真实观察记录后再写。",
+      "exists": false
+    }
+  ]
+}

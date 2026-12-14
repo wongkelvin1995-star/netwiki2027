@@ -1,0 +1,23 @@
+---
+import { getClient, ymd, clientsCheckedAt } from '../lib/data';
+interface Props { toc: { depth: number; slug: string; text: string }[] }
+const { toc } = Astro.props;
+const watch = ['clash-verge-rev', 'mihomo', 'v2rayn', 'shadowrocket', 'sing-box'].map((id) => getClient(id)).filter(Boolean);
+---
+{toc.length > 0 && (
+  <div class="rail__box">
+    <p class="rail__title">本页目录</p>
+    <ol class="toc">
+      {toc.map((t) => <li class={`toc--${t.depth}`}><a href={`#${t.slug}`}>{t.text}</a></li>)}
+    </ol>
+  </div>
+)}
+<div class="rail__box">
+  <p class="rail__title">正式版速览</p>
+  <ul class="mini-rel">
+    {watch.map((c) => (
+      <li><a href={c!.page}>{c!.name}</a><code>{c!.stableVersion ?? '—'}</code></li>
+    ))}
+  </ul>
+  <p class="small muted" style="margin:8px 0 0">来源：GitHub Releases / App Store，核对于 {ymd(clientsCheckedAt)}。<a href="/releases/">全部版本资讯</a></p>
+</div>
