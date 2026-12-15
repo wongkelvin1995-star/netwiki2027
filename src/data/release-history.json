@@ -186,6 +186,56 @@
       "detectedAt": "2026-12-12T12:10:48.444Z",
       "url": "https://github.com/MatsuriDayo/NekoBoxForAndroid/releases/tag/1.4.2",
       "note": "首次登记的基线记录；仓库已归档，这是最后一个正式版"
+    },
+    {
+      "clientId": "v2rayn",
+      "name": "v2rayN",
+      "channel": "prerelease",
+      "from": "8.0.4",
+      "to": "8.0.5",
+      "publishedAt": "2026-12-13T06:33:16Z",
+      "url": "https://github.com/2dust/v2rayN/releases/tag/8.0.5",
+      "detectedAt": "2026-12-15T20:25:33.728Z"
+    },
+    {
+      "clientId": "v2rayng",
+      "name": "v2rayNG",
+      "channel": "prerelease",
+      "from": "2.4.5",
+      "to": "2.4.6",
+      "publishedAt": "2026-12-13T07:33:26Z",
+      "url": "https://github.com/2dust/v2rayNG/releases/tag/2.4.6",
+      "detectedAt": "2026-12-15T20:25:33.728Z"
+    },
+    {
+      "clientId": "clash-verge-rev",
+      "name": "Clash Verge Rev",
+      "channel": "stable",
+      "from": "v2.5.10",
+      "to": "v2.6.0",
+      "publishedAt": "2026-12-15T10:03:04Z",
+      "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0",
+      "detectedAt": "2026-12-15T20:25:33.728Z"
+    },
+    {
+      "clientId": "flclash",
+      "name": "FlClash",
+      "channel": "stable",
+      "from": "v0.9.5",
+      "to": "v0.9.6",
+      "publishedAt": "2026-12-15T10:39:25Z",
+      "url": "https://github.com/concord-net/FlClash/releases/tag/v0.9.6",
+      "detectedAt": "2026-12-15T20:25:33.728Z"
+    },
+    {
+      "clientId": "hiddify",
+      "name": "Hiddify",
+      "channel": "prerelease",
+      "from": "v6.0.0",
+      "to": "draft",
+      "publishedAt": "2026-12-15T17:14:24Z",
+      "url": "https://github.com/hiddify/hiddify-app/releases/tag/draft",
+      "detectedAt": "2026-12-15T20:25:33.728Z"
     }
   ]
 }

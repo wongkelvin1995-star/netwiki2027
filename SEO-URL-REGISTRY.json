@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T10:33:34.421Z",
+  "generatedAt": "2026-12-15T20:25:54.255Z",
   "note": "由 scripts/postbuild.mjs 根据 dist 实际页面生成。inSitemap = 可索引且 canonical 指向自身。",
   "total": 138,
   "indexable": 52,
@@ -26,7 +26,7 @@
       "anchorKeywords": [
         "2027机场推荐"
       ],
-      "mainHanCount": 7488
+      "mainHanCount": 7485
     },
     {
       "url": "/about/",
@@ -726,7 +726,7 @@
       "anchorKeywords": [
         "第三方客户端资料库"
       ],
-      "mainHanCount": 1513
+      "mainHanCount": 1510
     },
     {
       "url": "/clients/clash-party/",
@@ -795,7 +795,7 @@
       "anchorKeywords": [
         "Clash百科"
       ],
-      "mainHanCount": 2680
+      "mainHanCount": 2677
     },
     {
       "url": "/clients/clash/download/",
@@ -864,7 +864,7 @@
       "anchorKeywords": [
         "Clash版本记录"
       ],
-      "mainHanCount": 2378
+      "mainHanCount": 2375
     },
     {
       "url": "/clients/clash/subscription/",
@@ -933,7 +933,7 @@
       "anchorKeywords": [
         "FlClash"
       ],
-      "mainHanCount": 1470
+      "mainHanCount": 1477
     },
     {
       "url": "/clients/hiddify/",
@@ -956,7 +956,7 @@
       "anchorKeywords": [
         "Hiddify"
       ],
-      "mainHanCount": 1551
+      "mainHanCount": 1548
     },
     {
       "url": "/clients/loon/",
@@ -2658,7 +2658,7 @@
       "anchorKeywords": [
         "客户端更新资讯"
       ],
-      "mainHanCount": 887
+      "mainHanCount": 830
     },
     {
       "url": "/releases/archive/",
@@ -2680,7 +2680,7 @@
       "anchorKeywords": [
         "客户端版本归档"
       ],
-      "mainHanCount": 265
+      "mainHanCount": 300
     },
     {
       "url": "/search/",
