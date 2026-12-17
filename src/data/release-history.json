@@ -236,6 +236,16 @@
       "publishedAt": "2026-12-15T17:14:24Z",
       "url": "https://github.com/hiddify/hiddify-app/releases/tag/draft",
       "detectedAt": "2026-12-15T20:25:33.728Z"
+    },
+    {
+      "clientId": "surge",
+      "name": "Surge",
+      "channel": "stable",
+      "from": "6.0.1",
+      "to": "6.1.0",
+      "publishedAt": "2026-12-15T23:49:28Z",
+      "url": "https://apps.apple.com/us/app/surge-6/id1442620678",
+      "detectedAt": "2026-12-17T07:22:55.011Z"
     }
   ]
 }
