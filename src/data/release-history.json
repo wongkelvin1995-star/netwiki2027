@@ -246,6 +246,26 @@
       "publishedAt": "2026-12-15T23:49:28Z",
       "url": "https://apps.apple.com/us/app/surge-6/id1442620678",
       "detectedAt": "2026-12-17T07:22:55.011Z"
+    },
+    {
+      "clientId": "v2rayn",
+      "name": "v2rayN",
+      "channel": "prerelease",
+      "from": "8.0.5",
+      "to": "8.0.6",
+      "publishedAt": "2026-12-17T11:08:24Z",
+      "url": "https://github.com/2dust/v2rayN/releases/tag/8.0.6",
+      "detectedAt": "2026-12-18T06:44:39.767Z"
+    },
+    {
+      "clientId": "flclash",
+      "name": "FlClash",
+      "channel": "prerelease",
+      "from": null,
+      "to": "v0.9.7-pre.1+1",
+      "publishedAt": "2026-12-17T13:27:20Z",
+      "url": "https://github.com/concord-net/FlClash/releases/tag/v0.9.7-pre.1%2B1",
+      "detectedAt": "2026-12-18T06:44:39.767Z"
     }
   ]
 }

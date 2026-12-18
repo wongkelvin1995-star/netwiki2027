@@ -1,6 +1,6 @@
 {
   "note": "由 scripts/check-client-sources.mjs 自动生成。数据来自 GitHub Releases API 与 Apple iTunes Lookup API；读取失败的条目保留上一次成功记录（sourceStatus=error-kept-last）。请勿手工改动版本字段。",
-  "generatedAt": "2026-12-17T07:22:55.011Z",
+  "generatedAt": "2026-12-18T06:44:39.767Z",
   "clients": [
     {
       "clientId": "v2rayn",
@@ -18,15 +18,15 @@
       "license": "GPL-3.0",
       "licenseBasis": "GitHub 仓库元数据（默认分支）",
       "archived": false,
-      "pushedAt": "2026-12-17T01:53:49Z",
+      "pushedAt": "2026-12-17T18:45:05Z",
       "releasesUrl": "https://github.com/2dust/v2rayN/releases",
       "stableVersion": "7.25.6",
       "stableName": null,
       "publishedAt": "2026-10-11T05:59:58Z",
       "stableUrl": "https://github.com/2dust/v2rayN/releases/tag/7.25.6",
-      "prereleaseVersion": "8.0.5",
-      "prereleasePublishedAt": "2026-12-13T06:33:16Z",
-      "prereleaseUrl": "https://github.com/2dust/v2rayN/releases/tag/8.0.5",
+      "prereleaseVersion": "8.0.6",
+      "prereleasePublishedAt": "2026-12-17T11:08:24Z",
+      "prereleaseUrl": "https://github.com/2dust/v2rayN/releases/tag/8.0.6",
       "releaseNotes": "关于 跳过证书验证 allowInsecure 参数被移除的说明 本次更新 支持 sing-box v1.14，更新的用户注意内核版本 9736 锁定最大 sing-box 版本 v1.14 10091 添加通过代理更新检查更新的选项 - 10090 在核心设置界面中添加 Mux 设置 - 10055 日志和临时文件自动清理时间默认为 7 天 调整 Clash API - 10088 xray core 配置文件格式改为最新版本 10132 为订阅更新添加自定义 HTTP 标头 - 10118 添加阿塞拜疆语 (az) UI 本地化 - 10141 添加…",
       "supportedPlatforms": [
         "Linux",
@@ -35,6 +35,12 @@
       ],
       "platformsBasis": "依据 7.25.6 正式版发布附件的文件名判断",
       "recentReleases": [
+        {
+          "tag": "8.0.6",
+          "prerelease": true,
+          "publishedAt": "2026-12-17T11:08:24Z",
+          "url": "https://github.com/2dust/v2rayN/releases/tag/8.0.6"
+        },
         {
           "tag": "8.0.5",
           "prerelease": true,
@@ -76,17 +82,11 @@
           "prerelease": false,
           "publishedAt": "2026-10-11T05:59:58Z",
           "url": "https://github.com/2dust/v2rayN/releases/tag/7.25.6"
-        },
-        {
-          "tag": "7.25.5",
-          "prerelease": true,
-          "publishedAt": "2026-10-05T08:55:29Z",
-          "url": "https://github.com/2dust/v2rayN/releases/tag/7.25.5"
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null
     },
     {
@@ -170,8 +170,8 @@
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null
     },
     {
@@ -190,7 +190,7 @@
       "license": "GPL-3.0",
       "licenseBasis": "GitHub 仓库元数据（默认分支）",
       "archived": false,
-      "pushedAt": "2026-12-17T06:24:31Z",
+      "pushedAt": "2026-12-18T02:13:17Z",
       "releasesUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
       "stableVersion": "v2.6.0",
       "stableName": "Clash Verge Rev v2.6.0",
@@ -257,8 +257,8 @@
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null
     },
     {
@@ -277,7 +277,7 @@
       "license": "GPL-3.0",
       "licenseBasis": "GitHub 仓库元数据（默认分支）",
       "archived": false,
-      "pushedAt": "2026-12-15T21:50:24Z",
+      "pushedAt": "2026-12-17T10:47:46Z",
       "releasesUrl": "https://github.com/mihomo-party-org/clash-party/releases",
       "stableVersion": "v2.0.5",
       "stableName": "v2.0.5",
@@ -344,8 +344,8 @@
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null
     },
     {
@@ -364,15 +364,15 @@
       "license": "GPL-3.0",
       "licenseBasis": "GitHub 仓库元数据（默认分支）",
       "archived": false,
-      "pushedAt": "2026-12-15T10:06:44Z",
+      "pushedAt": "2026-12-17T12:51:00Z",
       "releasesUrl": "https://github.com/concord-net/FlClash/releases",
       "stableVersion": "v0.9.6",
       "stableName": "v0.9.6",
       "publishedAt": "2026-12-15T10:39:25Z",
       "stableUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.6",
-      "prereleaseVersion": null,
-      "prereleasePublishedAt": null,
-      "prereleaseUrl": null,
+      "prereleaseVersion": "v0.9.7-pre.1+1",
+      "prereleasePublishedAt": "2026-12-17T13:27:20Z",
+      "prereleaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.7-pre.1%2B1",
       "releaseNotes": "FlClash now runs on Concord, a proxy core written in Rust, in place of the Go Clash.Meta core. It reads your existing Clash profiles and, in published benchmarks against mihomo and sing-box, uses about 31% less CPU and 56% less memory for the same traffic (how it is measured). A …",
       "supportedPlatforms": [
         "Android",
@@ -382,6 +382,12 @@
       ],
       "platformsBasis": "依据 v0.9.6 正式版发布附件的文件名判断",
       "recentReleases": [
+        {
+          "tag": "v0.9.7-pre.1+1",
+          "prerelease": true,
+          "publishedAt": "2026-12-17T13:27:20Z",
+          "url": "https://github.com/concord-net/FlClash/releases/tag/v0.9.7-pre.1%2B1"
+        },
         {
           "tag": "v0.9.6",
           "prerelease": false,
@@ -423,17 +429,11 @@
           "prerelease": false,
           "publishedAt": "2026-10-24T06:18:34Z",
           "url": "https://github.com/concord-net/FlClash/releases/tag/v0.9.2"
-        },
-        {
-          "tag": "v0.9.1",
-          "prerelease": false,
-          "publishedAt": "2026-10-17T10:24:48Z",
-          "url": "https://github.com/concord-net/FlClash/releases/tag/v0.9.1"
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null
     },
     {
@@ -521,8 +521,8 @@
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null
     },
     {
@@ -543,8 +543,8 @@
       "releaseNotes": null,
       "supportedPlatforms": [],
       "statusNote": "GitHub API 对该仓库返回 404：仓库已删除、改为私有或地址变更。本站不提供任何替代下载地址。",
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null,
       "historical": true
     },
@@ -566,8 +566,8 @@
       "releaseNotes": null,
       "supportedPlatforms": [],
       "statusNote": "GitHub API 对该仓库返回 404：仓库已删除、改为私有或地址变更。本站不提供任何替代下载地址。",
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null,
       "historical": true
     },
@@ -654,8 +654,8 @@
         }
       ],
       "statusNote": "GitHub 显示该仓库已归档（只读），不再接受更新。",
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null,
       "historical": true
     },
@@ -675,7 +675,7 @@
       "license": "GPL-3.0",
       "licenseBasis": "GitHub 仓库元数据（默认分支）",
       "archived": false,
-      "pushedAt": "2026-12-16T22:45:17Z",
+      "pushedAt": "2026-12-17T17:54:17Z",
       "releasesUrl": "https://github.com/hiddify/hiddify-app/releases",
       "stableVersion": "v5.9.15",
       "stableName": "v5.9.15",
@@ -743,8 +743,8 @@
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null
     },
     {
@@ -763,7 +763,7 @@
       "license": null,
       "licenseBasis": "GitHub 仓库元数据（默认分支）",
       "archived": false,
-      "pushedAt": "2026-12-17T06:15:47Z",
+      "pushedAt": "2026-12-17T11:03:46Z",
       "releasesUrl": "https://github.com/SagerNet/sing-box/releases",
       "stableVersion": "v1.14.9",
       "stableName": "1.14.9",
@@ -831,8 +831,8 @@
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null
     },
     {
@@ -916,8 +916,8 @@
         }
       ],
       "statusNote": "GitHub 显示该仓库已归档（只读），不再接受更新。",
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null
     },
     {
@@ -1005,8 +1005,8 @@
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null
     },
     {
@@ -1094,8 +1094,8 @@
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null
     },
     {
@@ -1129,8 +1129,8 @@
       ],
       "platformsBasis": "iTunes Lookup 的 supportedDevices 字段",
       "statusNote": null,
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null
     },
     {
@@ -1163,8 +1163,8 @@
       ],
       "platformsBasis": "iTunes Lookup 的 supportedDevices 字段",
       "statusNote": null,
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null
     },
     {
@@ -1197,8 +1197,8 @@
       ],
       "platformsBasis": "iTunes Lookup 的 supportedDevices 字段",
       "statusNote": null,
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null
     },
     {
@@ -1232,8 +1232,8 @@
       ],
       "platformsBasis": "iTunes Lookup 的 supportedDevices 字段",
       "statusNote": null,
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null
     },
     {
@@ -1266,8 +1266,8 @@
       ],
       "platformsBasis": "iTunes Lookup 的 supportedDevices 字段",
       "statusNote": null,
-      "checkedAt": "2026-12-17T07:22:55.011Z",
-      "lastSuccessAt": "2026-12-17T07:22:55.011Z",
+      "checkedAt": "2026-12-18T06:44:39.767Z",
+      "lastSuccessAt": "2026-12-18T06:44:39.767Z",
       "lastError": null
     }
   ]
