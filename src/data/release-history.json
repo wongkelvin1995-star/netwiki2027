@@ -266,6 +266,36 @@
       "publishedAt": "2026-12-17T13:27:20Z",
       "url": "https://github.com/concord-net/FlClash/releases/tag/v0.9.7-pre.1%2B1",
       "detectedAt": "2026-12-18T06:44:39.767Z"
+    },
+    {
+      "clientId": "v2rayng",
+      "name": "v2rayNG",
+      "channel": "prerelease",
+      "from": "2.4.6",
+      "to": "2.4.7",
+      "publishedAt": "2026-12-18T09:19:20Z",
+      "url": "https://github.com/2dust/v2rayNG/releases/tag/2.4.7",
+      "detectedAt": "2026-12-19T06:27:17.212Z"
+    },
+    {
+      "clientId": "sing-box",
+      "name": "sing-box",
+      "channel": "stable",
+      "from": "v1.14.9",
+      "to": "v1.14.10",
+      "publishedAt": "2026-12-18T08:28:58Z",
+      "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.14.10",
+      "detectedAt": "2026-12-19T06:27:17.212Z"
+    },
+    {
+      "clientId": "sing-box",
+      "name": "sing-box",
+      "channel": "prerelease",
+      "from": "v1.15.0-beta.1",
+      "to": "v1.15.0-beta.3",
+      "publishedAt": "2026-12-19T04:42:40Z",
+      "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.3",
+      "detectedAt": "2026-12-19T06:27:17.212Z"
     }
   ]
 }
