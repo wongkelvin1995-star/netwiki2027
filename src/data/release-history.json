@@ -296,6 +296,36 @@
       "publishedAt": "2026-12-19T04:42:40Z",
       "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.3",
       "detectedAt": "2026-12-19T06:27:17.212Z"
+    },
+    {
+      "clientId": "flclash",
+      "name": "FlClash",
+      "channel": "prerelease",
+      "from": "v0.9.7-pre.1+1",
+      "to": "v0.9.7-pre.2",
+      "publishedAt": "2026-12-19T22:40:04Z",
+      "url": "https://github.com/concord-net/FlClash/releases/tag/v0.9.7-pre.2",
+      "detectedAt": "2026-12-20T06:34:38.541Z"
+    },
+    {
+      "clientId": "hiddify",
+      "name": "Hiddify",
+      "channel": "prerelease",
+      "from": "draft",
+      "to": "v6.1.0",
+      "publishedAt": "2026-12-19T12:52:23Z",
+      "url": "https://github.com/hiddify/hiddify-app/releases/tag/v6.1.0",
+      "detectedAt": "2026-12-20T06:34:38.541Z"
+    },
+    {
+      "clientId": "sing-box",
+      "name": "sing-box",
+      "channel": "prerelease",
+      "from": "v1.15.0-beta.3",
+      "to": "v1.15.0-beta.4",
+      "publishedAt": "2026-12-19T15:55:27Z",
+      "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.4",
+      "detectedAt": "2026-12-20T06:34:38.541Z"
     }
   ]
 }
