@@ -326,6 +326,36 @@
       "publishedAt": "2026-12-19T15:55:27Z",
       "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.4",
       "detectedAt": "2026-12-20T06:34:38.541Z"
+    },
+    {
+      "clientId": "clash-party",
+      "name": "Clash Party",
+      "channel": "stable",
+      "from": "v2.0.5",
+      "to": "v2.0.6",
+      "publishedAt": "2026-12-20T08:49:58Z",
+      "url": "https://github.com/mihomo-party-org/clash-party/releases/tag/v2.0.6",
+      "detectedAt": "2026-12-21T07:21:43.142Z"
+    },
+    {
+      "clientId": "flclash",
+      "name": "FlClash",
+      "channel": "stable",
+      "from": "v0.9.6",
+      "to": "v0.9.7",
+      "publishedAt": "2026-12-20T19:27:15Z",
+      "url": "https://github.com/concord-net/FlClash/releases/tag/v0.9.7",
+      "detectedAt": "2026-12-21T07:21:43.142Z"
+    },
+    {
+      "clientId": "hiddify",
+      "name": "Hiddify",
+      "channel": "prerelease",
+      "from": "v6.1.0",
+      "to": "v6.1.1",
+      "publishedAt": "2026-12-20T22:16:41Z",
+      "url": "https://github.com/hiddify/hiddify-app/releases/tag/v6.1.1",
+      "detectedAt": "2026-12-21T07:21:43.142Z"
     }
   ]
 }
