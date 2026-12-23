@@ -366,6 +366,46 @@
       "publishedAt": "2026-12-21T06:21:21Z",
       "url": "https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349",
       "detectedAt": "2026-12-22T07:37:23.007Z"
+    },
+    {
+      "clientId": "v2rayng",
+      "name": "v2rayNG",
+      "channel": "prerelease",
+      "from": "2.4.7",
+      "to": "2.4.8",
+      "publishedAt": "2026-12-23T03:30:48Z",
+      "url": "https://github.com/2dust/v2rayNG/releases/tag/2.4.8",
+      "detectedAt": "2026-12-23T07:21:45.120Z"
+    },
+    {
+      "clientId": "hiddify",
+      "name": "Hiddify",
+      "channel": "prerelease",
+      "from": "v6.1.1",
+      "to": "v6.2.1",
+      "publishedAt": "2026-12-23T00:00:49Z",
+      "url": "https://github.com/hiddify/hiddify-app/releases/tag/v6.2.1",
+      "detectedAt": "2026-12-23T07:21:45.120Z"
+    },
+    {
+      "clientId": "xray-core",
+      "name": "Xray-core",
+      "channel": "stable",
+      "from": "v26.11.9",
+      "to": "v26.12.22",
+      "publishedAt": "2026-12-22T15:39:31Z",
+      "url": "https://github.com/XTLS/Xray-core/releases/tag/v26.12.22",
+      "detectedAt": "2026-12-23T07:21:45.120Z"
+    },
+    {
+      "clientId": "shadowrocket",
+      "name": "Shadowrocket",
+      "channel": "stable",
+      "from": "2.2.93",
+      "to": "2.2.94",
+      "publishedAt": "2026-12-22T09:12:52Z",
+      "url": "https://apps.apple.com/us/app/shadowrocket/id932747118",
+      "detectedAt": "2026-12-23T07:21:45.120Z"
     }
   ]
 }

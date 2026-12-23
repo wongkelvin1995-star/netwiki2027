@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T07:37:45.905Z",
+  "generatedAt": "2026-12-23T07:22:04.930Z",
   "note": "由 scripts/postbuild.mjs 根据 dist 实际页面生成。inSitemap = 可索引且 canonical 指向自身。",
   "total": 138,
   "indexable": 52,
@@ -2658,7 +2658,7 @@
       "anchorKeywords": [
         "客户端更新资讯"
       ],
-      "mainHanCount": 869
+      "mainHanCount": 875
     },
     {
       "url": "/releases/archive/",
@@ -2680,7 +2680,7 @@
       "anchorKeywords": [
         "客户端版本归档"
       ],
-      "mainHanCount": 391
+      "mainHanCount": 419
     },
     {
       "url": "/search/",
