@@ -426,6 +426,56 @@
       "publishedAt": "2026-12-23T10:08:42Z",
       "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.5",
       "detectedAt": "2026-12-24T07:30:27.759Z"
+    },
+    {
+      "clientId": "v2rayng",
+      "name": "v2rayNG",
+      "channel": "prerelease",
+      "from": "2.4.8",
+      "to": "2.4.9",
+      "publishedAt": "2026-12-25T02:24:05Z",
+      "url": "https://github.com/2dust/v2rayNG/releases/tag/2.4.9",
+      "detectedAt": "2026-12-25T07:44:44.423Z"
+    },
+    {
+      "clientId": "mihomo",
+      "name": "Mihomo",
+      "channel": "stable",
+      "from": "v1.19.35",
+      "to": "v1.19.36",
+      "publishedAt": "2026-12-24T13:46:01Z",
+      "url": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36",
+      "detectedAt": "2026-12-25T07:44:44.423Z"
+    },
+    {
+      "clientId": "sing-box",
+      "name": "sing-box",
+      "channel": "prerelease",
+      "from": "v1.15.0-beta.5",
+      "to": "v1.15.0-beta.6",
+      "publishedAt": "2026-12-24T10:39:25Z",
+      "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.6",
+      "detectedAt": "2026-12-25T07:44:44.423Z"
+    },
+    {
+      "clientId": "surge",
+      "name": "Surge",
+      "channel": "stable",
+      "from": "6.1.0",
+      "to": "6.1.1",
+      "publishedAt": "2026-12-24T14:47:26Z",
+      "url": "https://apps.apple.com/us/app/surge-6/id1442620678",
+      "detectedAt": "2026-12-25T07:44:44.423Z"
+    },
+    {
+      "clientId": "loon",
+      "name": "Loon",
+      "channel": "stable",
+      "from": "3.5.4",
+      "to": "3.5.5",
+      "publishedAt": "2026-12-24T09:15:07Z",
+      "url": "https://apps.apple.com/us/app/loon/id1373567447",
+      "detectedAt": "2026-12-25T07:44:44.423Z"
     }
   ]
 }

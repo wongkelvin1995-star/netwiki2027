@@ -1,6 +1,6 @@
 {
   "note": "由 scripts/check-client-sources.mjs 自动生成。数据来自 GitHub Releases API 与 Apple iTunes Lookup API；读取失败的条目保留上一次成功记录（sourceStatus=error-kept-last）。请勿手工改动版本字段。",
-  "generatedAt": "2026-12-24T07:30:27.759Z",
+  "generatedAt": "2026-12-25T07:44:44.423Z",
   "clients": [
     {
       "clientId": "v2rayn",
@@ -85,8 +85,8 @@
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null
     },
     {
@@ -105,21 +105,27 @@
       "license": "GPL-3.0",
       "licenseBasis": "GitHub 仓库元数据（默认分支）",
       "archived": false,
-      "pushedAt": "2026-12-23T11:46:34Z",
+      "pushedAt": "2026-12-25T02:24:05Z",
       "releasesUrl": "https://github.com/2dust/v2rayNG/releases",
       "stableVersion": "2.3.15",
       "stableName": null,
       "publishedAt": "2026-11-01T06:59:32Z",
       "stableUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.3.15",
-      "prereleaseVersion": "2.4.8",
-      "prereleasePublishedAt": "2026-12-23T03:30:48Z",
-      "prereleaseUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.4.8",
+      "prereleaseVersion": "2.4.9",
+      "prereleasePublishedAt": "2026-12-25T02:24:05Z",
+      "prereleaseUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.4.9",
       "releaseNotes": "本次更新 - 迁移到 Jetpack Compose UI , 感谢 @fuilloi - 5866 - 订阅分组设置中，更新订阅时可以组合多个选项进行后台任务，如果只更新订阅，则会在当前页面进行 。 1. 更新订阅 2. 更新订阅后自动测试 3. 测试后自动删除无效 4. 测试后自动排序 - 添加 TCP ping 测试，有最大并发控制 - 支持导入v2rayN 内部分享 v2rayn:// - 为订阅更新添加自定义 HTTP headers ， JSON 格式内容随意，例子如下 { \"X-hwid\": \"my_test_device\", \"Autho…",
       "supportedPlatforms": [
         "Android"
       ],
       "platformsBasis": "依据 2.3.15 正式版发布附件的文件名判断",
       "recentReleases": [
+        {
+          "tag": "2.4.9",
+          "prerelease": true,
+          "publishedAt": "2026-12-25T02:24:05Z",
+          "url": "https://github.com/2dust/v2rayNG/releases/tag/2.4.9"
+        },
         {
           "tag": "2.4.8",
           "prerelease": true,
@@ -161,17 +167,11 @@
           "prerelease": true,
           "publishedAt": "2026-11-26T07:59:07Z",
           "url": "https://github.com/2dust/v2rayNG/releases/tag/2.4.2"
-        },
-        {
-          "tag": "2.4.1",
-          "prerelease": true,
-          "publishedAt": "2026-11-24T08:12:34Z",
-          "url": "https://github.com/2dust/v2rayNG/releases/tag/2.4.1"
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null
     },
     {
@@ -190,7 +190,7 @@
       "license": "GPL-3.0",
       "licenseBasis": "GitHub 仓库元数据（默认分支）",
       "archived": false,
-      "pushedAt": "2026-12-24T04:22:43Z",
+      "pushedAt": "2026-12-25T04:50:17Z",
       "releasesUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
       "stableVersion": "v2.6.0",
       "stableName": "Clash Verge Rev v2.6.0",
@@ -257,8 +257,8 @@
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null
     },
     {
@@ -277,7 +277,7 @@
       "license": "GPL-3.0",
       "licenseBasis": "GitHub 仓库元数据（默认分支）",
       "archived": false,
-      "pushedAt": "2026-12-24T00:18:27Z",
+      "pushedAt": "2026-12-25T06:05:39Z",
       "releasesUrl": "https://github.com/mihomo-party-org/clash-party/releases",
       "stableVersion": "v2.0.6",
       "stableName": "v2.0.6",
@@ -344,8 +344,8 @@
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null
     },
     {
@@ -432,8 +432,8 @@
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null
     },
     {
@@ -452,16 +452,16 @@
       "license": "GPL-3.0",
       "licenseBasis": "2026-12-12 人工核对 Meta 分支 LICENSE 文件（GNU GPL v3）；该仓库默认分支 main 的内容与 Mihomo 内核无关，GitHub 元数据显示的 MIT 不适用于内核",
       "archived": false,
-      "pushedAt": "2026-12-23T16:59:31Z",
+      "pushedAt": "2026-12-25T02:05:32Z",
       "releasesUrl": "https://github.com/MetaCubeX/mihomo/releases",
-      "stableVersion": "v1.19.35",
-      "stableName": "v1.19.35",
-      "publishedAt": "2026-12-12T09:47:27Z",
-      "stableUrl": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35",
+      "stableVersion": "v1.19.36",
+      "stableName": "v1.19.36",
+      "publishedAt": "2026-12-24T13:46:01Z",
+      "stableUrl": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36",
       "prereleaseVersion": null,
       "prereleasePublishedAt": null,
       "prereleaseUrl": null,
-      "releaseNotes": "What's Changed 02415211 feat: allow disable redir-host mapping in fake-ip mode (3496) by @i40e 72214858 feat: allow configuring XHTTP HTTP/2 stream receive window (3331) by @塵 c7af25ce feat: add WebSocket support to GOST relay (3507) by @ztywyj d569d9eb feat: support optional use…",
+      "releaseNotes": "What's Changed 148bb6b3 feat: add sudoku v2 (tsudoku) support (3643) by @saba-futai 1c0a2ef6 feat: support advertise-tags for Tailscale outbound (3632) by @ppanphper 3324a289 feat: add Naive UoT support by @wwqgtxx 4cd419e2 feat: add Naive outbound support by @wwqgtxx 60d43709 fe…",
       "supportedPlatforms": [
         "Android",
         "macOS",
@@ -469,13 +469,19 @@
         "Linux",
         "Windows"
       ],
-      "platformsBasis": "依据 v1.19.35 正式版发布附件的文件名判断",
+      "platformsBasis": "依据 v1.19.36 正式版发布附件的文件名判断",
       "recentReleases": [
         {
           "tag": "Prerelease-Alpha",
           "prerelease": true,
           "publishedAt": "2024-08-12T17:01:02Z",
           "url": "https://github.com/MetaCubeX/mihomo/releases/tag/Prerelease-Alpha"
+        },
+        {
+          "tag": "v1.19.36",
+          "prerelease": false,
+          "publishedAt": "2026-12-24T13:46:01Z",
+          "url": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36"
         },
         {
           "tag": "v1.19.35",
@@ -512,17 +518,11 @@
           "prerelease": false,
           "publishedAt": "2026-08-16T10:11:34Z",
           "url": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.30"
-        },
-        {
-          "tag": "v1.19.29",
-          "prerelease": false,
-          "publishedAt": "2026-07-18T12:34:03Z",
-          "url": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.29"
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null
     },
     {
@@ -543,8 +543,8 @@
       "releaseNotes": null,
       "supportedPlatforms": [],
       "statusNote": "GitHub API 对该仓库返回 404：仓库已删除、改为私有或地址变更。本站不提供任何替代下载地址。",
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null,
       "historical": true
     },
@@ -566,8 +566,8 @@
       "releaseNotes": null,
       "supportedPlatforms": [],
       "statusNote": "GitHub API 对该仓库返回 404：仓库已删除、改为私有或地址变更。本站不提供任何替代下载地址。",
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null,
       "historical": true
     },
@@ -654,8 +654,8 @@
         }
       ],
       "statusNote": "GitHub 显示该仓库已归档（只读），不再接受更新。",
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null,
       "historical": true
     },
@@ -675,7 +675,7 @@
       "license": "GPL-3.0",
       "licenseBasis": "GitHub 仓库元数据（默认分支）",
       "archived": false,
-      "pushedAt": "2026-12-23T22:12:29Z",
+      "pushedAt": "2026-12-24T21:19:39Z",
       "releasesUrl": "https://github.com/hiddify/hiddify-app/releases",
       "stableVersion": "v5.9.15",
       "stableName": "v5.9.15",
@@ -743,8 +743,8 @@
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null
     },
     {
@@ -763,15 +763,15 @@
       "license": null,
       "licenseBasis": "GitHub 仓库元数据（默认分支）",
       "archived": false,
-      "pushedAt": "2026-12-23T16:40:57Z",
+      "pushedAt": "2026-12-24T11:45:54Z",
       "releasesUrl": "https://github.com/SagerNet/sing-box/releases",
       "stableVersion": "v1.14.11",
       "stableName": "1.14.11",
       "publishedAt": "2026-12-23T10:07:38Z",
       "stableUrl": "https://github.com/SagerNet/sing-box/releases/tag/v1.14.11",
-      "prereleaseVersion": "v1.15.0-beta.5",
-      "prereleasePublishedAt": "2026-12-23T10:08:42Z",
-      "prereleaseUrl": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.5",
+      "prereleaseVersion": "v1.15.0-beta.6",
+      "prereleasePublishedAt": "2026-12-24T10:39:25Z",
+      "prereleaseUrl": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.6",
       "releaseNotes": ":memo: Release Notes Fixes and improvements",
       "supportedPlatforms": [
         "Android",
@@ -781,6 +781,12 @@
       ],
       "platformsBasis": "依据 v1.14.11 正式版发布附件的文件名判断",
       "recentReleases": [
+        {
+          "tag": "v1.15.0-beta.6",
+          "prerelease": true,
+          "publishedAt": "2026-12-24T10:39:25Z",
+          "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.6"
+        },
         {
           "tag": "v1.15.0-beta.5",
           "prerelease": true,
@@ -822,17 +828,11 @@
           "prerelease": true,
           "publishedAt": "2026-12-12T08:09:07Z",
           "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.1"
-        },
-        {
-          "tag": "v1.15.0-alpha.18",
-          "prerelease": true,
-          "publishedAt": "2026-12-11T00:57:53Z",
-          "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-alpha.18"
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null
     },
     {
@@ -916,8 +916,8 @@
         }
       ],
       "statusNote": "GitHub 显示该仓库已归档（只读），不再接受更新。",
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null
     },
     {
@@ -936,7 +936,7 @@
       "license": "MPL-2.0",
       "licenseBasis": "GitHub 仓库元数据（默认分支）",
       "archived": false,
-      "pushedAt": "2026-12-22T15:39:30Z",
+      "pushedAt": "2026-12-24T19:45:53Z",
       "releasesUrl": "https://github.com/XTLS/Xray-core/releases",
       "stableVersion": "v26.12.22",
       "stableName": "Xray-core v26.12.22",
@@ -1005,8 +1005,8 @@
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null
     },
     {
@@ -1094,8 +1094,8 @@
         }
       ],
       "statusNote": null,
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null
     },
     {
@@ -1129,8 +1129,8 @@
       ],
       "platformsBasis": "iTunes Lookup 的 supportedDevices 字段",
       "statusNote": null,
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null
     },
     {
@@ -1163,8 +1163,8 @@
       ],
       "platformsBasis": "iTunes Lookup 的 supportedDevices 字段",
       "statusNote": null,
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null
     },
     {
@@ -1180,8 +1180,8 @@
       "trackName": "Surge 6",
       "developer": "Surge Networks Inc.",
       "seller": "Surge Networks Inc.",
-      "stableVersion": "6.1.0",
-      "publishedAt": "2026-12-15T23:49:28Z",
+      "stableVersion": "6.1.1",
+      "publishedAt": "2026-12-24T14:47:26Z",
       "firstReleaseDate": "2018-11-17T15:21:24Z",
       "prereleaseVersion": null,
       "price": 0,
@@ -1189,7 +1189,7 @@
       "formattedPrice": "Free",
       "minimumOsVersion": "17.0",
       "primaryGenre": "Developer Tools",
-      "releaseNotes": "SMARTER SMART GROUPS Smart groups now keep each site on a steadier policy, bypass failing policies sooner, and move a site elsewhere when its transfers become noticeably slower, not only when latency rises. Google services, including YouTube, are treated as a single site, so sign…",
+      "releaseNotes": "Bug fixes",
       "supportedPlatforms": [
         "iPhone",
         "iPad",
@@ -1197,8 +1197,8 @@
       ],
       "platformsBasis": "iTunes Lookup 的 supportedDevices 字段",
       "statusNote": null,
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null
     },
     {
@@ -1232,8 +1232,8 @@
       ],
       "platformsBasis": "iTunes Lookup 的 supportedDevices 字段",
       "statusNote": null,
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null
     },
     {
@@ -1249,8 +1249,8 @@
       "trackName": "Loon",
       "developer": "Loon Lab Limited",
       "seller": "Loon Lab Limited",
-      "stableVersion": "3.5.4",
-      "publishedAt": "2026-12-10T09:06:00Z",
+      "stableVersion": "3.5.5",
+      "publishedAt": "2026-12-24T09:15:07Z",
       "firstReleaseDate": "2018-05-09T23:02:09Z",
       "prereleaseVersion": null,
       "price": 7.99,
@@ -1258,7 +1258,7 @@
       "formattedPrice": "$7.99",
       "minimumOsVersion": "15.0",
       "primaryGenre": "Utilities",
-      "releaseNotes": "- Tailscale networking: Sign in and view devices and connection status in Loon. Supports MagicDNS, subnet routes, exit nodes, DERP, and Peer Relay. - Proxy protocols: Added OpenSnell v4/v5 and Mieru, plus XHTTP and gRPC transports for VMess, VLESS, and Trojan. Added VLESS Encrypt…",
+      "releaseNotes": "Introducing MCP — Your AI-Powered Network Assistant Loon now supports the Model Context Protocol (MCP), bringing over 130 tools to AI clients such as Claude Code, Codex, and Antigravity. With a simple conversation, you can have AI manage proxies, create routing rules, analyze net…",
       "supportedPlatforms": [
         "iPhone",
         "iPad",
@@ -1266,8 +1266,8 @@
       ],
       "platformsBasis": "iTunes Lookup 的 supportedDevices 字段",
       "statusNote": null,
-      "checkedAt": "2026-12-24T07:30:27.759Z",
-      "lastSuccessAt": "2026-12-24T07:30:27.759Z",
+      "checkedAt": "2026-12-25T07:44:44.423Z",
+      "lastSuccessAt": "2026-12-25T07:44:44.423Z",
       "lastError": null
     }
   ]
