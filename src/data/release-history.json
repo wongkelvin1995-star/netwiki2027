@@ -476,6 +476,16 @@
       "publishedAt": "2026-12-24T09:15:07Z",
       "url": "https://apps.apple.com/us/app/loon/id1373567447",
       "detectedAt": "2026-12-25T07:44:44.423Z"
+    },
+    {
+      "clientId": "hiddify",
+      "name": "Hiddify",
+      "channel": "prerelease",
+      "from": "v6.2.1",
+      "to": "v6.2.2.b1",
+      "publishedAt": "2026-12-26T18:38:27Z",
+      "url": "https://github.com/hiddify/hiddify-app/releases/tag/v6.2.2.b1",
+      "detectedAt": "2026-12-27T07:22:48.866Z"
     }
   ]
 }
