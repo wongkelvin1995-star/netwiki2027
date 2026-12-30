@@ -546,6 +546,16 @@
       "publishedAt": "2026-12-28T15:13:58Z",
       "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.7",
       "detectedAt": "2026-12-29T08:26:28.101Z"
+    },
+    {
+      "clientId": "hiddify",
+      "name": "Hiddify",
+      "channel": "prerelease",
+      "from": "v6.2.2.b3",
+      "to": "v6.2.2.b6",
+      "publishedAt": "2026-12-30T07:27:06Z",
+      "url": "https://github.com/hiddify/hiddify-app/releases/tag/v6.2.2.b6",
+      "detectedAt": "2026-12-30T08:00:33.197Z"
     }
   ]
 }
