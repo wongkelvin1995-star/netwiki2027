@@ -556,6 +556,26 @@
       "publishedAt": "2026-12-30T07:27:06Z",
       "url": "https://github.com/hiddify/hiddify-app/releases/tag/v6.2.2.b6",
       "detectedAt": "2026-12-30T08:00:33.197Z"
+    },
+    {
+      "clientId": "hiddify",
+      "name": "Hiddify",
+      "channel": "prerelease",
+      "from": "v6.2.2.b6",
+      "to": "v6.2.2.b7",
+      "publishedAt": "2026-12-30T20:31:45Z",
+      "url": "https://github.com/hiddify/hiddify-app/releases/tag/v6.2.2.b7",
+      "detectedAt": "2026-12-31T08:00:36.910Z"
+    },
+    {
+      "clientId": "xray-core",
+      "name": "Xray-core",
+      "channel": "stable",
+      "from": "v26.12.22",
+      "to": "v26.12.31",
+      "publishedAt": "2026-12-31T04:53:09Z",
+      "url": "https://github.com/XTLS/Xray-core/releases/tag/v26.12.31",
+      "detectedAt": "2026-12-31T08:00:36.910Z"
     }
   ]
 }
