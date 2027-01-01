@@ -576,6 +576,66 @@
       "publishedAt": "2026-12-31T04:53:09Z",
       "url": "https://github.com/XTLS/Xray-core/releases/tag/v26.12.31",
       "detectedAt": "2026-12-31T08:00:36.910Z"
+    },
+    {
+      "clientId": "v2rayng",
+      "name": "v2rayNG",
+      "channel": "prerelease",
+      "from": "2.4.9",
+      "to": "2.4.10",
+      "publishedAt": "2026-12-31T09:00:23Z",
+      "url": "https://github.com/2dust/v2rayNG/releases/tag/2.4.10",
+      "detectedAt": "2027-01-01T08:31:56.814Z"
+    },
+    {
+      "clientId": "flclash",
+      "name": "FlClash",
+      "channel": "prerelease",
+      "from": null,
+      "to": "v0.9.8-pre.1+2",
+      "publishedAt": "2026-12-31T16:02:18Z",
+      "url": "https://github.com/concord-net/FlClash/releases/tag/v0.9.8-pre.1%2B2",
+      "detectedAt": "2027-01-01T08:31:56.814Z"
+    },
+    {
+      "clientId": "hiddify",
+      "name": "Hiddify",
+      "channel": "stable",
+      "from": "v5.9.15",
+      "to": "v6.4.0",
+      "publishedAt": "2026-12-31T23:39:21Z",
+      "url": "https://github.com/hiddify/hiddify-app/releases/tag/v6.4.0",
+      "detectedAt": "2027-01-01T08:31:56.814Z"
+    },
+    {
+      "clientId": "hiddify",
+      "name": "Hiddify",
+      "channel": "prerelease",
+      "from": "v6.2.2.b7",
+      "to": "draft",
+      "publishedAt": "2026-12-31T23:40:43Z",
+      "url": "https://github.com/hiddify/hiddify-app/releases/tag/draft",
+      "detectedAt": "2027-01-01T08:31:56.814Z"
+    },
+    {
+      "clientId": "sing-box",
+      "name": "sing-box",
+      "channel": "stable",
+      "from": "v1.14.12",
+      "to": "v1.14.13",
+      "publishedAt": "2026-12-31T11:13:32Z",
+      "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.14.13",
+      "detectedAt": "2027-01-01T08:31:56.814Z"
+    },
+    {
+      "clientId": "sing-box",
+      "name": "sing-box",
+      "channel": "prerelease",
+      "from": "v1.15.0-beta.7",
+      "to": "v1.15.0-beta.8",
+      "publishedAt": "2026-12-31T11:16:02Z",
+      "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.8",
+      "detectedAt": "2027-01-01T08:31:56.814Z"
     }
   ]
 }
